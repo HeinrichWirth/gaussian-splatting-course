@@ -102,6 +102,11 @@ def github_markdown(text: str) -> str:
             else:
                 math_lines = [remainder] if remainder else []
         else:
+            # Even ]_{\times} can open Markdown emphasis across two formulas.
+            # GitHub's protected inline syntax keeps the bracket subscript intact.
+            for formula in reversed(inline_math):
+                if "]_" in formula[0]:
+                    line = line[:formula.start()] + "$`" + formula[0][1:-1] + "`$" + line[formula.end():]
             result.append(line)
             # Code spans and formulas may themselves show HTML as examples.
             tags = re.sub(r"<!--.*?-->", "", prose)

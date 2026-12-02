@@ -216,6 +216,18 @@ class MaterialTests(unittest.TestCase):
         for text in ("Along the world axis $x$.", "Example: `world-$x$`"):
             self.assertEqual(github_markdown(text), text)
 
+    def test_github_cross_product_subscripts_do_not_become_emphasis(self):
+        source = r"The pose gives $E=[t]_\times R$. Its action is $[t]_\times a=t\times a$."
+        expected = r"The pose gives $`E=[t]_\times R`$. Its action is $`[t]_\times a=t\times a`$."
+        for braced in (False, True):
+            before = source.replace(r"_\times", r"_{\times}") if braced else source
+            after = expected.replace(r"_\times", r"_{\times}") if braced else expected
+            self.assertEqual(github_markdown(before), after)
+            self.assertEqual(github_markdown(after), after)
+        code = f"```tex\n{source}\n```"
+        self.assertEqual(github_markdown(code), code)
+        self.assertEqual(github_markdown(f"Example: `{source}`"), f"Example: `{source}`")
+
     def test_github_inline_matrices_require_display_math(self):
         # This source was valid TeX but remained literal text in GitHub Preview.
         matrix = r"B_0=\begin{bmatrix}1&-1\\2&-2\end{bmatrix}"

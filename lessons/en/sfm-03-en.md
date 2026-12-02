@@ -70,12 +70,12 @@ In [R05](sfm-02-en.md), a correspondence obeyed $p_2^T F p_1=0$ in pixel coordin
 \hat p_2^T\underbrace{K_2^T F K_1}_{E}\hat p_1=0.
 ```
 
-$E$ is the essential matrix. With correct calibration it relates to the pose through $E=[t]_\times R$. The bracket with a cross denotes a cross-product matrix: $[t]_\times a=t\times a$. It produces a vector perpendicular to the translation and the rotated ray. Its dot product with the other ray is zero when all three directions lie in one epipolar plane.
+$E$ is the essential matrix. With correct calibration it relates to the pose through $`E=[t]_{\times} R`$. The bracket with a cross denotes a cross-product matrix: $`[t]_{\times} a=t\times a`$. It produces a vector perpendicular to the translation and the rotated ray. Its dot product with the other ray is zero when all three directions lie in one epipolar plane.
 
 For the translation in our example:
 
 ```math
-[t]_\times=
+[t]_{\times}=
 \begin{bmatrix}
 0&-t_z&t_y\\t_z&0&-t_x\\-t_y&t_x&0
 \end{bmatrix}
@@ -94,10 +94,10 @@ The cross product explains this pattern. Along $t$ it gives zero: $t\times t=0$.
 
 Noise might produce 0.53, 0.47 and 0.02. We replace the first two by their average, $(0.53+0.47)/2=0.5$, and the last by zero. This approximation obeys the essential-matrix constraint; it does not yet prove that the matches are correct.
 
-Write the third column of $U$ as $u_3$. Why does this column give translation? From $E=[t]_\times R$:
+Write the third column of $U$ as $u_3$. Why does this column give translation? From $`E=[t]_{\times} R`$:
 
 ```math
-E^Tt=R^T[t]_\times^Tt=0.
+E^Tt=R^T[t]_{\times}^Tt=0.
 ```
 
 The cross product of translation with itself is zero, so $t$ lies in the left null direction of $E$: its transpose maps that vector to zero. In the SVD, this is $u_3$, the column of $U$ associated with the zero singular value. The orthogonal columns of $U$ have length 1, making $u_3$ a unit translation direction with an unresolved sign. Two rotations are formed with the right-angle matrix $W$:
@@ -109,7 +109,7 @@ R_a=UWV^T,\qquad R_b=UW^TV^T.
 
 The signs of SVD columns are ambiguous. The code flips the last column of $U$ or row of $V^T$ if that matrix has a negative determinant. This does not change the reconstructed $E$, because its last singular multiplier is zero. It does make both candidate matrices $R$ proper rotations with determinant +1, without a reflection.
 
-Why $W$? For $e_3=(0,0,1)$, the matrix $[e_3]_\times$ contains the same turn in its first two coordinates and zero in the third. Direct multiplication gives $[e_3]_\times W=-\mathrm{diag}(1,1,0)$ and $[e_3]_\times W^T=\mathrm{diag}(1,1,0)$. After the transformations $U,V^T$, both pairs reproduce the same $E$ up to sign and an overall multiplier.
+Why $W$? For $e_3=(0,0,1)$, the matrix $`[e_3]_{\times}`$ contains the same turn in its first two coordinates and zero in the third. Direct multiplication gives $`[e_3]_{\times} W=-\mathrm{diag}(1,1,0)`$ and $`[e_3]_{\times} W^T=\mathrm{diag}(1,1,0)`$. After the transformations $U,V^T$, both pairs reproduce the same $E$ up to sign and an overall multiplier.
 
 Each rotation permits two translation signs: $(R_a,+u_3)$, $(R_a,-u_3)$, $(R_b,+u_3)$ and $(R_b,-u_3)$. The epipolar equality cannot distinguish them. It works equally well in front of and behind a camera.
 
@@ -215,7 +215,7 @@ For a plane $n^T P=d_0$, the product $n^T P$ equals distance $d_0$ when the norm
 P_2=RP+t=\left(R+\frac{tn^T}{d_0}\right)P=HP.
 ```
 
-One homography $H$ explains every point on the plane in normalized coordinates. Its pixel-coordinate form is $H_p=K_2HK_1^{-1}$. This is a degeneracy when estimating a fundamental matrix: many matrices $F=[e_2]_\times H_p$ satisfy the same matches. Here $e_2$ is the epipole, the image of the first camera centre in the second camera. The product $[e_2]_\times H_p p_1$ defines a line through $e_2$ and the corresponding point $H_p p_1$. The planar matches alone do not select a unique epipole. Calibration adds constraints and reduces the possibilities, but ambiguity and noise sensitivity can remain.
+One homography $H$ explains every point on the plane in normalized coordinates. Its pixel-coordinate form is $H_p=K_2HK_1^{-1}$. This is a degeneracy when estimating a fundamental matrix: many matrices $`F=[e_2]_{\times} H_p`$ satisfy the same matches. Here $e_2$ is the epipole, the image of the first camera centre in the second camera. The product $`[e_2]_{\times} H_p p_1`$ defines a line through $e_2$ and the corresponding point $H_p p_1$. The planar matches alone do not select a unique epipole. Calibration adds constraints and reduces the possibilities, but ambiguity and noise sensitivity can remain.
 
 On another capture, useful checks compare a homography explanation with epipolar geometry, the spread of details across the image, positive depths, and ray angles. A small homography residual does not prove a planar scene: pure rotation and distant objects can look similar. A new image with translation and details at different depths provides useful evidence. Tightening the RANSAC threshold cannot create missing parallax.
 
