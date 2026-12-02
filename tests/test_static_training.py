@@ -28,6 +28,37 @@ def frame(value=.6, identity="a"):
 
 
 class StaticRenderTests(unittest.TestCase):
+    def test_large_clipped_centers_cannot_poison_visible_image_or_gradients(self):
+        for backend in ("dense", "tiled"):
+            for mode in ("point", "gaussian"):
+                for all_clipped in (False, True):
+                    with self.subTest(backend=backend, mode=mode, all_clipped=all_clipped):
+                        scene = example()
+                        scene["splats"] = scene["splats"][:1]
+                        if all_clipped:
+                            scene["splats"] = []
+                        baseline = GaussianModel.from_scene(scene, sh_degree=2, dtype=torch.float32)
+                        clipped = copy.deepcopy(example()["splats"][1])
+                        clipped.update(center=[1e10, -1e10, -4])
+                        scene["splats"].append(clipped)
+                        model = GaussianModel.from_scene(scene, sh_degree=2, dtype=torch.float32)
+                        settings = dict(backend=backend, filter_mode=mode)
+                        expected = render(baseline, **settings).image
+                        actual = render(model, **settings).image
+                        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+                        image_loss(actual, torch.full_like(actual, .6)).backward()
+                        if not all_clipped:
+                            image_loss(expected, torch.full_like(expected, .6)).backward()
+                        for name, parameter in model.named_parameters():
+                            if parameter.grad is None:
+                                continue
+                            self.assertTrue(torch.isfinite(parameter.grad).all(), name)
+                            torch.testing.assert_close(parameter.grad[-1], torch.zeros_like(parameter.grad[-1]), rtol=0, atol=0)
+                            if not all_clipped:
+                                reference = dict(baseline.named_parameters())[name].grad
+                                if reference is not None:
+                                    torch.testing.assert_close(parameter.grad[:-1], reference, rtol=1e-6, atol=1e-8)
+
     def test_empty_coverage_and_near_clipping_produce_zero_gradients(self):
         for backend, z, group, degree in [("tiled",4,"centers",-1),("dense",-4,"sh_coefficients",0)]:
             with self.subTest(backend=backend):

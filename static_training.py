@@ -150,17 +150,24 @@ def _project(model, camera, image_size_px, filter_mode):
     xyz = (model.centers-center) @ w.T
     depth = xyz[:, 2]
     valid = depth.detach() > camera.get("near", .05)
-    # A safe denominator is used only on centers that will be discarded.
-    z = torch.where(valid, depth, torch.ones_like(depth)*camera.get("near", .05))
-    uv = torch.stack((fx*xyz[:, 0]/z+cx, fy*xyz[:, 1]/z+cy), -1)
+    # Discarded centers must not enter an ill-conditioned projection. Changing
+    # only their denominator leaves large x/y in J and can make float32 JΣJᵀ
+    # singular before the near-plane mask is applied to the drawing order.
+    safe_xyz = torch.where(valid[:, None], xyz, a([0, 0, camera.get("near", .05)]))
+    z = safe_xyz[:, 2]
+    uv = torch.stack((fx*safe_xyz[:, 0]/z+cx, fy*safe_xyz[:, 1]/z+cy), -1)
     if uv.requires_grad:
         uv.retain_grad()
     zero = torch.zeros_like(z)
-    j = torch.stack((fx/z, zero, -fx*xyz[:, 0]/z.square(), zero, fy/z,
-                     -fy*xyz[:, 1]/z.square()), -1).reshape(-1, 2, 3)
+    j = torch.stack((fx/z, zero, -fx*safe_xyz[:, 0]/z.square(), zero, fy/z,
+                     -fy*safe_xyz[:, 1]/z.square()), -1).reshape(-1, 2, 3)
     rotations = quaternion_matrices(model.quaternions)
     transform = (j @ w @ rotations) * model.log_scales.exp()[:, None, :]
     covariance = transform @ transform.transpose(-1, -2)
+    # This identity is only a placeholder for excluded rows, not a covariance
+    # floor for visible splats. Mask before det/inv so backward stays finite.
+    identity = torch.eye(2, dtype=model.dtype, device=model.device)
+    covariance = torch.where(valid[:, None, None], covariance, identity)
     amplitude = torch.ones_like(z)
     if filter_mode == "gaussian":
         original_det = torch.linalg.det(covariance)

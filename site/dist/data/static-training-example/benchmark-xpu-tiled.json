@@ -3244,42 +3244,42 @@
   },
   "timing": {
     "forward": {
-      "mean_seconds": 3.1441184400115163,
-      "median_seconds": 3.064410399994813,
-      "min_seconds": 3.0277791999978945,
-      "max_seconds": 3.3092014000285417,
+      "mean_seconds": 3.694648320006672,
+      "median_seconds": 3.7435727000120096,
+      "min_seconds": 3.5725710000260733,
+      "max_seconds": 3.7927859000046737,
       "samples_seconds": [
-        3.064410399994813,
-        3.3092014000285417,
-        3.0277791999978945,
-        3.2712484000367112,
-        3.0479527999996208
+        3.5725710000260733,
+        3.7506275000050664,
+        3.6136844999855384,
+        3.7927859000046737,
+        3.7435727000120096
       ]
     },
     "loss_and_backward": {
-      "mean_seconds": 1.595553859998472,
-      "median_seconds": 1.603036200045608,
-      "min_seconds": 1.521148899977561,
-      "max_seconds": 1.6486238000215963,
+      "mean_seconds": 1.98105845998507,
+      "median_seconds": 2.0351784999947995,
+      "min_seconds": 1.7754388999892399,
+      "max_seconds": 2.125283200002741,
       "samples_seconds": [
-        1.6486238000215963,
-        1.573508400004357,
-        1.521148899977561,
-        1.6314519999432378,
-        1.603036200045608
+        1.7754388999892399,
+        2.0351784999947995,
+        2.046763899968937,
+        2.125283200002741,
+        1.9226277999696322
       ]
     },
     "total": {
-      "mean_seconds": 4.739672300009988,
-      "median_seconds": 4.713034200016409,
-      "min_seconds": 4.5489280999754556,
-      "max_seconds": 4.902700399979949,
+      "mean_seconds": 5.675706779991742,
+      "median_seconds": 5.666200499981642,
+      "min_seconds": 5.348009900015313,
+      "max_seconds": 5.918069100007415,
       "samples_seconds": [
-        4.713034200016409,
-        4.882709800032899,
-        4.5489280999754556,
-        4.902700399979949,
-        4.650989000045229
+        5.348009900015313,
+        5.785805999999866,
+        5.6604483999544755,
+        5.918069100007415,
+        5.666200499981642
       ]
     }
   },
@@ -3288,21 +3288,21 @@
     "gradient_bytes": 15104,
     "image_bytes": 36864,
     "process_before": {
-      "working_set_bytes": 4347293696,
-      "process_lifetime_peak_working_set_bytes": 4462637056,
-      "private_bytes": 4789518336
+      "working_set_bytes": 4347228160,
+      "process_lifetime_peak_working_set_bytes": 4463296512,
+      "private_bytes": 4787412992
     },
     "process_after": {
-      "working_set_bytes": 4349624320,
-      "process_lifetime_peak_working_set_bytes": 4462637056,
-      "private_bytes": 4793131008
+      "working_set_bytes": 4346789888,
+      "process_lifetime_peak_working_set_bytes": 4463296512,
+      "private_bytes": 4786319360
     },
     "note": "Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.",
-    "gpu_max_allocated_bytes": 6327808,
+    "gpu_max_allocated_bytes": 6328320,
     "gpu_max_reserved_bytes": 8388608
   },
   "source_sha256": {
-    "static_training.py": "4cd90eacd5d8f25374f70e436ea2d44fcf24686c75a939ea79a0d491e0ce4b4e",
+    "static_training.py": "85feb5da3b31d99465b718708df35876f1c63aec324819bb486e1efaf00e9fdd",
     "static_losses.py": "ade7925de09276fd080b86d63ef4db25d45ae7e02e1b0d8d22789b07cf6a06c5",
     "scripts/benchmark_static_render.py": "e7ab7cef1bfd52825762f07f52d8aad64e1b0ab6874b40bae0db15885b138b7b"
   },

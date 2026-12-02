@@ -1,9 +1,11 @@
 """Keep the downloadable L07 runs, continuation state and browser data together."""
 from collections import Counter
+import copy
 import hashlib
 import json
 import math
 from pathlib import Path
+import statistics
 import unittest
 
 
@@ -128,6 +130,70 @@ class StaticTrainingArtifacts(unittest.TestCase):
                     scene = read(folder / case[field])
                     self.assertEqual(scene['format'], 'gs-course-render-v1')
                     self.assertEqual(len(scene['splats']), mixed['final_splats'] + changes[case['kind']])
+
+    def test_device_benchmarks_share_inputs_settings_and_current_sources(self):
+        sources = {name: hashlib.sha256((ROOT / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+                   for name in ('static_training.py', 'static_losses.py', 'scripts/benchmark_static_render.py')}
+        common = None
+
+        def finite_numbers(value):
+            if isinstance(value, dict):
+                for item in value.values():
+                    finite_numbers(item)
+            elif isinstance(value, list):
+                for item in value:
+                    finite_numbers(item)
+            elif isinstance(value, (int, float)):
+                self.assertTrue(math.isfinite(value))
+
+        for device in ('cpu', 'xpu'):
+            for backend in ('dense', 'tiled'):
+                with self.subTest(device=device, backend=backend):
+                    report = read(DATA / f'benchmark-{device}-{backend}.json')
+                    self.assertEqual((report['format'], report['status']), ('gs-course-render-benchmark-v1', 'completed'))
+                    self.assertEqual(report['device']['type'], device)
+                    self.assertIs(report['device']['available'], True)
+                    self.assertTrue(report['device']['name'])
+                    self.assertEqual(report['work']['backend'], backend)
+                    self.assertEqual(report['render_options']['backend'], backend)
+                    self.assertFalse(any('fallback' in warning.lower() or 'fall back' in warning.lower()
+                                         for warning in report['runtime_warnings']))
+                    self.assertEqual(report['source_hash_normalization'], 'CRLF-to-LF')
+                    self.assertEqual(report['scene_sha256'], digest(report['scene']))
+                    target = copy.deepcopy(report['scene'])
+                    target['splats'][0]['center'][0] += .1
+                    self.assertEqual(report['target_scene_sha256'], digest(target))
+                    self.assertEqual(report['target_rule'], 'first world center x += 0.1; dense CPU float64 reference')
+                    settings = {key: report[key] for key in ('scene_sha256', 'target_scene_sha256', 'dtype',
+                                'sh_degree', 'threads', 'repeats', 'warmup', 'torch_version')}
+                    settings['render_options'] = {key: value for key, value in report['render_options'].items() if key != 'backend'}
+                    if common is None:
+                        common = settings
+                    self.assertEqual(settings, common)
+                    self.assertGreaterEqual(report['repeats'], 1)
+                    self.assertGreaterEqual(report['warmup'], 1)
+                    self.assertTrue(math.isfinite(report['loss']))
+                    for comparison in ('against_cpu_float64_dense', 'against_same_dtype_cpu_backend', 'cpu_same_backend_against_dense'):
+                        metrics = report[comparison]
+                        finite_numbers(metrics)
+                        self.assertGreaterEqual(metrics['max_rgb_error'], 0)
+                        self.assertGreaterEqual(metrics['rgb_rmse'], 0)
+                        self.assertEqual(set(metrics['gradients']), {'centers', 'log_scales', 'quaternions',
+                                         'opacity_logits', 'color_logits', 'sh_coefficients'})
+                        self.assertTrue(any(gradient['active'] for gradient in metrics['gradients'].values()))
+                        for gradient in metrics['gradients'].values():
+                            if not gradient['active']:
+                                self.assertIs(gradient['same_active_branch'], True)
+                    self.assertEqual(set(report['timing']), {'forward', 'loss_and_backward', 'total'})
+                    for timing in report['timing'].values():
+                        samples = timing['samples_seconds']
+                        finite_numbers(timing)
+                        self.assertEqual(len(samples), report['repeats'])
+                        self.assertTrue(all(sample > 0 for sample in samples))
+                        self.assertAlmostEqual(timing['mean_seconds'], statistics.mean(samples), places=12)
+                        self.assertAlmostEqual(timing['median_seconds'], statistics.median(samples), places=12)
+                        self.assertEqual((timing['min_seconds'], timing['max_seconds']), (min(samples), max(samples)))
+                    self.assertEqual(report['source_sha256'], sources)
 
 
 if __name__ == '__main__':

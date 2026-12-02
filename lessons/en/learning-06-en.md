@@ -211,9 +211,6 @@ print('One dense N*H*W float64 array:',model.count*32*24*8,'bytes')
 
 ```text
 Exact tiled max error: 2.220446049250313e-16
-```
-
-```text
 dense [{'group': 'centers', 'active': True, 'index': [0, 0], 'analytic': -0.00018235631579953924, 'numerical': -0.00018235631581060645, 'absolute_error': 1.1067210516080284e-14}, {'group': 'log_scales', 'active': True, 'index': [1, 0], 'analytic': -2.701538539585029e-05, 'numerical': -2.70153852096789e-05, 'absolute_error': 1.8617138741543714e-13}, {'group': 'opacity_logits', 'active': True, 'index': [1], 'analytic': -3.3485012076504447e-06, 'numerical': -3.348501207299563e-06, 'absolute_error': 3.508817043341994e-16}]
 ```
 
@@ -221,11 +218,11 @@ dense [{'group': 'centers', 'active': True, 'index': [0, 0], 'analytic': -0.0001
 tiled [{'group': 'centers', 'active': True, 'index': [0, 0], 'analytic': -0.00018235631579953922, 'numerical': -0.00018235631581069116, 'absolute_error': 1.1151940915860026e-14}, {'group': 'log_scales', 'active': True, 'index': [1, 0], 'analytic': -2.7015385395850265e-05, 'numerical': -2.701538520942479e-05, 'absolute_error': 1.864254735826909e-13}, {'group': 'opacity_logits', 'active': True, 'index': [1], 'analytic': -3.348501207650439e-06, 'numerical': -3.348501207638376e-06, 'absolute_error': 1.2063019718322118e-17}]
 Approximate 3D max error: 0.042886250447094154
 Dense / tiled work: {'backend': 'dense', 'splats': 12, 'valid_splats': 12, 'pixel_splat_pairs': 9216, 'composited_pairs': 9216, 'tiles': 0, 'selected_tile_splat_pairs': 0} {'backend': 'tiled', 'splats': 12, 'valid_splats': 12, 'pixel_splat_pairs': 9192, 'composited_pairs': 3989, 'tiles': 12, 'selected_tile_splat_pairs': 144}
-dense CPU float64 seconds per forward: 0.0034596199984662235
+dense CPU float64 seconds per forward: 0.003230780002195388
 ```
 
 ```text
-tiled CPU float64 seconds per forward: 0.07359722000546753
+tiled CPU float64 seconds per forward: 0.040728279994800685
 One dense N*H*W float64 array: 73728 bytes
 ```
 
@@ -276,27 +273,27 @@ plt.tight_layout();plt.show()
 ```
 
 ```text
-{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} dense float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 75.61080000596121
+{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} dense float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 46.66769999312237
 Error against dense CPU float64: 4.536700286550399e-07
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 457318400, 'process_lifetime_peak_working_set_bytes': 467693568, 'private_bytes': 965664768}, 'process_after': {'working_set_bytes': 457129984, 'process_lifetime_peak_working_set_bytes': 467693568, 'private_bytes': 965664768}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 471834624, 'process_lifetime_peak_working_set_bytes': 471834624, 'private_bytes': 982388736}, 'process_after': {'working_set_bytes': 471834624, 'process_lifetime_peak_working_set_bytes': 471834624, 'private_bytes': 982388736}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
 runtime warnings: []
-{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} dense float32 torch 2.15.0+xpu RGB / gradient max error: 3.5762786865234375e-07 6.693881005048752e-10 median total ms: 26.371799991466105
+{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} dense float32 torch 2.15.0+xpu RGB / gradient max error: 3.5762786865234375e-07 6.693881005048752e-10 median total ms: 30.95220000250265
 Error against dense CPU float64: 4.897110011947703e-07
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4149706752, 'process_lifetime_peak_working_set_bytes': 4251250688, 'private_bytes': 4602380288}, 'process_after': {'working_set_bytes': 4149719040, 'process_lifetime_peak_working_set_bytes': 4251250688, 'private_bytes': 4602380288}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 11415552, 'gpu_max_reserved_bytes': 33554432}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4173369344, 'process_lifetime_peak_working_set_bytes': 4266008576, 'private_bytes': 4625235968}, 'process_after': {'working_set_bytes': 4173381632, 'process_lifetime_peak_working_set_bytes': 4266008576, 'private_bytes': 4625240064}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 11416064, 'gpu_max_reserved_bytes': 33554432}
 runtime warnings: []
-{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 596.2398999836296
+{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 777.471199980937
 Error against dense CPU float64: 0.011133221049099973
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 453558272, 'process_lifetime_peak_working_set_bytes': 502976512, 'private_bytes': 963960832}, 'process_after': {'working_set_bytes': 459485184, 'process_lifetime_peak_working_set_bytes': 502976512, 'private_bytes': 970891264}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 456216576, 'process_lifetime_peak_working_set_bytes': 498114560, 'private_bytes': 966385664}, 'process_after': {'working_set_bytes': 459980800, 'process_lifetime_peak_working_set_bytes': 498114560, 'private_bytes': 972591104}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
 runtime warnings: []
-{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 1.7881393432617188e-07 1.0550138540565968e-10 median total ms: 4713.034200016409
+{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 1.7881393432617188e-07 1.0550138540565968e-10 median total ms: 5666.200499981642
 Error against dense CPU float64: 0.011133221049099973
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4347293696, 'process_lifetime_peak_working_set_bytes': 4462637056, 'private_bytes': 4789518336}, 'process_after': {'working_set_bytes': 4349624320, 'process_lifetime_peak_working_set_bytes': 4462637056, 'private_bytes': 4793131008}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 6327808, 'gpu_max_reserved_bytes': 8388608}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4347228160, 'process_lifetime_peak_working_set_bytes': 4463296512, 'private_bytes': 4787412992}, 'process_after': {'working_set_bytes': 4346789888, 'process_lifetime_peak_working_set_bytes': 4463296512, 'private_bytes': 4786319360}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 6328320, 'gpu_max_reserved_bytes': 8388608}
 runtime warnings: []
 ```
 
 ![Figure 2](../../assets/learning6/en/figure-02.png)
 
-In this run, a complete pass on the Intel Arc 140T took 26.37 ms against 75.61 ms on CPU. “Complete” includes rendering, loss and backward; these are medians of five repeats after two warm-ups. The tiled path reversed the result: 4713.03 ms on GPU against 596.24 ms on CPU. Readable Python loops launch many small operations and check conditions between them. On a GPU, kernel launches and synchronizations add overhead to useful arithmetic. The result is consistent with those costs, but their individual shares were not profiled. Moving tensors onto a GPU does not turn this code into a fused rasterization kernel.
+In this run, a complete pass on the Intel Arc 140T took 30.95 ms against 46.67 ms on CPU. “Complete” includes rendering, loss and backward; these are medians of five repeats after two warm-ups. The tiled path reversed the result: 5666.20 ms on GPU against 777.47 ms on CPU. Readable Python loops launch many small operations and check conditions between them. On a GPU, kernel launches and synchronizations add overhead to useful arithmetic. The result is consistent with those costs, but their individual shares were not profiled. Moving tensors onto a GPU does not turn this code into a fused rasterization kernel.
 
 CPU and GPU nearly agree when comparing **the same path**. Maximum RGB-channel error was $3.58\cdot10^{-7}$ for dense and $1.79\cdot10^{-7}$ for tiled. The largest relative gradient difference across active groups was $1.76\cdot10^{-5}$. Switching from dense to tiled with radius 3 and transmittance threshold 0.001, however, produced RGB error 0.0111332 and a much larger derivative change. For log scales, the gradient-difference length was 0.000106135 while the reference-gradient length was 0.0000572769:
 
@@ -307,7 +304,7 @@ CPU and GPU nearly agree when comparing **the same path**. Maximum RGB-channel e
 
 Here $g$ collects derivatives for all log scales, and length $\lVert v\rVert_2$ means the square root of the sum of squared coordinates. Matching units in numerator and denominator cancel. Multiplying by 100 gives 185.3%. The corresponding relative difference for centers was 94.1%. The reference here is dense CPU float64; changing dense itself to float32 changed gradients by at most about $10^{-5}$ relatively. The large tiled discrepancy therefore belongs to the rendering approximation, not a GPU failure. Both visibility weights and the loss that starts backward changed. Fairly similar pictures can still suggest substantially different parameter updates.
 
-Peak allocated GPU tensor memory was 10.89 MiB for dense and 6.03 MiB for tiled; allocator reserves were 32 and 8 MiB. One MiB equals $1024^2=1048576$ bytes. The peak includes tensors saved for backward, the model and target. Peak working set for the **whole CPU process** was 446.03 and 479.68 MiB; processes loading XPU libraries reached 4054.31 and 4255.90 MiB. These counters include the interpreter, loaded libraries, reference calculations and caches. They do not mean one rendering pass needs several gigabytes of tensors, and they cannot be compared directly to allocated GPU memory. The reports retain every original counter.
+Peak allocated GPU tensor memory was 10.89 MiB for dense and 6.04 MiB for tiled; allocator reserves were 32 and 8 MiB. One MiB equals $1024^2=1048576$ bytes. The peak includes tensors saved for backward, the model and target. Peak working set for the **whole CPU process** was 449.98 and 475.04 MiB; processes loading XPU libraries reached 4068.38 and 4256.53 MiB. These counters include the interpreter, loaded libraries, reference calculations and caches. They do not mean one rendering pass needs several gigabytes of tensors, and they cannot be compared directly to allocated GPU memory. The reports retain every original counter.
 
 ## Why GPU execution needs another arrangement
 

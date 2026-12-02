@@ -218,11 +218,11 @@ dense [{'group': 'centers', 'active': True, 'index': [0, 0], 'analytic': -0.0001
 tiled [{'group': 'centers', 'active': True, 'index': [0, 0], 'analytic': -0.00018235631579953922, 'numerical': -0.00018235631581069116, 'absolute_error': 1.1151940915860026e-14}, {'group': 'log_scales', 'active': True, 'index': [1, 0], 'analytic': -2.7015385395850265e-05, 'numerical': -2.701538520942479e-05, 'absolute_error': 1.864254735826909e-13}, {'group': 'opacity_logits', 'active': True, 'index': [1], 'analytic': -3.348501207650439e-06, 'numerical': -3.348501207638376e-06, 'absolute_error': 1.2063019718322118e-17}]
 Approximate 3D max error: 0.042886250447094154
 Dense / tiled work: {'backend': 'dense', 'splats': 12, 'valid_splats': 12, 'pixel_splat_pairs': 9216, 'composited_pairs': 9216, 'tiles': 0, 'selected_tile_splat_pairs': 0} {'backend': 'tiled', 'splats': 12, 'valid_splats': 12, 'pixel_splat_pairs': 9192, 'composited_pairs': 3989, 'tiles': 12, 'selected_tile_splat_pairs': 144}
-dense CPU float64 seconds per forward: 0.002193819999229163
+dense CPU float64 seconds per forward: 0.002632939990144223
 ```
 
 ```text
-tiled CPU float64 seconds per forward: 0.030119419994298367
+tiled CPU float64 seconds per forward: 0.04076122000114992
 One dense N*H*W float64 array: 73728 bytes
 ```
 
@@ -273,27 +273,27 @@ plt.tight_layout();plt.show()
 ```
 
 ```text
-{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} dense float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 75.61080000596121
+{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} dense float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 46.66769999312237
 Error against dense CPU float64: 4.536700286550399e-07
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 457318400, 'process_lifetime_peak_working_set_bytes': 467693568, 'private_bytes': 965664768}, 'process_after': {'working_set_bytes': 457129984, 'process_lifetime_peak_working_set_bytes': 467693568, 'private_bytes': 965664768}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 471834624, 'process_lifetime_peak_working_set_bytes': 471834624, 'private_bytes': 982388736}, 'process_after': {'working_set_bytes': 471834624, 'process_lifetime_peak_working_set_bytes': 471834624, 'private_bytes': 982388736}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
 runtime warnings: []
-{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} dense float32 torch 2.15.0+xpu RGB / gradient max error: 3.5762786865234375e-07 6.693881005048752e-10 median total ms: 26.371799991466105
+{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} dense float32 torch 2.15.0+xpu RGB / gradient max error: 3.5762786865234375e-07 6.693881005048752e-10 median total ms: 30.95220000250265
 Error against dense CPU float64: 4.897110011947703e-07
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4149706752, 'process_lifetime_peak_working_set_bytes': 4251250688, 'private_bytes': 4602380288}, 'process_after': {'working_set_bytes': 4149719040, 'process_lifetime_peak_working_set_bytes': 4251250688, 'private_bytes': 4602380288}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 11415552, 'gpu_max_reserved_bytes': 33554432}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4173369344, 'process_lifetime_peak_working_set_bytes': 4266008576, 'private_bytes': 4625235968}, 'process_after': {'working_set_bytes': 4173381632, 'process_lifetime_peak_working_set_bytes': 4266008576, 'private_bytes': 4625240064}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 11416064, 'gpu_max_reserved_bytes': 33554432}
 runtime warnings: []
-{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 596.2398999836296
+{'type': 'cpu', 'name': 'Intel64 Family 6 Model 197 Stepping 2, GenuineIntel', 'available': True} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 0.0 0.0 median total ms: 777.471199980937
 Error against dense CPU float64: 0.011133221049099973
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 453558272, 'process_lifetime_peak_working_set_bytes': 502976512, 'private_bytes': 963960832}, 'process_after': {'working_set_bytes': 459485184, 'process_lifetime_peak_working_set_bytes': 502976512, 'private_bytes': 970891264}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 456216576, 'process_lifetime_peak_working_set_bytes': 498114560, 'private_bytes': 966385664}, 'process_after': {'working_set_bytes': 459980800, 'process_lifetime_peak_working_set_bytes': 498114560, 'private_bytes': 972591104}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.'}
 runtime warnings: []
-{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 1.7881393432617188e-07 1.0550138540565968e-10 median total ms: 4713.034200016409
+{'type': 'xpu', 'index': 0, 'available': True, 'name': 'Intel(R) Arc(TM) 140T GPU (16GB)'} tiled float32 torch 2.15.0+xpu RGB / gradient max error: 1.7881393432617188e-07 1.0550138540565968e-10 median total ms: 5666.200499981642
 Error against dense CPU float64: 0.011133221049099973
-memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4347293696, 'process_lifetime_peak_working_set_bytes': 4462637056, 'private_bytes': 4789518336}, 'process_after': {'working_set_bytes': 4349624320, 'process_lifetime_peak_working_set_bytes': 4462637056, 'private_bytes': 4793131008}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 6327808, 'gpu_max_reserved_bytes': 8388608}
+memory: {'parameter_bytes': 15872, 'gradient_bytes': 15104, 'image_bytes': 36864, 'process_before': {'working_set_bytes': 4347228160, 'process_lifetime_peak_working_set_bytes': 4463296512, 'private_bytes': 4787412992}, 'process_after': {'working_set_bytes': 4346789888, 'process_lifetime_peak_working_set_bytes': 4463296512, 'private_bytes': 4786319360}, 'note': 'Process counters include the interpreter, reference checks and caches; GPU allocated peak includes persistent model and target. These are different memory scopes.', 'gpu_max_allocated_bytes': 6328320, 'gpu_max_reserved_bytes': 8388608}
 runtime warnings: []
 ```
 
 ![Рисунок 2](../../assets/learning6/ru/figure-02.png)
 
-В этом замере полный проход на Intel Arc 140T занял 26.37 ms против 75.61 ms на CPU. Здесь «полный» включает рендер, функцию ошибки и backward; это медиана пяти повторов после двух прогревов. Плиточный путь дал обратную картину: 4713.03 ms на GPU против 596.24 ms на CPU. Читаемые циклы Python запускают много маленьких операций и проверяют условия между ними. На GPU к полезной арифметике добавляются запуски ядер и синхронизации. Такой результат согласуется с этими накладными расходами, но отдельного профилирования их долей здесь нет. Перенос тензоров на GPU сам по себе не превращает этот код в слитное ядро растеризатора.
+В этом замере полный проход на Intel Arc 140T занял 30.95 ms против 46.67 ms на CPU. Здесь «полный» включает рендер, функцию ошибки и backward; это медиана пяти повторов после двух прогревов. Плиточный путь дал обратную картину: 5666.20 ms на GPU против 777.47 ms на CPU. Читаемые циклы Python запускают много маленьких операций и проверяют условия между ними. На GPU к полезной арифметике добавляются запуски ядер и синхронизации. Такой результат согласуется с этими накладными расходами, но отдельного профилирования их долей здесь нет. Перенос тензоров на GPU сам по себе не превращает этот код в слитное ядро растеризатора.
 
 При сравнении **одного и того же пути** CPU и GPU почти совпали. У dense максимальная ошибка канала RGB составила $3.58\cdot10^{-7}$, у tiled — $1.79\cdot10^{-7}$. Наибольшее относительное различие градиентов среди активных групп — $1.76\cdot10^{-5}$. А вот переход от dense к tiled при радиусе 3 и пороге видимости 0.001 дал ошибку RGB 0.0111332 и гораздо более заметное изменение производных. Для логарифмов ширин длина разности градиентов равна 0.000106135, а длина эталонного градиента — 0.0000572769:
 
@@ -304,7 +304,7 @@ runtime warnings: []
 
 Здесь $g$ собирает производные всех логарифмов ширин, а длина $\lVert v\rVert_2$ означает квадратный корень из суммы квадратов координат. Одинаковые единицы числителя и знаменателя сокращаются. После умножения на 100 получается 185.3%. У центров такое относительное различие равно 94.1%. Эталон здесь — dense CPU float64; для самого dense переход к float32 менял градиенты не более чем примерно на $10^{-5}$ относительно. Поэтому большой разрыв в tiled относится к приближению рендера, а не к сбою GPU. Изменились и веса видимости, и ошибка, от которой начинается backward. Даже довольно близкие картинки могут предложить заметно разные обновления параметров.
 
-Пик выделенной памяти тензоров GPU составил 10.89 MiB у dense и 6.03 MiB у tiled; резерв аллокатора — 32 и 8 MiB. Один MiB равен $1024^2=1048576$ байтам. В пик входят сохраняемые для backward тензоры, модель и target. Пиковый рабочий набор **всего CPU-процесса** был 446.03 и 479.68 MiB; процессы с XPU-библиотеками достигали 4054.31 и 4255.90 MiB. Эти числа включают интерпретатор, загруженные библиотеки, эталонные расчёты и кэши. Они не означают, что одному рендеру требуется несколько гигабайт тензоров, и не сравниваются напрямую с выделенной памятью GPU. Все исходные счётчики сохранены в отчётах.
+Пик выделенной памяти тензоров GPU составил 10.89 MiB у dense и 6.04 MiB у tiled; резерв аллокатора — 32 и 8 MiB. Один MiB равен $1024^2=1048576$ байтам. В пик входят сохраняемые для backward тензоры, модель и target. Пиковый рабочий набор **всего CPU-процесса** был 449.98 и 475.04 MiB; процессы с XPU-библиотеками достигали 4068.38 и 4256.53 MiB. Эти числа включают интерпретатор, загруженные библиотеки, эталонные расчёты и кэши. Они не означают, что одному рендеру требуется несколько гигабайт тензоров, и не сравниваются напрямую с выделенной памятью GPU. Все исходные счётчики сохранены в отчётах.
 
 ## Почему GPU требует другой организации
 
