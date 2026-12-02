@@ -1,6 +1,6 @@
 # Gaussian Splatting — interactive course
 
-Forty lessons in Russian and English, with browser experiments, worked mathematics, and the original Python calculations. Preparation and camera capture lead into the six Gaussian blocks. The canonical materials live in the repository's [`notebooks/`](../notebooks/); this directory contains their browser presentation.
+Sixty-seven lessons in Russian and English, with browser experiments, worked mathematics, and the original Python calculations. Preparation, capture, geometry, calibration and SfM lead into eight rendering lessons. The earlier six blocks remain available while the later stages of the revised route are developed. The canonical materials live in the repository's [`notebooks/`](../notebooks/); this directory contains their browser presentation.
 
 ## Local site
 

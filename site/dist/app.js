@@ -26,6 +26,10 @@ function codeBlock(cell){const details=document.createElement('details');details
 function browserCode(name){
  const [, file] = experiments[name];
  const mathFiles = {
+   'render-foundations':['render-foundations.js','camera-math.js'],
+   'render-geometry':['render-geometry.js'],
+   'render-scene':['render-scene.js','render-foundations.js','render-geometry.js','render-appearance.js'],
+   'render-appearance':['render-appearance.js'],
    camera: ['camera-math.js'],
    'camera-geometry': ['calibration-math.js','geometry-math.js'],
    estimation: ['calibration-math.js'],

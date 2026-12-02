@@ -1,4 +1,8 @@
 import {mountTrack,mountLedger,mountRegion} from './labs/photo-inspection.js';
+import {mountBell as mountRenderBell,mountPlane as mountRenderPlane,mountLayers as mountRenderLayers} from './labs/render-foundations.js';
+import {mountVolume as mountRenderVolume,mountProjection as mountRenderProjection} from './labs/render-geometry.js';
+import {mountRenderer} from './labs/render-scene.js';
+import {mountDirectional,mountFiltering} from './labs/render-appearance.js';
 import {mountFrames as mountCoordinateFrames,mountBasis,mountPose as mountCameraPose,mountProjection,mountRays,mountDistortion} from './labs/camera-geometry.js';
 import {mountResiduals,mountGradient,mountChain,mountSystem} from './labs/estimation.js';
 import {mountIntrinsics,mountPose as mountEstimatedPose,mountMultiview as mountCalibration,mountPhotographs} from './labs/calibration.js';
@@ -18,6 +22,10 @@ import {mountStorageBudget, mountStaticCodec, mountMotionCodec, mountCodecStudy}
 
 // The disclosure beside each experiment opens the same module that draws it.
 export const experiments = {
+  'render-bell':[mountRenderBell,'render-foundations'], 'render-plane':[mountRenderPlane,'render-foundations'],
+  'render-layers':[mountRenderLayers,'render-foundations'], 'render-volume':[mountRenderVolume,'render-geometry'],
+  'render-projection':[mountRenderProjection,'render-geometry'], 'render-scene':[mountRenderer,'render-scene'],
+  'render-directional':[mountDirectional,'render-appearance'], 'render-filtering':[mountFiltering,'render-appearance'],
   'sfm-matches':[mountMatches,'sfm'], 'sfm-epipolar':[mountEpipolar,'sfm'],
   'sfm-pose':[mountSfmPose,'sfm'], 'sfm-tracks':[mountTracks,'sfm'], 'sfm-bundle':[mountBundle,'sfm'],
   'sfm-pipeline':[mountPipeline,'sfm'],

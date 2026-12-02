@@ -18,7 +18,7 @@ from nbclient import NotebookClient
 ROOT = Path(__file__).resolve().parents[1]
 PUBLISHED_LESSONS = range(1, 31)
 CHAPTERS = {"lesson": PUBLISHED_LESSONS, "prep": range(1, 4), "camera": range(1, 8),
-            "geometry": range(1, 7), "estimation": range(1, 5), "calibration": range(1, 4), "sfm": range(1, 7)}
+            "geometry": range(1, 7), "estimation": range(1, 5), "calibration": range(1, 4), "sfm": range(1, 7), "render": range(1, 9)}
 
 
 def github_markdown(text: str) -> str:
@@ -134,7 +134,7 @@ def rewrite_links(text: str, source: Path, target: Path) -> str:
         path_part, sep, anchor = url.partition("#")
         resolved = (source.parent / path_part).resolve()
         if resolved.suffix == ".ipynb" and resolved.parent.name in ("ru", "en"):
-            chapter_match = re.fullmatch(r"(lesson|prep|camera|geometry|estimation|calibration|sfm)-(\d+)", resolved.stem)
+            chapter_match = re.fullmatch(r"(lesson|prep|camera|geometry|estimation|calibration|sfm|render)-(\d+)", resolved.stem)
             if chapter_match:
                 resolved = markdown_target(resolved.parent.name, int(chapter_match[2]), chapter_match[1])
         relative = Path(os.path.relpath(resolved, target.parent)).as_posix()

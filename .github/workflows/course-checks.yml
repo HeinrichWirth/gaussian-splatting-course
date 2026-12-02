@@ -42,4 +42,5 @@ jobs:
           python scripts/build_lessons.py --chapter estimation --languages ${{ matrix.language }}
           python scripts/build_lessons.py --chapter calibration --languages ${{ matrix.language }}
           python scripts/build_lessons.py --chapter sfm --languages ${{ matrix.language }}
+          python scripts/build_lessons.py --chapter render --languages ${{ matrix.language }}
           python scripts/build_lessons.py --languages ${{ matrix.language }}

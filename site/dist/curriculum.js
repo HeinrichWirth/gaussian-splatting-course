@@ -128,16 +128,27 @@ const geometrySections = [
   {number:'M',lessons:cameraGeometry.slice(6,10).map(row=>row[0]),title:{ru:'Как находятся неизвестные числа',en:'How unknown numbers are found'},short:{ru:'Ошибка и подбор',en:'Error and estimation'},description:{ru:'Прогноз камеры расходится с измерением. Из этого расхождения постепенно складывается способ подобрать параметры.',en:'The camera prediction misses a measurement. That mismatch gradually becomes a way to fit the parameters.'}},
   {number:'R',lessons:cameraGeometry.slice(10).map(row=>row[0]),title:{ru:'От измерений к камерам и облаку',en:'From measurements to cameras and a cloud'},short:{ru:'Калибровка и SfM',en:'Calibration and SfM'},description:{ru:'Известная мишень помогает найти параметры объектива. Затем фотографии без готовых поз дают камеры, треки и облако точек.',en:'A known target helps estimate the lens parameters. Then photographs without supplied poses yield cameras, tracks and a point cloud.'}},
 ];
-export const allBlocks = [...introBlocks,...geometrySections,...blocks];
+const rendering = [
+  ['render-01','Мягкое пятно из нескольких действий','A soft spot from a few operations','Расстояние, ширина, квадрат, экспонента и обратный путь через логарифм.','Distance, width, a square, an exponential and the inverse path through a logarithm.'],
+  ['render-02','Форма пятна в четырёх числах','A footprint in four numbers','Разброс, ковариация, поворот и вес произвольного пикселя.','Spread, covariance, rotation and the weight at an arbitrary pixel.'],
+  ['render-03','Цвет проходит через слои','Color passes through layers','Линейный свет, прозрачность, порядок и оставшаяся доля фона.','Linear light, opacity, order and the remaining background contribution.'],
+  ['render-04','Пятно получает объём','A splat gains volume','Три оси, срезы, собственные направления и поворот кватернионом.','Three axes, slices, principal directions and quaternion rotation.'],
+  ['render-05','Объём оставляет след на экране','A volume leaves a screen footprint','Якобиан переносит форму через камеру; перспектива показывает предел приближения.','A Jacobian carries shape through the camera; perspective exposes the approximation limits.'],
+  ['render-06','Из сцены получается пиксель','A scene becomes a pixel','Один расчёт соединяет форму, проекцию, порядок и цвет; файл сохраняет всю сцену.','One calculation joins shape, projection, order and color; one file preserves the scene.'],
+  ['render-07','Цвет зависит от направления','Color depends on direction','Базисные функции, интеграл, 16 сферических гармоник и проверка нового ракурса.','Basis functions, an integral, 16 spherical harmonics and an unseen-view test.'],
+  ['render-08','У пикселя есть площадь','A pixel has an area','Мелкое пятно, движение между отсчётами и фильтр с сохранением массы.','A tiny splat, motion between samples and a mass-preserving filter.'],
+];
+const renderSections=[{number:'S',lessons:rendering.map(row=>row[0]),title:{ru:'Гауссианы и построение изображения',en:'Gaussians and image formation'},short:{ru:'Гауссианы и рендер',en:'Gaussians and rendering'},description:{ru:'От колокола до одного пикселя: объёмная форма, камера, прозрачность, направленный цвет и площадь пикселя складываются в работающий рендерер.',en:'From a bell to one pixel: volumetric shape, a camera, transparency, directional color and pixel area come together in a working renderer.'}}];
+export const allBlocks = [...introBlocks,...geometrySections,...renderSections,...blocks];
 export const orderedLessons = allBlocks.flatMap(block=>block.lessons);
 export const blockForLesson = number => allBlocks.find(block => block.lessons.includes(number));
 export function lessonInfo(number, lang) {
-  const item=[...introduction,...cameraGeometry].find(row=>row[0]===number);
+  const item=[...introduction,...cameraGeometry,...rendering].find(row=>row[0]===number);
   return item ? {title:item[lang==='ru'?1:2],description:item[lang==='ru'?3:4]} : {title:names[lang][number-1],description:descriptions[lang][number-1]};
 }
-export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).startsWith('sfm-') ? 'R'+String(Number(number.slice(4))+3).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P').replace('geometry-','G').replace('estimation-','M').replace('calibration-','R');
+export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).startsWith('sfm-') ? 'R'+String(Number(number.slice(4))+3).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P').replace('geometry-','G').replace('estimation-','M').replace('calibration-','R').replace('render-','S');
 export function parseRoute(hash) {
-  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-|geometry-|estimation-|calibration-|sfm-)?\d+))?(?:\?.*)?$/);
+  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-|geometry-|estimation-|calibration-|sfm-|render-)?\d+))?(?:\?.*)?$/);
   const number=match?.[2]?.includes('-') ? match[2] : Number(match?.[2]);
   return {language: match?.[1], number: orderedLessons.includes(number) ? number : 0};
 }

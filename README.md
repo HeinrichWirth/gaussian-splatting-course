@@ -2,7 +2,7 @@
 
 **[Open the interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)** · [Русский](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru)
 
-The site now has 59 lessons. The revised route starts with numbers and a camera, then covers coordinates, projection, distortion and parameter estimation through calibration and camera reconstruction from real photographs. Six blocks on Gaussians, training, reconstruction, motion and compression follow. Each experiment has expandable code.
+The site now has 67 lessons. The revised route starts with numbers and a camera, then covers coordinates, projection, distortion and parameter estimation through calibration and camera reconstruction from real photographs. Section S joins Gaussians, projection, transparency, directional color and filtering in one renderer. The 30 lessons of the earlier six blocks remain available; full training and end-to-end projects in the revised route are still being developed. Each experiment has expandable code.
 
 [The revised curriculum](CURRICULUM.md) starts with a physical camera and its settings, then connects a personal capture to camera recovery, full static and dynamic reconstruction, and optimization. It specifies the prerequisites, experiments and verifiable outputs of the planned topics.
 
@@ -124,6 +124,21 @@ An open series of 13 photographs supplies the camera measurements. Separate view
 
 Project A uses an open series of 21 sculpture photographs. Twenty images reconstruct cameras from scratch; one remains for separate evaluation. A shortened series shows the effect of insufficient overlap. [Photographs, license and results](data/sfm-example/README.md).
 
+## Gaussians and rendering
+
+From a soft curve to the calculation of any pixel. S06 carries R09 cameras and points into an untrained preview and saves the scene as JSON. S07 adds directional color; S08 compares a center sample with an area average.
+
+| Topic | Reading on GitHub | Interactive |
+|---|---|---|
+| S01. A soft spot from a few operations | [Read](lessons/en/render-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-01) |
+| S02. A footprint in four numbers | [Read](lessons/en/render-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-02) |
+| S03. Color passes through layers | [Read](lessons/en/render-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-03) |
+| S04. A splat gains volume | [Read](lessons/en/render-04-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-04) |
+| S05. A volume leaves a screen footprint | [Read](lessons/en/render-05-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-05) |
+| S06. A scene becomes a pixel | [Read](lessons/en/render-06-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-06) |
+| S07. Color depends on direction | [Read](lessons/en/render-07-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-07) |
+| S08. A pixel has an area | [Read](lessons/en/render-08-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-08) |
+
 ## Available Materials
 
 | Lesson | Reading on GitHub | Practice in Jupyter |
@@ -214,7 +229,7 @@ Text such as `VBox(...)` instead of sliders usually means widget support has not
 
 Lesson text is edited in the notebooks. Running `python scripts/build_lessons.py` executes the 60 notebooks in the six Gaussian blocks and updates the Markdown versions and figures. `python scripts/build_lessons.py --chapter prep` builds the six preparation notebooks; `python scripts/build_lessons.py --chapter camera` builds the fourteen camera notebooks. The `--lessons` option selects lesson numbers within a chapter. The `--languages ru` and `--languages en` options select one language.
 
-Geometry, estimation, calibration and scene reconstruction are built with `--chapter geometry`, `--chapter estimation`, `--chapter calibration` and `--chapter sfm`. There are 118 published notebooks, 59 per language. [Reproduction from original photographs](data/calibration-example/README.md) saves a separate camera file.
+Geometry, estimation, calibration, scene reconstruction and rendering are built with `--chapter geometry`, `--chapter estimation`, `--chapter calibration`, `--chapter sfm` and `--chapter render`. There are 134 published notebooks, 67 per language. [Reproduction from original photographs](data/calibration-example/README.md) saves a separate camera file.
 
 ---
 

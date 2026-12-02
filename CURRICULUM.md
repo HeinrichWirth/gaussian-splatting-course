@@ -2,7 +2,7 @@
 
 [Русский](CURRICULUM_ru.md) · [Published lessons](README.md#available-materials) · [Interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)
 
-This is the curriculum for the next edition of the course. Preparation P01–P03, camera topics C01–C07, geometry G01–G06, estimation M01–M04, calibration and camera reconstruction R01–R09 and the 30 lessons of the previous six blocks are published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
+This is the curriculum for the next edition of the course. Preparation P01–P03, camera topics C01–C07, geometry G01–G06, estimation M01–M04, calibration and camera reconstruction R01–R09, Gaussians and rendering S01–S08, and the 30 lessons of the previous six blocks are published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
 
 The route starts with the camera and ends with a static and a dynamic reconstruction from an independent capture, checked against new observations and ready to view. Along the way, a photograph becomes an array of numbers, coordinates become a pixel, and several pixels constrain the shape of a scene. Each new operation appears alongside the problem that calls for it.
 

@@ -46,10 +46,10 @@ class ExportLinkTests(unittest.TestCase):
                                  for cell in lesson["cells"] if cell["type"] == "text")
                 self.assertIn(f"](#/{language}/6)", text)
                 expected = list(range(1,31)) + [f"{chapter}-{n:02}" for chapter,stop in
-                    [('prep',4),('camera',8),('geometry',7),('estimation',5),('calibration',4),('sfm',7)]
+                    [('prep',4),('camera',8),('geometry',7),('estimation',5),('calibration',4),('sfm',7),('render',9)]
                     for n in range(1,stop)]
                 self.assertEqual([lesson["number"] for lesson in lessons], expected)
-                self.assertEqual([lesson["block"] for lesson in lessons], [1]*5+[2]*4+[3]*6+[4]*6+[5]*5+[6]*4+["P"]*3+["C"]*7+["G"]*6+["M"]*4+["R"]*9)
+                self.assertEqual([lesson["block"] for lesson in lessons], [1]*5+[2]*4+[3]*6+[4]*6+[5]*5+[6]*4+["P"]*3+["C"]*7+["G"]*6+["M"]*4+["R"]*9+["S"]*8)
                 self.assertNotRegex(text, r"\]\(\.\./\.\./README(?:_ru)?\.md(?:#|\))")
 
     def test_exporter_uses_notebooks_inside_this_repository(self):

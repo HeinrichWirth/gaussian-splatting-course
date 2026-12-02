@@ -1,0 +1,10 @@
+.render-geometry-lab figure{margin:0;min-width:0}
+.render-geometry-lab figcaption{margin:0 0 .65rem;font-size:.9rem;color:var(--text-muted,#65758a)}
+.render-geometry-lab canvas{display:block;width:100%;height:auto;border-radius:12px}
+.render-geometry-lab table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.83rem}
+.render-geometry-lab th,.render-geometry-lab td{padding:.45rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.render-geometry-lab th{width:49%;font-weight:500}
+.render-geometry-lab td{white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.render-geometry-message{margin:.4rem 0 0;font-size:.85rem;line-height:1.55}
+.render-geometry-lab .control input[type=number]{max-width:7rem}
+@media(max-width:560px){.render-geometry-lab th{width:44%}.render-geometry-lab table{font-size:.76rem}}
