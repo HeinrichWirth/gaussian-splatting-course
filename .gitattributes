@@ -5,3 +5,11 @@ site/dist/data/calibration-example/LICENSE-OpenCV.txt -text
 # Numeric checkpoints and snapshots carry byte hashes across platforms.
 data/static-training-example/**/*.json -text
 site/dist/data/static-training-example/**/*.json -text
+
+# The training provenance records these source files by their exact bytes.
+data/sfm-example/scene.json -text
+data/sfm-example/report.json -text
+site/dist/data/sfm-example/scene.json -text
+site/dist/data/sfm-example/report.json -text
+data/sfm-example/manifest.json -text
+site/dist/data/sfm-example/manifest.json -text
