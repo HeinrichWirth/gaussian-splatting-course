@@ -154,6 +154,45 @@ class MaterialTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 github_markdown(source)
 
+    def test_github_mixed_math_in_details_protects_inline_delimiters(self):
+        # GitHub rendered this lesson-4 answer's display formula as literal
+        # code while its ordinary inline determinant still rendered as math.
+        matrix = r"\frac14\begin{bmatrix}1&0\\0&4\end{bmatrix}=\begin{bmatrix}0.25&0\\0&1\end{bmatrix}."
+        source = ("Outside $x=1$.\n\n<details>\n<summary>Answer</summary>\n\n"
+                  "The determinant is $4\\cdot1-0\\cdot0=4$.\n\n"
+                  f"$$\n{matrix}\n$$\n\nThen $A>0$.\n\n</details>\n")
+        expected = ("Outside $x=1$.\n\n<details>\n<summary>Answer</summary>\n\n"
+                    "The determinant is $`4\\cdot1-0\\cdot0=4`$.\n\n"
+                    f"```math\n{matrix}\n```\n\nThen $`A>0`$.\n\n</details>\n")
+        self.assertEqual(github_markdown(source), expected)
+        self.assertEqual(github_markdown(expected), expected)
+
+    def test_github_details_protection_preserves_code_escapes_and_attributes(self):
+        preserved = (r"Literal \$5; `price = '$x$'`; ``$n$ and `nested` code``; "
+                     "$`q`$; <span title='$attribute$'>text</span>.\n"
+                     "````markdown\n<details>\n```math\nx=$fake$\n```\n</details>\n````\n")
+        prose = r"$x<y$ and $y>0$; $\text{\$}n$; \\$z$."
+        protected = r"$`x<y`$ and $`y>0`$; $`\text{\$}n`$; \\$`z`$."
+        source = "<details>\n<summary>Answer</summary>\n\n" + preserved + prose + "\n\n$$\nx=1\n$$\n\n</details>"
+        expected = "<details>\n<summary>Answer</summary>\n\n" + preserved + protected + "\n\n```math\nx=1\n```\n\n</details>"
+        self.assertEqual(github_markdown(source), expected)
+
+    def test_github_details_protection_handles_nested_scopes(self):
+        source = ("<details open>\n<summary>Outer $a$</summary>\n\n$b$.\n\n"
+                  "<details>\n<summary>Inner</summary>\n\n$c$.\n\n$$\nc=3\n$$\n\n</details>\n\n$d$.\n\n</details>\n\n"
+                  "<details>\n<summary>Unrelated</summary>\n\n$e$.\n\n</details>")
+        expected = source.replace("$$\nc=3\n$$", "```math\nc=3\n```")
+        for symbol in "abcd":
+            expected = expected.replace(f"${symbol}$", f"$`{symbol}`$")
+        self.assertEqual(github_markdown(source), expected)
+
+    def test_github_details_without_display_math_stay_unchanged(self):
+        source = ("```math\nx=1\n```\n\n"
+                  "<details>\n<summary>Only inline</summary>\n\n$x$. "
+                  "`<details>` and `</details>` are examples.\n\n</details>\n\n"
+                  "<!-- <details> -->\n$x$.\n\n```math\nx=2\n```\n<!-- </details> -->")
+        self.assertEqual(github_markdown(source), source)
+
     def test_github_math_rejects_unsupported_phantom(self):
         for source in (r"The root: $\sqrt{\phantom{9}}$.", "$$\n\\sqrt{\\phantom{9}}\n$$"):
             with self.assertRaisesRegex(ValueError, "phantom"):

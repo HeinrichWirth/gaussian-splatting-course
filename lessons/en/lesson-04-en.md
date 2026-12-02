@@ -664,9 +664,9 @@ The same result can be written as a sum of two squares:
 q=\frac{d_x^2}{A}+\frac{A}{\Delta}\left(d_y-\frac{B}{A}d_x\right)^2.
 ```
 
-Expanding the second square gives $Ad_y^2/\Delta-2Bd_xd_y/\Delta+B^2d_x^2/(A\Delta)$. After adding $d_x^2/A$, the total coefficient of $d_x^2$ is $(\Delta+B^2)/(A\Delta)=AC/(A\Delta)=C/\Delta$. We have recovered the original expression.
+Expanding the second square gives $`Ad_y^2/\Delta-2Bd_xd_y/\Delta+B^2d_x^2/(A\Delta)`$. After adding $`d_x^2/A`$, the total coefficient of $`d_x^2`$ is $`(\Delta+B^2)/(A\Delta)=AC/(A\Delta)=C/\Delta`$. We have recovered the original expression.
 
-If $A>0$ and $\Delta>0$, both square coefficients are positive. When $d_x\ne0$, the first term is positive. When $d_x=0$ but $d_y\ne0$, the second is positive. Every nonzero offset therefore gives $q>0$.
+If $`A>0`$ and $`\Delta>0`$, both square coefficients are positive. When $`d_x\ne0`$, the first term is positive. When $`d_x=0`$ but $`d_y\ne0`$, the second is positive. Every nonzero offset therefore gives $`q>0`$.
 
 </details>
 
@@ -775,7 +775,7 @@ Applying “one divided by every entry” to `[[4,0],[0,1]]` causes a problem. W
 <details>
 <summary>Worked answer</summary>
 
-The off-diagonal entries would require division by zero. Yet the matrix is valid: its determinant is $4\cdot1-0\cdot0=4$. The inverse formula gives
+The off-diagonal entries would require division by zero. Yet the matrix is valid: its determinant is $`4\cdot1-0\cdot0=4`$. The inverse formula gives
 
 ```math
 \frac14\begin{bmatrix}1&0\\0&4\end{bmatrix}=\begin{bmatrix}0.25&0\\0&1\end{bmatrix}.
