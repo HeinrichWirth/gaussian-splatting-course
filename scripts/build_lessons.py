@@ -21,136 +21,35 @@ CHAPTERS = {"lesson": PUBLISHED_LESSONS, "prep": range(1, 4), "camera": range(1,
             "geometry": range(1, 7), "estimation": range(1, 5), "calibration": range(1, 4)}
 
 
-def protect_details_inline_math(text: str) -> str:
-    """Avoid GitHub's mixed inline/display-math bug inside HTML details.
-
-    Only details containing fenced math need the protected $`...`$ form.
-    Mask code and HTML while retaining offsets, so examples and attributes
-    cannot be mistaken for formulas or for real details boundaries.
-    """
-    if (not re.search(r"<details\b", text, re.IGNORECASE)
-            or not re.search(r"^ {0,3}(?:`{3,}|~{3,})math[ \t]*$", text, re.MULTILINE)):
-        return text
-    masked = list(text)
-    displays: list[int] = []
-
-    def mask(start: int, end: int) -> None:
-        masked[start:end] = ["\n" if char == "\n" else " " for char in text[start:end]]
-
-    def escaped(index: int) -> bool:
-        previous = index - 1
-        while previous >= 0 and text[previous] == "\\":
-            previous -= 1
-        return (index - previous - 1) % 2 == 1
-
-    fence: tuple[str, int] | None = None
-    offset = 0
-    for line in text.splitlines(keepends=True):
-        found = re.match(r"^ {0,3}(`{3,}|~{3,})([^\n]*)", line)
-        if fence is not None:
-            mask(offset, offset + len(line))
-            if (found and found[1][0] == fence[0] and len(found[1]) >= fence[1]
-                    and not found[2].strip()):
-                fence = None
-        elif found:
-            fence = (found[1][0], len(found[1]))
-            if found[2].strip() == "math":
-                displays.append(offset)
-            mask(offset, offset + len(line))
-        offset += len(line)
-
-    # Code spans can contain newlines and shorter runs of backticks.
-    prose = "".join(masked)
-    offset = 0
-    while opening := re.search(r"`+", prose[offset:]):
-        start = offset + opening.start()
-        end = offset + opening.end()
-        ticks = opening[0]
-        if escaped(start):
-            offset = end
-            continue
-        closing = re.search(r"(?<!`)" + re.escape(ticks) + r"(?!`)", prose[end:])
-        if closing is None:
-            offset = end
-            continue
-        finish = end + closing.end()
-        if (start > 0 and text[start - 1] == "$" and not escaped(start - 1)
-                and finish < len(text) and text[finish] == "$"
-                and (start < 2 or text[start - 2] != "$")
-                and (finish + 1 == len(text) or text[finish + 1] != "$")):
-            # An already protected inline formula must remain byte-for-byte.
-            mask(start - 1, finish + 1)
-        else:
-            mask(start, finish)
-        offset = finish
-
-    stack: list[int] = []
-    ranges: list[tuple[int, int]] = []
-    formulas: list[tuple[int, int]] = []
-    tags = re.compile(r"<!--[\s\S]*?-->|</?[A-Za-z][A-Za-z0-9:-]*(?:\s[^<>]*)?\s*/?>")
-    prose = "".join(masked)
-    index = 0
-    while index < len(prose):
-        # Consume a complete inline formula before looking for HTML inside it;
-        # inequalities such as $x<y$ must not become accidental HTML tags.
-        tag = tags.match(prose, index) if prose[index] == "<" else None
-        if tag:
-            if re.fullmatch(r"<details(?:\s[^>]*)?>", tag[0], re.IGNORECASE):
-                stack.append(tag.end())
-            elif re.fullmatch(r"</details\s*>", tag[0], re.IGNORECASE) and stack:
-                start = stack.pop()
-                if any(start <= position < tag.start() for position in displays):
-                    ranges.append((start, tag.start()))
-            index = tag.end()
-            continue
-        if (prose[index] != "$" or escaped(index)
-                or (index and prose[index - 1] == "$")
-                or prose[index:index + 2] == "$$"):
-            index += 1
-            continue
-        closing = index + 1
-        while closing < len(prose) and prose[closing] != "\n":
-            if prose[closing] == "$" and not escaped(closing):
-                break
-            closing += 1
-        if (closing < len(prose) and prose[closing] == "$"
-                and prose[closing:closing + 2] != "$$"
-                and prose[index + 1:closing].strip()
-                and "`" not in text[index + 1:closing]):
-            formulas.append((index, closing))
-            index = closing + 1
-        else:
-            index += 1
-    for start in stack:
-        if any(position >= start for position in displays):
-            ranges.append((start, len(text)))
-    insertions = [position for opening, closing in formulas
-                  if any(start <= opening < closing < end for start, end in ranges)
-                  for position in (opening + 1, closing)]
-    for position in reversed(insertions):
-        text = text[:position] + "`" + text[position:]
-    return text
-
-
 def github_markdown(text: str) -> str:
     """Protect display math from Markdown parsing with GitHub's math fences.
 
     A bare ``=`` in a dollar-delimited derivation becomes a setext heading
     before GitHub reaches MathJax. Fenced math keeps the TeX intact. Notebook
     cells retain their dollar delimiters because Jupyter uses those directly.
-    Mixed math in HTML details uses protected inline delimiters; ordinary
-    code examples, display TeX, and the collapsible markup stay unchanged.
+    GitHub can show math fences inside details as literal code. There, a
+    centred div isolates protected inline math with displaystyle instead.
+    Ordinary inline prose and the collapsible markup stay unchanged.
     """
     result: list[str] = []
     math_lines: list[str] | None = None
     code_fence: tuple[str, int] | None = None
+    details_depth = 0
 
     def emit_math() -> None:
         if not math_lines or not any(line.strip() for line in math_lines):
             raise ValueError("Empty display-math block")
         if result and result[-1].strip():
             result.append("")
-        result.extend(["```math", *math_lines, "```"])
+        if details_depth:
+            tex = " ".join(line.strip() for line in math_lines)
+            if re.search(r"(?<!\\)(?:\\\\)*%", tex):
+                raise ValueError("Display math in details cannot contain TeX comments; remove unescaped % before flattening")
+            if "`" in tex:
+                raise ValueError("Display math in details cannot contain backticks; use a TeX command for the symbol")
+            result.extend(['<div align="center">', "", "$`\\displaystyle " + tex + "`$", "", "</div>"])
+        else:
+            result.extend(["```math", *math_lines, "```"])
 
     for line in text.splitlines():
         stripped = line.strip()
@@ -204,10 +103,14 @@ def github_markdown(text: str) -> str:
                 math_lines = [remainder] if remainder else []
         else:
             result.append(line)
+            # Code spans and formulas may themselves show HTML as examples.
+            tags = re.sub(r"<!--.*?-->", "", prose)
+            tags = re.sub(r"(?<![\\$])\$(?!\$)(?:\\.|[^$\\\n])+\$(?!\$)", "", tags)
+            for tag in re.finditer(r"</?details(?:\s[^>]*)?>", tags, re.IGNORECASE):
+                details_depth = max(0, details_depth + (-1 if tag[0].startswith("</") else 1))
     if math_lines is not None:
         raise ValueError("Unclosed display-math block: missing closing $$")
-    exported = "\n".join(result) + ("\n" if text.endswith("\n") else "")
-    return protect_details_inline_math(exported)
+    return "\n".join(result) + ("\n" if text.endswith("\n") else "")
 
 
 def markdown_target(language: str, number: int, chapter: str = "lesson") -> Path:

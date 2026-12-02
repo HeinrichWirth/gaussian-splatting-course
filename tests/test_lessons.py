@@ -148,13 +148,13 @@ class MaterialTests(unittest.TestCase):
     def test_github_math_keeps_examples_and_details_intact(self):
         example = '```python\ntext = "$$"\n```\n\n'
         details = "<details>\n<summary>Answer</summary>\n\n$$\nx=1\n$$\n\n</details>"
-        expected = example + details.replace("$$\nx=1\n$$", "```math\nx=1\n```")
+        expected = example + details.replace("$$\nx=1\n$$", '<div align="center">\n\n$`\\displaystyle x=1`$\n\n</div>')
         self.assertEqual(github_markdown(example + details), expected)
         for source in ("$$\nx=1", "$$\n$$"):
             with self.assertRaises(ValueError):
                 github_markdown(source)
 
-    def test_github_mixed_math_in_details_protects_inline_delimiters(self):
+    def test_github_mixed_math_in_details_isolates_display_formula(self):
         # GitHub rendered this lesson-4 answer's display formula as literal
         # code while its ordinary inline determinant still rendered as math.
         matrix = r"\frac14\begin{bmatrix}1&0\\0&4\end{bmatrix}=\begin{bmatrix}0.25&0\\0&1\end{bmatrix}."
@@ -162,8 +162,8 @@ class MaterialTests(unittest.TestCase):
                   "The determinant is $4\\cdot1-0\\cdot0=4$.\n\n"
                   f"$$\n{matrix}\n$$\n\nThen $A>0$.\n\n</details>\n")
         expected = ("Outside $x=1$.\n\n<details>\n<summary>Answer</summary>\n\n"
-                    "The determinant is $`4\\cdot1-0\\cdot0=4`$.\n\n"
-                    f"```math\n{matrix}\n```\n\nThen $`A>0`$.\n\n</details>\n")
+                    "The determinant is $4\\cdot1-0\\cdot0=4$.\n\n"
+                    f'<div align="center">\n\n$`\\displaystyle {matrix}`$\n\n</div>\n\nThen $A>0$.\n\n</details>\n')
         self.assertEqual(github_markdown(source), expected)
         self.assertEqual(github_markdown(expected), expected)
 
@@ -172,19 +172,29 @@ class MaterialTests(unittest.TestCase):
                      "$`q`$; <span title='$attribute$'>text</span>.\n"
                      "````markdown\n<details>\n```math\nx=$fake$\n```\n</details>\n````\n")
         prose = r"$x<y$ and $y>0$; $\text{\$}n$; \\$z$."
-        protected = r"$`x<y`$ and $`y>0`$; $`\text{\$}n`$; \\$`z`$."
         source = "<details>\n<summary>Answer</summary>\n\n" + preserved + prose + "\n\n$$\nx=1\n$$\n\n</details>"
-        expected = "<details>\n<summary>Answer</summary>\n\n" + preserved + protected + "\n\n```math\nx=1\n```\n\n</details>"
+        expected = "<details>\n<summary>Answer</summary>\n\n" + preserved + prose + '\n\n<div align="center">\n\n$`\\displaystyle x=1`$\n\n</div>\n\n</details>'
         self.assertEqual(github_markdown(source), expected)
 
     def test_github_details_protection_handles_nested_scopes(self):
         source = ("<details open>\n<summary>Outer $a$</summary>\n\n$b$.\n\n"
                   "<details>\n<summary>Inner</summary>\n\n$c$.\n\n$$\nc=3\n$$\n\n</details>\n\n$d$.\n\n</details>\n\n"
                   "<details>\n<summary>Unrelated</summary>\n\n$e$.\n\n</details>")
-        expected = source.replace("$$\nc=3\n$$", "```math\nc=3\n```")
-        for symbol in "abcd":
-            expected = expected.replace(f"${symbol}$", f"$`{symbol}`$")
+        expected = source.replace("$$\nc=3\n$$", '<div align="center">\n\n$`\\displaystyle c=3`$\n\n</div>')
         self.assertEqual(github_markdown(source), expected)
+
+    def test_github_details_display_handles_equals_lines_and_rejects_comments(self):
+        wrap = lambda tex: "<details>\n<summary>Answer</summary>\n\n$$\n" + tex + "\n$$\n\n</details>"
+        tex = "\\begin{aligned}\nx^2\n=\nx\\cdot x\\\\\ny&=2\n\\end{aligned}"
+        expected = ('<details>\n<summary>Answer</summary>\n\n<div align="center">\n\n'
+                    '$`\\displaystyle \\begin{aligned} x^2 = x\\cdot x\\\\ y&=2 \\end{aligned}`$\n\n</div>\n\n</details>')
+        self.assertEqual(github_markdown(wrap(tex)), expected)
+        for invalid in ("x=1 % comment\ny=2", r"x=1\\% comment", "x=`symbol`"):
+            with self.subTest(tex=invalid), self.assertRaisesRegex(ValueError, "comments|backticks"):
+                github_markdown(wrap(invalid))
+        escaped = r"p=50\%"
+        self.assertIn("$`\\displaystyle " + escaped + "`$", github_markdown(wrap(escaped)))
+        self.assertEqual(github_markdown("$$\nx=1 % comment\n$$"), "```math\nx=1 % comment\n```")
 
     def test_github_details_without_display_math_stay_unchanged(self):
         source = ("```math\nx=1\n```\n\n"
@@ -267,7 +277,7 @@ class MaterialTests(unittest.TestCase):
         supported = r"The diagonal: $\mathrm{diag}(4,1)$."
         self.assertEqual(github_markdown(supported), supported)
 
-    def test_every_display_formula_is_exported_as_fenced_math(self):
+    def test_every_display_formula_is_exported_without_changing_tex(self):
         for language in ("ru", "en"):
             for chapter, numbers in CHAPTERS.items():
                 for lesson in numbers:
@@ -278,8 +288,10 @@ class MaterialTests(unittest.TestCase):
                             if cell.cell_type == "markdown":
                                 formulas.extend(re.findall(r"(?ms)^\$\$\n(.*?)\n\$\$$", cell.source))
                         exported = markdown_target(language, lesson, chapter).read_text(encoding="utf-8")
-                        rendered_formulas = re.findall(r"(?ms)^```math\n(.*?)\n```$", exported)
-                        self.assertEqual(rendered_formulas, formulas)
+                        protected = r"(?ms)^```math\n(.*?)\n```$|^\$`\\displaystyle ([^\n]+)`\$$"
+                        rendered_formulas = [fenced or isolated for fenced, isolated in re.findall(protected, exported)]
+                        normalized = lambda items: [re.sub(r"\s+", " ", item).strip() for item in items]
+                        self.assertEqual(normalized(rendered_formulas), normalized(formulas))
                         self.assertNotRegex(exported, r"(?m)^\$\$$")
 
     def test_notebooks_executed_and_translations_structurally_match(self):

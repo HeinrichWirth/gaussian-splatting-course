@@ -212,14 +212,13 @@ Moving the camera forward by 2 m changes their depths to 2 and 6 m. The offsets 
 <details>
 <summary>A changed example</summary>
 
-Point $`(0,0,2)`$ m always projects to the principal point. After our crop and resize this is $`(119.5,99.5)`$, not the old centre $`(319.5,239.5)`$. Point $`(1,0.5,8)`$ m initially projects to $`(419.5,289.5)`$; after processing it gives:
+Point $(0,0,2)$ m always projects to the principal point. After our crop and resize this is $(119.5,99.5)$, not the old centre $(319.5,239.5)$. Point $(1,0.5,8)$ m initially projects to $(419.5,289.5)$; after processing it gives:
 
-```math
-\begin{aligned}
-u'&=(419.5-80+0.5)/2-0.5=169.5,\\
-v'&=(289.5-40+0.5)/2-0.5=124.5.
-\end{aligned}
-```
+<div align="center">
+
+$`\displaystyle \begin{aligned} u'&=(419.5-80+0.5)/2-0.5=169.5,\\ v'&=(289.5-40+0.5)/2-0.5=124.5. \end{aligned}`$
+
+</div>
 
 </details>
 
