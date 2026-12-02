@@ -167,6 +167,20 @@ class MaterialTests(unittest.TestCase):
         for text in ("Along the world axis $x$.", "Example: `world-$x$`"):
             self.assertEqual(github_markdown(text), text)
 
+    def test_github_inline_matrices_require_display_math(self):
+        # This source was valid TeX but remained literal text in GitHub Preview.
+        matrix = r"B_0=\begin{bmatrix}1&-1\\2&-2\end{bmatrix}"
+        for environment in ("matrix", "bmatrix", "pmatrix", "Bmatrix", "vmatrix", "Vmatrix", "smallmatrix", "array"):
+            source = matrix.replace("bmatrix", environment)
+            with self.subTest(environment=environment), self.assertRaisesRegex(ValueError, "display math"):
+                github_markdown(f"The matrix ${source}$ maps a direction to zero.")
+        with self.assertRaisesRegex(ValueError, "display math"):
+            github_markdown(f"<details>\n<summary>Answer</summary>\n\n${matrix}$\n\n</details>")
+        display = f"Before.\n\n$$\n{matrix}\n$$\n\nAfter."
+        self.assertEqual(github_markdown(display), f"Before.\n\n```math\n{matrix}\n```\n\nAfter.")
+        for source in (f"Example: `${matrix}$`", f"```tex\n${matrix}$\n```", r"A row vector $[a,b]$."):
+            self.assertEqual(github_markdown(source), source)
+
     def test_github_inline_math_rejects_glued_ranges_and_suffixes(self):
         for dash in ("-", "–", "—"):
             with self.subTest(dash=dash), self.assertRaisesRegex(ValueError, "dash between inline formulas"):

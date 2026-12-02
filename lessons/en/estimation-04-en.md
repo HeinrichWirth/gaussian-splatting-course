@@ -252,7 +252,13 @@ For our $B$, a unit vector has $\alpha^2+\beta^2=1$. Its squared length after mu
 
 The minimum 1 occurs at $\alpha=0$ and $\beta=1$ or $-1$, meaning $h=\pm v_2$. This is the least-stretched direction. For general $A=U\Sigma V^T$, the same sum contains all the squared singular values. A unit vector minimizes it by pointing entirely along the smallest one. The solution is therefore the last column of $V$, with values ordered largest first. NumPy returns `Vh`, which is $V^T$ for real matrices: the vector is in **the last row of `Vh`**.
 
-For $B_0=\begin{bmatrix}1&-1\\2&-2\end{bmatrix}$, direction $(1,1)^T/\sqrt2$ maps exactly to zero. The other direction $(1,-1)^T/\sqrt2$ becomes $(\sqrt2,2\sqrt2)^T$, whose length is $\sqrt{2+8}=\sqrt{10}$. The singular values are now $\sqrt{10}$ and 0, with rank 1. The homogeneous solution is exact here. With noisy data the final stretch is usually small but nonzero: the direction leaves the smallest residual, not necessarily zero residual.
+Another matrix gives an exact null direction:
+
+```math
+B_0=\begin{bmatrix}1&-1\\2&-2\end{bmatrix}.
+```
+
+Direction $(1,1)^T/\sqrt2$ maps exactly to zero. The other direction $(1,-1)^T/\sqrt2$ becomes $(\sqrt2,2\sqrt2)^T$, whose length is $\sqrt{2+8}=\sqrt{10}$. The singular values are now $\sqrt{10}$ and 0, with rank 1. The homogeneous solution is exact here. With noisy data the final stretch is usually small but nonzero: the direction leaves the smallest residual, not necessarily zero residual.
 
 R03 will use this construction to recover a plane transformation. The length constraint removes an arbitrary coefficient multiplier; it does not by itself establish the physical scale of the scene.
 

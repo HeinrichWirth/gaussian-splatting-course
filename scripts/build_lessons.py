@@ -60,6 +60,10 @@ def github_markdown(text: str) -> str:
                 raise ValueError("GitHub needs a word boundary before inline math; rephrase the hyphenated term")
             inline_math = list(re.finditer(r"(?<![\\$])\$(?!\$)(?:\\.|[^$\\\n])+\$(?!\$)", prose))
             for formula in inline_math:
+                # GitHub Preview can leave an inline matrix as literal TeX even
+                # though the same source is valid in Jupyter and KaTeX.
+                if re.search(r"\\begin\{(?:[pbBvV]?matrix|smallmatrix|array)\}", formula[0]):
+                    raise ValueError("Matrix environments must use display math for reliable GitHub rendering")
                 if formula.end() < len(prose) and prose[formula.end()].isalpha():
                     raise ValueError("GitHub needs a word boundary after inline math; separate the following letters")
             for left, right in zip(inline_math, inline_math[1:]):

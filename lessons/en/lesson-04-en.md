@@ -775,7 +775,13 @@ Applying “one divided by every entry” to `[[4,0],[0,1]]` causes a problem. W
 <details>
 <summary>Worked answer</summary>
 
-The off-diagonal entries would require division by zero. Yet the matrix is valid: its determinant is $4\cdot1-0\cdot0=4$. The inverse formula gives $\frac14\begin{bmatrix}1&0\\0&4\end{bmatrix}=\begin{bmatrix}0.25&0\\0&1\end{bmatrix}$. The two nonzero diagonal scales are inverted, while the zeros stay zero. Nonzero off-diagonal entries require the general formula, not element-by-element reciprocals.
+The off-diagonal entries would require division by zero. Yet the matrix is valid: its determinant is $4\cdot1-0\cdot0=4$. The inverse formula gives
+
+```math
+\frac14\begin{bmatrix}1&0\\0&4\end{bmatrix}=\begin{bmatrix}0.25&0\\0&1\end{bmatrix}.
+```
+
+The two nonzero diagonal scales are inverted, while the zeros stay zero. Nonzero off-diagonal entries require the general formula, not element-by-element reciprocals.
 
 </details>
 
