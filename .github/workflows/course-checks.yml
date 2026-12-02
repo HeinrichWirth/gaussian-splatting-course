@@ -32,5 +32,8 @@ jobs:
         env:
           MPLBACKEND: Agg
         run: python -m unittest discover -s tests -v
-      - name: Execute all 30 notebooks
-        run: python scripts/build_lessons.py --languages ${{ matrix.language }}
+      - name: Execute all published notebooks
+        run: |
+          python scripts/build_lessons.py --chapter prep --languages ${{ matrix.language }}
+          python scripts/build_lessons.py --chapter camera --languages ${{ matrix.language }}
+          python scripts/build_lessons.py --languages ${{ matrix.language }}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {experiments} from '../dist/experiments.js';
-import {blocks, names, descriptions, lessonNumbers, blockForLesson, parseRoute} from '../dist/curriculum.js';
+import {blocks, names, descriptions, lessonNumbers, orderedLessons, lessonInfo, blockForLesson, parseRoute} from '../dist/curriculum.js';
 
 test('published lessons have a block, both languages, and working deep routes', () => {
   assert.deepEqual(lessonNumbers, Array.from({length: 30}, (_, index) => index + 1));
@@ -19,7 +19,18 @@ test('published lessons have a block, both languages, and working deep routes', 
 });
 
 test('a future lesson number cannot silently open a different lesson', () => {
-  for (const hash of ['#/ru/31','#/en/99','#/ru/6oops']) assert.equal(parseRoute(hash).number,0);
+  for (const hash of ['#/ru/31','#/en/99','#/ru/6oops','#/en/camera-08','#/ru/prep-04']) assert.equal(parseRoute(hash).number,0);
+});
+
+test('preparation and camera precede the existing lessons without changing their URLs',()=>{
+  assert.equal(orderedLessons.length,40);
+  assert.deepEqual(orderedLessons.slice(0,3),['prep-01','prep-02','prep-03']);
+  assert.equal(orderedLessons[9],'camera-07');assert.equal(orderedLessons[10],1);
+  for(const lang of ['ru','en'])for(const number of orderedLessons){
+    assert.deepEqual(parseRoute(`#/${lang}/${number}?s=3`),{language:lang,number});
+    assert.ok(lessonInfo(number,lang).title);assert.ok(lessonInfo(number,lang).description);
+    assert.ok(blockForLesson(number));
+  }
 });
 
 test('every bilingual notebook opens its registered browser experiment', () => {

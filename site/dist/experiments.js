@@ -1,4 +1,6 @@
 import {mountTrack,mountLedger,mountRegion} from './labs/photo-inspection.js';
+import {mountSensor,mountField,mountFocus,mountShutter,mountNoise,mountColor,mountCapture as mountCameraCapture} from './labs/camera.js';
+import {mountNumbers,mountCode,mountImage,photoGallery} from './labs/preparation.js';
 import {mountScene,mountBell} from './labs/foundations.js';
 import {mountPlane,mountCovariance} from './labs/plane.js';
 import {mountEditor} from './labs/editor.js';
@@ -12,6 +14,11 @@ import {mountStorageBudget, mountStaticCodec, mountMotionCodec, mountCodecStudy}
 
 // The disclosure beside each experiment opens the same module that draws it.
 export const experiments = {
+  'prep-numbers':[mountNumbers,'preparation'], 'prep-code':[mountCode,'preparation'], 'prep-image':[mountImage,'preparation'],
+  'camera-sensor':[mountSensor,'camera'], 'camera-field':[mountField,'camera'], 'camera-focus':[mountFocus,'camera'],
+  'camera-shutter':[mountShutter,'camera'], 'camera-noise':[mountNoise,'camera'], 'camera-color':[mountColor,'camera'], 'camera-capture':[mountCameraCapture,'camera'],
+  'camera-photos-field':[photoGallery('focal-length'),'preparation'], 'camera-photos-focus':[photoGallery('aperture'),'preparation'],
+  'camera-photos-shutter':[photoGallery('shutter'),'preparation'], 'camera-photos-noise':[photoGallery('noise'),'preparation'], 'camera-photos-color':[photoGallery('white-balance'),'preparation'],
   'photo-track': [mountTrack,'photo-inspection'], 'photo-ledger': [mountLedger,'photo-inspection'],
   'photo-region': [mountRegion,'photo-inspection'],
   scene: [mountScene, 'foundations'], bell: [mountBell, 'foundations'],

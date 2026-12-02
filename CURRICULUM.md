@@ -2,7 +2,7 @@
 
 [Русский](CURRICULUM_ru.md) · [Published lessons](README.md#available-materials) · [Interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)
 
-This is the curriculum for the next edition of the course. Thirty lessons in six blocks are currently published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
+This is the curriculum for the next edition of the course. Preparation P01–P03, camera topics C01–C07 and the 30 lessons of the previous six blocks are published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
 
 The route starts with the camera and ends with a static and a dynamic reconstruction from an independent capture, checked against new observations and ready to view. Along the way, a photograph becomes an array of numbers, coordinates become a pixel, and several pixels constrain the shape of a scene. Each new operation appears alongside the problem that calls for it.
 
@@ -12,7 +12,9 @@ Each topic starts with a concrete observation. An interactive experiment changes
 
 The tables connect each topic to its prerequisites, experiment and saved result. “Arithmetic” means addition, subtraction, multiplication and division. Fractions, negative numbers, powers, roots, averages and other necessary operations receive an explanation before they are used. Progress to the next topic follows a check of both the calculation and its meaning in the picture.
 
-Technical preparation P runs alongside the first introduction to the camera. Installation commands and instructions for running the experiments live in the README. The planned preparation section extends the current instructions through a first small, independently written script.
+Technical preparation P runs alongside the first introduction to the camera. Installation commands and instructions for running the experiments live in the README. The preparation section moves from arithmetic to a small script, an image array and a saved file.
+
+[Published sections P and C](README.md#a-new-beginning-from-numbers-to-a-camera) contain calculations, interactive experiments, worked answers and real reference photographs. Continuing captures A–C are prepared separately before reconstruction.
 
 ## P. Preparing an experiment
 

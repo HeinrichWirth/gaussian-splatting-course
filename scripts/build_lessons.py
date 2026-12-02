@@ -17,6 +17,7 @@ from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLISHED_LESSONS = range(1, 31)
+CHAPTERS = {"lesson": PUBLISHED_LESSONS, "prep": range(1, 4), "camera": range(1, 8)}
 
 
 def github_markdown(text: str) -> str:
@@ -83,9 +84,9 @@ def github_markdown(text: str) -> str:
     return "\n".join(result) + ("\n" if text.endswith("\n") else "")
 
 
-def markdown_target(language: str, number: int) -> Path:
+def markdown_target(language: str, number: int, chapter: str = "lesson") -> Path:
     suffix = "-en" if language == "en" else ""
-    return ROOT / "lessons" / language / f"lesson-{number:02}{suffix}.md"
+    return ROOT / "lessons" / language / f"{chapter}-{number:02}{suffix}.md"
 
 
 def rewrite_links(text: str, source: Path, target: Path) -> str:
@@ -99,20 +100,21 @@ def rewrite_links(text: str, source: Path, target: Path) -> str:
         path_part, sep, anchor = url.partition("#")
         resolved = (source.parent / path_part).resolve()
         if resolved.suffix == ".ipynb" and resolved.parent.name in ("ru", "en"):
-            number = int(re.search(r"lesson-(\d+)", resolved.stem).group(1))
-            resolved = markdown_target(resolved.parent.name, number)
+            chapter_match = re.fullmatch(r"(lesson|prep|camera)-(\d+)", resolved.stem)
+            if chapter_match:
+                resolved = markdown_target(resolved.parent.name, int(chapter_match[2]), chapter_match[1])
         relative = Path(os.path.relpath(resolved, target.parent)).as_posix()
         return match.group(1) + relative + (sep + anchor if sep else "") + ")"
 
     return re.sub(r"(!?\[[^\]]*\]\()([^\s)]+)\)", replace, text)
 
 
-def export_notebook(notebook, source: Path, target: Path, language: str, number: int) -> None:
-    notebook_link = f"../../notebooks/{language}/lesson-{number:02}.ipynb"
+def export_notebook(notebook, source: Path, target: Path, language: str, number: int, chapter: str = "lesson") -> None:
+    notebook_link = f"../../notebooks/{language}/{chapter}-{number:02}.ipynb"
     label = "Jupyter-ноутбук" if language == "ru" else "Jupyter notebook"
     parts = [f"[{label}]({notebook_link})\n"]
     image_number = 0
-    image_dir = ROOT / "assets" / f"lesson{number}" / language
+    image_dir = ROOT / "assets" / f"{chapter}{number}" / language
     image_dir.mkdir(parents=True, exist_ok=True)
     for cell in notebook.cells:
         if cell.cell_type == "markdown":
@@ -131,7 +133,7 @@ def export_notebook(notebook, source: Path, target: Path, language: str, number:
                         name = f"figure-{image_number:02}.png"
                         (image_dir / name).write_bytes(base64.b64decode(data["image/png"]))
                         alt = f"Рисунок {image_number}" if language == "ru" else f"Figure {image_number}"
-                        parts.append(f"![{alt}](../../assets/lesson{number}/{language}/{name})")
+                        parts.append(f"![{alt}](../../assets/{chapter}{number}/{language}/{name})")
                     elif "text/markdown" in data:
                         parts.append(github_markdown(data["text/markdown"]))
                     elif "text/plain" in data:
@@ -142,10 +144,10 @@ def export_notebook(notebook, source: Path, target: Path, language: str, number:
     target.write_text("\n\n".join(parts).rstrip() + "\n", encoding="utf-8")
 
 
-def build(execute: bool = True, numbers=PUBLISHED_LESSONS, languages=("ru", "en"), kernel="python3") -> None:
+def build(execute: bool = True, numbers=PUBLISHED_LESSONS, languages=("ru", "en"), kernel="python3", chapter="lesson") -> None:
     for language in languages:
         for number in numbers:
-            source = ROOT / "notebooks" / language / f"lesson-{number:02}.ipynb"
+            source = ROOT / "notebooks" / language / f"{chapter}-{number:02}.ipynb"
             notebook = nbformat.read(source, as_version=4)
             if execute:
                 client = NotebookClient(
@@ -167,17 +169,20 @@ def build(execute: bool = True, numbers=PUBLISHED_LESSONS, languages=("ru", "en"
                     ]
             nbformat.validate(notebook)
             nbformat.write(notebook, source)
-            export_notebook(notebook, source, markdown_target(language, number), language, number)
-            print(f"Built {language}/lesson-{number:02}", flush=True)
+            export_notebook(notebook, source, markdown_target(language, number, chapter), language, number, chapter)
+            print(f"Built {language}/{chapter}-{number:02}", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-execute", action="store_true", help="Export existing notebook outputs")
-    parser.add_argument("--lessons", type=int, nargs="+", choices=PUBLISHED_LESSONS,
-                        default=PUBLISHED_LESSONS, help="Lesson numbers to build (default: all)")
+    parser.add_argument("--chapter", choices=CHAPTERS, default="lesson", help="Notebook chapter")
+    parser.add_argument("--lessons", type=int, nargs="+", help="Numbers within the selected chapter (default: all)")
     parser.add_argument("--kernel", default="python3", help="Jupyter kernel with course dependencies")
     parser.add_argument("--languages", nargs="+", choices=["ru", "en"],
                         default=["ru", "en"], help="Languages to build (default: both)")
     args = parser.parse_args()
-    build(execute=not args.no_execute, numbers=args.lessons, languages=args.languages, kernel=args.kernel)
+    numbers = args.lessons or CHAPTERS[args.chapter]
+    if any(number not in CHAPTERS[args.chapter] for number in numbers):
+        parser.error("Lesson number outside the selected chapter")
+    build(execute=not args.no_execute, numbers=numbers, languages=args.languages, kernel=args.kernel, chapter=args.chapter)

@@ -12,6 +12,10 @@ def rewrite_course_links(text, lang):
     """Keep lesson navigation local and preserve README sections on GitHub."""
     text = re.sub(r'\((?:\.\./en/|\.\./ru/)?lesson-(\d+)\.ipynb\)',
                   lambda match: f'(#/{lang}/{int(match[1])})', text)
+    text = re.sub(r'\((?:\.\./en/|\.\./ru/)?((?:prep|camera)-\d+)\.ipynb\)',
+                  lambda match: f'(#/{lang}/{match[1]})', text)
+    text = re.sub(r'(!\[[^\]]*\])\(\.\./\.\./data/camera-examples/([^\s)]+)\)',
+                  r'\1(data/camera-examples/\2)', text)
 
     def readme_link(match):
         filename, anchor = match.groups()
@@ -120,10 +124,16 @@ The plot below fits the center using the whole curve. Blue is the target with ce
 
 
 def main():
+    photo_source = COURSE / 'data' / 'camera-examples'
+    if photo_source.exists():
+        shutil.copytree(photo_source, OUT / 'data' / 'camera-examples', dirs_exist_ok=True)
     for lang in ['ru','en']:
         lessons=[]
-        for number in range(1,31):
-            path=COURSE/'notebooks'/lang/f'lesson-{number:02}.ipynb'
+        entries = [('lesson', n) for n in range(1,31)] + [('prep', n) for n in range(1,4)] + [('camera', n) for n in range(1,8)]
+        for chapter, index in entries:
+            number = index if chapter == 'lesson' else f'{chapter}-{index:02}'
+            stem = f'{chapter}-{index:02}'
+            path=COURSE/'notebooks'/lang/f'{stem}.ipynb'
             notebook=json.loads(path.read_text(encoding='utf8'))
             tagged = any(any(tag.startswith('web-lab:') for tag in cell.get('metadata', {}).get('tags', []))
                          for cell in notebook['cells'])
@@ -145,7 +155,7 @@ def main():
                     if number == 5:
                         for j, output in enumerate(cell.get('outputs', [])):
                             if 'image/png' in output.get('data', {}):
-                                name=f'assets/{lang}/lesson-{number:02}-{i:02}-{j}.png'
+                                name=f'assets/{lang}/{stem}-{i:02}-{j}.png'
                                 dest=OUT/name; dest.parent.mkdir(parents=True,exist_ok=True)
                                 dest.write_bytes(base64.b64decode(''.join(output['data']['image/png'])))
                                 cells.append({'type':'image','src':name,'cell':i})
@@ -154,7 +164,7 @@ def main():
                     for j,output in enumerate(cell.get('outputs',[])):
                         data=output.get('data',{})
                         if 'image/png' in data:
-                            name=f'assets/{lang}/lesson-{number:02}-{i:02}-{j}.png'
+                            name=f'assets/{lang}/{stem}-{i:02}-{j}.png'
                             dest=OUT/name; dest.parent.mkdir(parents=True,exist_ok=True)
                             dest.write_bytes(base64.b64decode(''.join(data['image/png'])))
                             cells.append({'type':'image','src':name,'cell':i})
@@ -165,8 +175,8 @@ def main():
                         value=''.join(output['data']['text/plain'])
                         if not value.startswith(('<','VBox','HBox')): outputs.append(value)
                 cells.append({'type':'code','source':src,'output':'\n'.join(outputs),'cell':i})
-            block = next(i for i, last in enumerate((5, 9, 15, 21, 26, 30), start=1) if number <= last)
-            lessons.append({'number':number,'block':block,'title':title,'cells':cells,'source':f'https://github.com/HeinrichWirth/gaussian-splatting-course/blob/main/notebooks/{lang}/lesson-{number:02}.ipynb'})
+            block = next(i for i, last in enumerate((5, 9, 15, 21, 26, 30), start=1) if index <= last) if chapter == 'lesson' else {'prep':'P','camera':'C'}[chapter]
+            lessons.append({'number':number,'block':block,'title':title,'cells':cells,'source':f'https://github.com/HeinrichWirth/gaussian-splatting-course/blob/main/notebooks/{lang}/{stem}.ipynb'})
         (OUT/'content').mkdir(exist_ok=True)
         (OUT/'content'/f'{lang}.json').write_text(json.dumps(lessons,ensure_ascii=False),encoding='utf8')
     print(f'Exported {len(lessons)} lessons in Russian and English.')

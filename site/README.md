@@ -1,6 +1,6 @@
 # Gaussian Splatting — interactive course
 
-Thirty lessons in Russian and English, with browser experiments, worked mathematics, and the original Python calculations. The canonical materials live in the repository's [`notebooks/`](../notebooks/); this directory contains their browser presentation.
+Forty lessons in Russian and English, with browser experiments, worked mathematics, and the original Python calculations. Preparation and camera capture lead into the six Gaussian blocks. The canonical materials live in the repository's [`notebooks/`](../notebooks/); this directory contains their browser presentation.
 
 ## Local site
 
@@ -16,7 +16,7 @@ The complete site is in `dist/`. It needs no backend, Python kernel, API keys, o
 
 ## Content generation
 
-The exporter reads the 60 notebooks from the same repository, adapts their presentation to the browser controls, and writes lesson JSON and saved figures into `site/dist/`. Python 3 and its standard library are sufficient:
+The exporter reads the 80 notebooks from the same repository, adapts their presentation to the browser controls, and writes lesson JSON and saved figures into `site/dist/`. Python 3 and its standard library are sufficient:
 
 ```sh
 python site/scripts/export_content.py

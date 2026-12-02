@@ -14,7 +14,7 @@ import nbformat
 import numpy as np
 
 import course_demos as demos
-from scripts.build_lessons import PUBLISHED_LESSONS, github_markdown
+from scripts.build_lessons import CHAPTERS, PUBLISHED_LESSONS, github_markdown, markdown_target, rewrite_links
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -117,6 +117,27 @@ class WidgetTests(unittest.TestCase):
 
 
 class MaterialTests(unittest.TestCase):
+    def test_notebook_links_preserve_labels_anchors_and_language(self):
+        for language in ("ru", "en"):
+            other = "en" if language == "ru" else "ru"
+            source = ROOT / "notebooks" / language / "camera-03.ipynb"
+            target = markdown_target(language, 3, "camera")
+            suffix = "-en" if language == "en" else ""
+            other_suffix = "-en" if other == "en" else ""
+            for chapter in ("lesson", "prep", "camera"):
+                with self.subTest(language=language, chapter=chapter):
+                    text = (f"[Next topic]({chapter}-01.ipynb#example) "
+                            f"[Translation](../{other}/{chapter}-01.ipynb#example)")
+                    expected = (f"[Next topic]({chapter}-01{suffix}.md#example) "
+                                f"[Translation](../{other}/{chapter}-01{other_suffix}.md#example)")
+                    self.assertEqual(rewrite_links(text, source, target), expected)
+
+    def test_unrecognized_notebook_name_remains_a_valid_local_link(self):
+        source = ROOT / "notebooks" / "ru" / "camera-03.ipynb"
+        target = markdown_target("ru", 3, "camera")
+        self.assertEqual(rewrite_links("[Appendix](appendix.ipynb#notes)", source, target),
+                         "[Appendix](../../notebooks/ru/appendix.ipynb#notes)")
+
     def test_github_math_cannot_become_markdown_headings(self):
         # This exact layout broke on GitHub: bare equals signs became headings.
         source = "Before $x=1$.\n\n$$\nx^2\n=\nx\\cdot x\n$$\n\nAfter."
@@ -158,35 +179,64 @@ class MaterialTests(unittest.TestCase):
 
     def test_every_display_formula_is_exported_as_fenced_math(self):
         for language in ("ru", "en"):
-            for lesson in PUBLISHED_LESSONS:
-                nb = nbformat.read(ROOT/"notebooks"/language/f"lesson-{lesson:02}.ipynb", as_version=4)
-                formulas = []
-                for cell in nb.cells:
-                    if cell.cell_type == "markdown":
-                        formulas.extend(re.findall(r"(?ms)^\$\$\n(.*?)\n\$\$$", cell.source))
-                suffix = "-en" if language == "en" else ""
-                exported = (ROOT/"lessons"/language/f"lesson-{lesson:02}{suffix}.md").read_text(encoding="utf-8")
-                rendered_formulas = re.findall(r"(?ms)^```math\n(.*?)\n```$", exported)
-                self.assertEqual(rendered_formulas, formulas, f"{language}/lesson-{lesson:02}")
-                self.assertNotRegex(exported, r"(?m)^\$\$$")
+            for chapter, numbers in CHAPTERS.items():
+                for lesson in numbers:
+                    with self.subTest(language=language, chapter=chapter, lesson=lesson):
+                        nb = nbformat.read(ROOT/"notebooks"/language/f"{chapter}-{lesson:02}.ipynb", as_version=4)
+                        formulas = []
+                        for cell in nb.cells:
+                            if cell.cell_type == "markdown":
+                                formulas.extend(re.findall(r"(?ms)^\$\$\n(.*?)\n\$\$$", cell.source))
+                        exported = markdown_target(language, lesson, chapter).read_text(encoding="utf-8")
+                        rendered_formulas = re.findall(r"(?ms)^```math\n(.*?)\n```$", exported)
+                        self.assertEqual(rendered_formulas, formulas)
+                        self.assertNotRegex(exported, r"(?m)^\$\$$")
 
     def test_notebooks_executed_and_translations_structurally_match(self):
-        for lesson in PUBLISHED_LESSONS:
-            notebooks = []
-            for language in ("ru", "en"):
-                path = ROOT / "notebooks" / language / f"lesson-{lesson:02}.ipynb"
-                nb = nbformat.read(path, as_version=4)
-                nbformat.validate(nb)
-                images = 0
-                for cell in nb.cells:
-                    if cell.cell_type == "code":
-                        self.assertIsNotNone(cell.execution_count, str(path))
-                        for output in cell.outputs:
-                            self.assertNotEqual(output.output_type, "error", str(path))
-                            images += "image/png" in output.get("data", {})
-                self.assertGreaterEqual(images, 2)
-                notebooks.append(nb)
-            self.assertEqual([c.cell_type for c in notebooks[0].cells], [c.cell_type for c in notebooks[1].cells])
+        for chapter, numbers in CHAPTERS.items():
+            for lesson in numbers:
+                with self.subTest(chapter=chapter, lesson=lesson):
+                    notebooks = []
+                    for language in ("ru", "en"):
+                        path = ROOT / "notebooks" / language / f"{chapter}-{lesson:02}.ipynb"
+                        nb = nbformat.read(path, as_version=4)
+                        nbformat.validate(nb)
+                        images = 0
+                        for index, cell in enumerate(nb.cells):
+                            if cell.cell_type == "code":
+                                self.assertIsNotNone(cell.execution_count, f"{path}, cell {index}")
+                                for output in cell.outputs:
+                                    self.assertNotEqual(output.output_type, "error", f"{path}, cell {index}")
+                                    images += "image/png" in output.get("data", {})
+                        if chapter == "lesson":
+                            self.assertGreaterEqual(images, 2)
+                        notebooks.append(nb)
+                    self.assertEqual([c.cell_type for c in notebooks[0].cells], [c.cell_type for c in notebooks[1].cells])
+
+    def test_preparation_and_camera_illustrations_are_exported(self):
+        # P01/P03 explain a visible ruler or image array. C01–C06 have a
+        # numerical illustration and a photographic comparison. P02/C07 may
+        # teach through script output and saved records, without a plot quota.
+        minimum_images = {("prep", 1): 1, ("prep", 3): 1,
+                          **{("camera", number): 2 for number in range(1, 7)}}
+        for language in ("ru", "en"):
+            for chapter in ("prep", "camera"):
+                for lesson in CHAPTERS[chapter]:
+                    with self.subTest(language=language, chapter=chapter, lesson=lesson):
+                        source = ROOT / "notebooks" / language / f"{chapter}-{lesson:02}.ipynb"
+                        notebook = nbformat.read(source, as_version=4)
+                        images = sum("image/png" in output.get("data", {})
+                                     for cell in notebook.cells if cell.cell_type == "code"
+                                     for output in cell.outputs)
+                        self.assertGreaterEqual(images, minimum_images.get((chapter, lesson), 0))
+                        target = markdown_target(language, lesson, chapter)
+                        text = target.read_text(encoding="utf-8")
+                        paths = re.findall(r"!\[[^\]]*\]\((\.\./\.\./assets/"
+                                           + re.escape(f"{chapter}{lesson}/{language}/")
+                                           + r"figure-\d+\.png)\)", text)
+                        self.assertEqual(len(paths), images)
+                        for path in paths:
+                            self.assertTrue((target.parent / path).is_file(), f"{target}: {path}")
 
     def test_local_links_and_exported_figures(self):
         files = [ROOT/"README.md", ROOT/"README_ru.md", *sorted((ROOT/"lessons").glob("*/*.md"))]

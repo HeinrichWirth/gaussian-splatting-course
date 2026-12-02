@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "description": "Real photographic observations for the camera lessons. All paths are relative to this directory.",
+  "sources": {
+    "focal-length": {
+      "title": "24-72mm zoom demo.jpg",
+      "author": "Patche99z",
+      "source_url": "https://commons.wikimedia.org/wiki/File:24-72mm_zoom_demo.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/24-72mm_zoom_demo.jpg",
+      "original_dimensions_px": [
+        7368,
+        2000
+      ],
+      "original_bytes": 3024493,
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:24-72mm_zoom_demo.jpg",
+      "verified_on": "2026-12-01"
+    },
+    "aperture-f2.8": {
+      "title": "Aperture f2.8.jpg",
+      "author": "Koyaanis Qatsi",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aperture_f2.8.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Aperture_f2.8.jpg",
+      "original_dimensions_px": [
+        276,
+        204
+      ],
+      "original_bytes": 20742,
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Aperture_f2.8.jpg",
+      "verified_on": "2026-12-01"
+    },
+    "aperture-f22": {
+      "title": "Aperture f22.jpg",
+      "author": "Koyaanis Qatsi",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aperture_f22.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Aperture_f22.jpg",
+      "original_dimensions_px": [
+        276,
+        192
+      ],
+      "original_bytes": 25987,
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Aperture_f22.jpg",
+      "verified_on": "2026-12-01"
+    },
+    "aperture-f4": {
+      "title": "Aperture f4.jpg",
+      "author": "Koyaanis Qatsi",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aperture_f4.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Aperture_f4.jpg",
+      "original_dimensions_px": [
+        275,
+        192
+      ],
+      "original_bytes": 20064,
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Aperture_f4.jpg",
+      "verified_on": "2026-12-01"
+    },
+    "aperture-f8": {
+      "title": "Aperture f8.jpg",
+      "author": "Koyaanis Qatsi",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aperture_f8.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Aperture_f8.jpg",
+      "original_dimensions_px": [
+        276,
+        202
+      ],
+      "original_bytes": 25639,
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Aperture_f8.jpg",
+      "verified_on": "2026-12-01"
+    },
+    "nind-iso200": {
+      "title": "NIND droid ISO200.jpg",
+      "author": "Trougnouf (Benoit Brummer)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NIND_droid_ISO200.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/NIND_droid_ISO200.jpg",
+      "original_dimensions_px": [
+        4936,
+        3296
+      ],
+      "original_bytes": 5328176,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "verified_on": "2026-12-01"
+    },
+    "nind-iso6400": {
+      "title": "NIND droid ISO6400.jpg",
+      "author": "Trougnouf (Benoit Brummer)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NIND_droid_ISO6400.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/NIND_droid_ISO6400.jpg",
+      "original_dimensions_px": [
+        4936,
+        3296
+      ],
+      "original_bytes": 9066690,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "verified_on": "2026-12-01"
+    },
+    "shutter-fan": {
+      "title": "Shutter Speed Fan.gif",
+      "author": "Urban Versis 32",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shutter_Speed_Fan.gif",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Shutter_Speed_Fan.gif",
+      "original_dimensions_px": [
+        1000,
+        1500
+      ],
+      "original_bytes": 3833407,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "verified_on": "2026-12-01",
+      "original_sha256": "460a421f4f7da3c96d759f541bc3034c6550cd95ea073d6b96c32e3a7ca48858"
+    },
+    "white-balance": {
+      "title": "Whitebalance4.jpg",
+      "author": "Thomas Steiner",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Whitebalance4.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Whitebalance4.jpg",
+      "original_dimensions_px": [
+        1800,
+        1200
+      ],
+      "original_bytes": 339749,
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "verified_on": "2026-12-01"
+    }
+  },
+  "series": {
+    "aperture": {
+      "title": {
+        "ru": "Диафрагма и глубина резкости",
+        "en": "Aperture and depth of field"
+      },
+      "lesson": "C03",
+      "asset_ids": [
+        "aperture-f2.8",
+        "aperture-f4",
+        "aperture-f8",
+        "aperture-f22"
+      ],
+      "evidence": {
+        "ru": "Четыре фотографии решётки. По сообщению автора камера оставалась на месте, объектив не менялся.",
+        "en": "Four photographs of a fence. The author reports that the camera stayed in place and the lens was unchanged."
+      },
+      "limitations": {
+        "ru": "Выдержка, ISO, дистанции и точное положение фокуса не опубликованы. Размеры исходных JPEG немного различаются. Серия показывает изменение резкости по глубине; отношение яркостей из неё не измеряется.",
+        "en": "Shutter time, ISO, distances and exact focus position are undocumented. Original JPEG dimensions differ slightly. This series shows depth-dependent sharpness; it does not measure exposure ratios."
+      }
+    },
+    "focal-length": {
+      "title": {
+        "ru": "Охват кадра при зуме",
+        "en": "Coverage through the zoom range"
+      },
+      "lesson": "C02",
+      "asset_ids": [
+        "focal-length-24-72"
+      ],
+      "evidence": {
+        "ru": "Пять фотографий люстры на Ricoh Caplio GX100. Подписи 24, 28, 35, 50, 72 мм означают эквивалент для кадра 35 мм.",
+        "en": "Five chandelier photographs from a Ricoh Caplio GX100. The labels 24, 28, 35, 50 and 72 mm are 35 mm equivalent focal lengths."
+      },
+      "limitations": {
+        "ru": "Это авторский монтаж. Постоянство точки съёмки и направления камеры не документировано. Пример показывает изменение охвата, но не служит калиброванным измерением перспективы или физического фокусного расстояния.",
+        "en": "This is the author's montage. An unchanged viewpoint and camera direction are not documented. It illustrates changing coverage, not calibrated perspective or physical focal-length measurements."
+      }
+    },
+    "shutter": {
+      "title": {
+        "ru": "Выдержка и движущиеся лопасти",
+        "en": "Exposure time and moving blades"
+      },
+      "lesson": "C04",
+      "asset_ids": [
+        "shutter-fan-00",
+        "shutter-fan-01",
+        "shutter-fan-02",
+        "shutter-fan-03",
+        "shutter-fan-04",
+        "shutter-fan-05",
+        "shutter-fan-06",
+        "shutter-fan-07",
+        "shutter-fan-08"
+      ],
+      "evidence": {
+        "ru": "Девять фотографических кадров вентилятора; выдержки сопоставлены порядку кадров по описанию автора.",
+        "en": "Nine photographic fan frames; exposure times follow the frame order specified by the author."
+      },
+      "limitations": {
+        "ru": "Скорость вращения, ISO, диафрагма, подсветка и её мерцание не заданы. Палитра GIF уже содержит цветовые ступени. Сравнивается вид лопастей, а не абсолютная яркость, скорость или сенсорный шум.",
+        "en": "Rotation speed, ISO, aperture, illumination and its flicker are undocumented. GIF palette banding is already present. The comparison concerns blade appearance, not absolute brightness, speed or sensor noise."
+      }
+    },
+    "noise": {
+      "title": {
+        "ru": "Экспозиция и шум реальной камеры",
+        "en": "Exposure and real camera noise"
+      },
+      "lesson": "C05",
+      "asset_ids": [
+        "noise-iso200",
+        "noise-iso6400"
+      ],
+      "dataset_url": "https://commons.wikimedia.org/wiki/Natural_Image_Noise_Dataset",
+      "evidence": {
+        "ru": "Одна сцена NIND: Fujifilm X-T1, 52.7 мм, f/11. ISO 200 при 1.4 с и ISO 6400 при 0.04 с. Вторая выдержка короче в 35 раз, ISO выше в 32 раза.",
+        "en": "One NIND scene: Fujifilm X-T1, 52.7 mm, f/11. ISO 200 at 1.4 s and ISO 6400 at 0.04 s. The second exposure is 35 times shorter while ISO is 32 times higher."
+      },
+      "limitations": {
+        "ru": "Меняются одновременно выдержка и ISO. Это не опыт при одинаковом количестве света. JPEG после проявки и уменьшения Wikimedia до 1920 пикселей не даёт шума RAW один к одному. Серия не измеряет SNR сенсора или его полный заряд.",
+        "en": "Both exposure time and ISO change. This is not an equal-light experiment. Developed JPEGs resized by Wikimedia to 1920 pixels do not preserve RAW noise pixel for pixel. This series does not measure sensor SNR or full-well capacity."
+      }
+    },
+    "white-balance": {
+      "title": {
+        "ru": "Один RAW, четыре обработки",
+        "en": "One RAW, four developments"
+      },
+      "lesson": "C06",
+      "asset_ids": [
+        "white-balance"
+      ],
+      "evidence": {
+        "ru": "Автор проявил один снимок четырьмя способами в Canon RAW Converter и собрал монтаж: 2800 K, 4500 K, 10000 K и auto.",
+        "en": "The author developed one photograph four ways in Canon RAW Converter and assembled a montage: 2800 K, 4500 K, 10000 K and auto."
+      },
+      "limitations": {
+        "ru": "Это четыре варианта обработки одного реального снимка. Они не изображают четыре разных источника света или четыре отдельных экспозиции. Числа K — настройки конвертера; точная истинная цветовая температура сцены неизвестна.",
+        "en": "These are four developments of one real photograph, not four light sources or separate exposures. Kelvin values are converter settings; the scene's true color temperature is unknown."
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "focal-length-24-72",
+      "path": "images/focal-length-24-72.jpg",
+      "source_id": "focal-length",
+      "dimensions_px": [
+        7368,
+        2000
+      ],
+      "bytes": 3024493,
+      "sha256": "9b40756a64afaa80d928d037a8065f509a2dafa456c889e5a8e5e8ab942bb196",
+      "settings": {
+        "focal_length_35mm_equivalent_mm": [
+          24,
+          28,
+          35,
+          50,
+          72
+        ],
+        "camera": "Ricoh Caplio GX100",
+        "evidence": "author description and labels in montage"
+      },
+      "processing": {
+        "kind": "unmodified-original",
+        "description": "Montage assembled by the original author."
+      }
+    },
+    {
+      "id": "aperture-f2.8",
+      "path": "images/aperture-f2.8.jpg",
+      "source_id": "aperture-f2.8",
+      "dimensions_px": [
+        276,
+        204
+      ],
+      "bytes": 20742,
+      "sha256": "906546f157ff37cd5f2fe28581454219ac690bc0ba5ae17179c9a1197c83366c",
+      "settings": {
+        "f_number": 2.8,
+        "evidence": "author caption and original filename"
+      },
+      "processing": {
+        "kind": "unmodified-original"
+      }
+    },
+    {
+      "id": "aperture-f22",
+      "path": "images/aperture-f22.jpg",
+      "source_id": "aperture-f22",
+      "dimensions_px": [
+        276,
+        192
+      ],
+      "bytes": 25987,
+      "sha256": "df3816d47c297e9af38f6b5d47cc11047e949b2dea89d076908eb698e628b0ec",
+      "settings": {
+        "f_number": 22.0,
+        "evidence": "author caption and original filename"
+      },
+      "processing": {
+        "kind": "unmodified-original"
+      }
+    },
+    {
+      "id": "aperture-f4",
+      "path": "images/aperture-f4.jpg",
+      "source_id": "aperture-f4",
+      "dimensions_px": [
+        275,
+        192
+      ],
+      "bytes": 20064,
+      "sha256": "354f0ad686b454d4350f173527e207bd9c7d3559c602694f170e39319766030d",
+      "settings": {
+        "f_number": 4.0,
+        "evidence": "author caption and original filename"
+      },
+      "processing": {
+        "kind": "unmodified-original"
+      }
+    },
+    {
+      "id": "aperture-f8",
+      "path": "images/aperture-f8.jpg",
+      "source_id": "aperture-f8",
+      "dimensions_px": [
+        276,
+        202
+      ],
+      "bytes": 25639,
+      "sha256": "4ebfe36b6cbedd866f3ffb66e2a55d5ac5b472de4cb6e5a11c0d48acfabc214e",
+      "settings": {
+        "f_number": 8.0,
+        "evidence": "author caption and original filename"
+      },
+      "processing": {
+        "kind": "unmodified-original"
+      }
+    },
+    {
+      "id": "noise-iso200",
+      "path": "images/noise-iso200.jpg",
+      "source_id": "nind-iso200",
+      "dimensions_px": [
+        1920,
+        1282
+      ],
+      "bytes": 812948,
+      "sha256": "596ca2ac2a8a2739b4bba66e1a8c1136984de95168f23d23ec032ad8296dd379",
+      "settings": {
+        "iso": 200,
+        "exposure_s": 1.4,
+        "f_number": 11,
+        "focal_length_mm": 52.7,
+        "camera": "Fujifilm X-T1",
+        "evidence": "source EXIF displayed on Commons; developed JPEG"
+      },
+      "processing": {
+        "kind": "wikimedia-thumbnail",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/NIND_droid_ISO200.jpg/1920px-NIND_droid_ISO200.jpg",
+        "description": "Wikimedia-generated 1920-pixel-wide JPEG; otherwise unmodified locally."
+      }
+    },
+    {
+      "id": "noise-iso6400",
+      "path": "images/noise-iso6400.jpg",
+      "source_id": "nind-iso6400",
+      "dimensions_px": [
+        1920,
+        1282
+      ],
+      "bytes": 914548,
+      "sha256": "f3fa11cf4de21d2a08d9c1d3c1032ef8b9a30c6b6afa06d55384cd455aef85d1",
+      "settings": {
+        "iso": 6400,
+        "exposure_s": 0.04,
+        "f_number": 11,
+        "focal_length_mm": 52.7,
+        "camera": "Fujifilm X-T1",
+        "evidence": "source EXIF displayed on Commons; developed JPEG"
+      },
+      "processing": {
+        "kind": "wikimedia-thumbnail",
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/NIND_droid_ISO6400.jpg/1920px-NIND_droid_ISO6400.jpg",
+        "description": "Wikimedia-generated 1920-pixel-wide JPEG; otherwise unmodified locally."
+      }
+    },
+    {
+      "id": "shutter-fan-00",
+      "path": "images/shutter-fan-00.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 561431,
+      "sha256": "8a863a1a845d44e058b743d034f01dd34cad27d5078e95dcad135cb638dbec76",
+      "settings": {
+        "exposure_s": 2,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 0,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-01",
+      "path": "images/shutter-fan-01.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 552855,
+      "sha256": "866181c374c22a00ed0ad934b88ae583fb70fc99226094c4a2acbdbf306b6f1a",
+      "settings": {
+        "exposure_s": 1,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 1,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-02",
+      "path": "images/shutter-fan-02.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 662094,
+      "sha256": "a11cb281f3788a0fd6f48dd06d6ed823a47505f6f527e5f2e705be0afcd09101",
+      "settings": {
+        "exposure_s": 0.1,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 2,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-03",
+      "path": "images/shutter-fan-03.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 617599,
+      "sha256": "be9ece3cdcaff6db7ba565b8144c7957f2e19e26b93cb845004c0a554c1098c4",
+      "settings": {
+        "exposure_s": 0.01,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 3,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-04",
+      "path": "images/shutter-fan-04.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 756735,
+      "sha256": "6c9a805dbc9d044a8f84af7ecd73b52eb6d56f96a398f49ed5ec000ec41c2c46",
+      "settings": {
+        "exposure_s": 0.005,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 4,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-05",
+      "path": "images/shutter-fan-05.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 901360,
+      "sha256": "3b6bf109563097a8bf57db3b6bcc0dff0d3cd045c30a29ab7de28fdd56a137f7",
+      "settings": {
+        "exposure_s": 0.002,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 5,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-06",
+      "path": "images/shutter-fan-06.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 1642576,
+      "sha256": "88b9a15f1aaa75721a0b3b7bbd269a2707b9e87517447d5f4413d82db3f5f90c",
+      "settings": {
+        "exposure_s": 0.001,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 6,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-07",
+      "path": "images/shutter-fan-07.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 1099737,
+      "sha256": "36a582a179dfd94fd9f4f768b2f04d600701a4c0f3b6144fa28edd3e25876964",
+      "settings": {
+        "exposure_s": 0.0005,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 7,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "shutter-fan-08",
+      "path": "images/shutter-fan-08.png",
+      "source_id": "shutter-fan",
+      "dimensions_px": [
+        1000,
+        1500
+      ],
+      "bytes": 1576323,
+      "sha256": "d34646e9eca030dce5eb5aafc286e4e42be6654dd161a94f6996da7d2df5ea29",
+      "settings": {
+        "exposure_s": 0.00025,
+        "evidence": "author caption / frame order"
+      },
+      "processing": {
+        "kind": "lossless-frame-extraction",
+        "source_frame_index": 8,
+        "software": "Pillow",
+        "description": "Decoded GIF frame converted to RGB and saved as PNG; no resampling, denoising, tone or color adjustment.",
+        "software_version": "12.3.0"
+      }
+    },
+    {
+      "id": "white-balance",
+      "path": "images/white-balance.jpg",
+      "source_id": "white-balance",
+      "dimensions_px": [
+        1800,
+        1200
+      ],
+      "bytes": 339749,
+      "sha256": "44169882805a20042575f797f0321d9320cb6a44a685dd6a88cb0b5a6e84ef62",
+      "settings": {
+        "white_balance_kelvin": [
+          2800,
+          4500,
+          10000,
+          null
+        ],
+        "last_panel": "auto",
+        "evidence": "author description and labels in montage"
+      },
+      "processing": {
+        "kind": "unmodified-original",
+        "description": "Four RAW developments assembled by the original author; no local processing."
+      }
+    }
+  ]
+}

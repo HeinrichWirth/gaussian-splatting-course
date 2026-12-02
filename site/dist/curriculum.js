@@ -86,9 +86,32 @@ for (const [ru, en, ruDescription, enDescription] of sceneLessons) {
   descriptions.en.push(enDescription);
 }
 export const lessonNumbers = blocks.flatMap(block => block.lessons);
-export const blockForLesson = number => blocks.find(block => block.lessons.includes(number));
-export const pad = number => String(number).padStart(2, '0');
+const introduction = [
+  ['prep-01','Числа становятся измерениями','Numbers become measurements','Доли, единицы, степени и корни на размерах одного кадра.','Fractions, units, powers and roots through the dimensions of one frame.'],
+  ['prep-02','Небольшая программа','A small program','Переменная, список, условие, цикл и функция на измерениях света.','Variables, lists, conditions, loops and functions using light measurements.'],
+  ['prep-03','Картинка как массив','An image as an array','Строки, столбцы, каналы и файл, который открывается снова.','Rows, columns, channels and a file that opens again.'],
+  ['camera-01','Свет становится пикселем','Light becomes a pixel','Объектив, сенсор, разрешение и детали между отсчётами.','Lens, sensor, resolution and detail between samples.'],
+  ['camera-02','Что попадает в кадр','What fits in the frame','Фокусное расстояние, размер сенсора, кроп и положение камеры.','Focal length, sensor size, crop and camera position.'],
+  ['camera-03','Где появляется резкость','Where the image is sharp','Фокусировка, диафрагма и круг нерезкости на числах.','Focus, aperture and the circle of confusion, worked through with numbers.'],
+  ['camera-04','Сколько длится снимок','How long an image takes','Выдержка, смаз, частота кадров и построчное считывание.','Exposure time, motion blur, frame rate and rolling readout.'],
+  ['camera-05','Свет, усиление и шум','Light, gain and noise','Одинаковая яркость скрывает разное число собранных электронов.','The same brightness can hide different numbers of collected electrons.'],
+  ['camera-06','Цвет проходит через числа','Color passes through numbers','Баланс белого, линейный свет, sRGB и потерянные светлые детали.','White balance, linear light, sRGB and lost highlights.'],
+  ['camera-07','Съёмка с объяснимым результатом','A capture that can be explained','Контрольная серия, разбор дефектов и сохранённые условия съёмки.','A controlled series, explained defects and a saved capture record.'],
+];
+export const introBlocks = [
+  {number:'P',lessons:introduction.slice(0,3).map(row=>row[0]),title:{ru:'Числа, код и изображение',en:'Numbers, code and images'},short:{ru:'Подготовка',en:'Preparation'},description:{ru:'Несколько чисел постепенно превращаются в работающий опыт. Арифметика и Python разбираются рядом с задачей.',en:'A few numbers gradually become a working experiment. Arithmetic and Python appear alongside the task.'}},
+  {number:'C',lessons:introduction.slice(3).map(row=>row[0]),title:{ru:'Как камера получает изображение',en:'How a camera captures an image'},short:{ru:'Камера и снимок',en:'Camera and image'},description:{ru:'Одна сцена меняется от настройки объектива, времени и света. Модели объясняют механизм, реальные фотографии показывают его след.',en:'Lens settings, time and light change one scene. Models explain the mechanism; real photographs show its effects.'}},
+];
+export const allBlocks = [...introBlocks,...blocks];
+export const orderedLessons = allBlocks.flatMap(block=>block.lessons);
+export const blockForLesson = number => allBlocks.find(block => block.lessons.includes(number));
+export function lessonInfo(number, lang) {
+  const item=introduction.find(row=>row[0]===number);
+  return item ? {title:item[lang==='ru'?1:2],description:item[lang==='ru'?3:4]} : {title:names[lang][number-1],description:descriptions[lang][number-1]};
+}
+export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P');
 export function parseRoute(hash) {
-  const match = hash.match(/^#\/(ru|en)(?:\/(\d+))?(?:\?.*)?$/);
-  return {language: match?.[1], number: match && lessonNumbers.includes(Number(match[2])) ? Number(match[2]) : 0};
+  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-)?\d+))?(?:\?.*)?$/);
+  const number=match?.[2]?.includes('-') ? match[2] : Number(match?.[2]);
+  return {language: match?.[1], number: orderedLessons.includes(number) ? number : 0};
 }

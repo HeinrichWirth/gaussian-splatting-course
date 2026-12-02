@@ -2,7 +2,7 @@
 
 **[Open the interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)** · [Русский](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru)
 
-The site currently has 30 published lessons in six blocks covering Gaussians, training, geometry, reconstruction, motion and compression. Each experiment has expandable code.
+The site now has 40 lessons: preparation and camera capture, followed by six blocks on Gaussians, training, geometry, reconstruction, motion and compression. The first ten lessons begin the revised route from the camera. Each experiment has expandable code.
 
 [The revised curriculum](CURRICULUM.md) starts with a physical camera and its settings, then connects a personal capture to camera recovery, full static and dynamic reconstruction, and optimization. It specifies the prerequisites, experiments and verifiable outputs of the planned topics.
 
@@ -44,11 +44,11 @@ I'm not a mathematician. I'm a CV/3D engineer.
 
 ## Prerequisites
 
-- **Python** — familiarity with reading and changing a short script and working with functions, loops, and arrays.
-- **PyTorch** — familiarity with tensors helps. We revisit the operations we need through examples and explain autograd and the training loop in the course.
+- **Python** — the preparation section introduces variables, functions, loops, and image arrays through a small working program.
+- **PyTorch** — not needed for the preparation and camera experiments. Tensors, autograd, and training appear later, with examples.
 - **Math** — ordinary arithmetic is enough to start. Vectors, matrices, derivatives, and other necessary concepts are introduced before use, with pictures and concrete numbers.
 
-These prerequisites describe the published notebooks. Section P of the revised curriculum will add preparation from ordinary arithmetic to a small script, an image array and a saved result. Setup commands for the current version appear below under “Running the experiments”.
+Section P begins with ordinary arithmetic and ends with a small script, an image array and a saved result. Setup commands appear below under “Running the experiments”.
 
 ---
 
@@ -73,6 +73,23 @@ New concepts — the exponential, variance, an inverse matrix, a derivative, a J
 Every lesson includes an interactive experiment or runnable example with adjustable parameters. In the closing exercise, we predict a change in the image, test the prediction, and explain the result.
 
 ---
+
+## A new beginning: from numbers to a camera
+
+| Topic | Text and calculations | Interactive |
+|---|---|---|
+| Numbers become measurements | [Read](lessons/en/prep-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/prep-01) |
+| A small program | [Read](lessons/en/prep-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/prep-02) |
+| An image as an array | [Read](lessons/en/prep-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/prep-03) |
+| Light becomes a pixel | [Read](lessons/en/camera-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/camera-01) |
+| What fits in the frame | [Read](lessons/en/camera-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/camera-02) |
+| Where the image is sharp | [Read](lessons/en/camera-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/camera-03) |
+| How long an image takes | [Read](lessons/en/camera-04-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/camera-04) |
+| Light, gain and noise | [Read](lessons/en/camera-05-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/camera-05) |
+| Color passes through numbers | [Read](lessons/en/camera-06-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/camera-06) |
+| A capture that can be explained | [Read](lessons/en/camera-07-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/camera-07) |
+
+Real photographs accompany the lens, exposure, noise and color models. [Sources, licenses and comparison limits](data/camera-examples/README.md). These reference series do not form one reconstruction capture.
 
 ## Available Materials
 
@@ -123,7 +140,7 @@ python scripts/benchmark_codecs.py --settings data/codec-study/settings.json --o
 
 ### Running the Experiments
 
-The examples run from a downloaded and extracted copy of the entire repository: the notebooks need the calculation and plotting modules in the course folder. All five lessons in the first block require only a CPU and Python 3.11 or newer; no GPU, PyTorch, or external-service accounts. Internet access is needed for the initial dependency installation and optional research links.
+The examples run from a downloaded and extracted copy of the entire repository: the notebooks need the calculation and plotting modules in the course folder. Preparation, camera capture and the five lessons in the first Gaussian block require only a CPU and Python 3.11 or newer; no GPU, PyTorch, or external-service accounts. Internet access is needed for the initial dependency installation and optional research links.
 
 The commands run in a terminal opened in the course folder. The first creates a separate environment:
 
@@ -157,11 +174,11 @@ The website runs its calculations in the browser, so its experiments need no Pyt
 
 With an existing Anaconda setup, the dependencies can be installed in the selected environment and Jupyter launched from there. The server and Python kernel use the environment containing those dependencies.
 
-The first lesson is at `notebooks/en/lesson-01.ipynb`. In the open notebook, **Kernel → Restart Kernel and Run All Cells** restarts the kernel and runs every cell in order. Once execution finishes, the figures and parameter controls are ready. The scene example updates when a slider is released. The reset button restores the initial settings.
+The course begins at `notebooks/en/prep-01.ipynb`, continues through `prep-03`, then `camera-01` to `camera-07`. The Gaussian sequence starts at `lesson-01`. In an open notebook, **Kernel → Restart Kernel and Run All Cells** restarts the kernel and runs every cell in order. Once execution finishes, the figures and parameter controls are ready. The reset button restores the initial settings where an experiment provides one.
 
 Text such as `VBox(...)` instead of sliders usually means widget support has not loaded. In that case, we check the `ipywidgets` installation in the kernel environment and restart Jupyter. **Shift+Enter** runs one cell and moves to the next.
 
-Lesson text is edited in the notebooks. Running `python scripts/build_lessons.py` executes all 60 course notebooks and updates the Markdown versions and figures. The `--lessons 6 7 8 9` option limits the build to those lessons. The `--languages ru` and `--languages en` options select one language.
+Lesson text is edited in the notebooks. Running `python scripts/build_lessons.py` executes the 60 notebooks in the six Gaussian blocks and updates the Markdown versions and figures. `python scripts/build_lessons.py --chapter prep` builds the six preparation notebooks; `python scripts/build_lessons.py --chapter camera` builds the fourteen camera notebooks. The `--lessons` option selects lesson numbers within a chapter. The `--languages ru` and `--languages en` options select one language.
 
 ---
 
@@ -186,7 +203,7 @@ The next edition starts with the camera. A photograph carries the story from cap
 
 Three continuing projects connect the sections. A matte patterned mug travels from camera settings to a static model. A desk capture adds depth, occlusion and fine detail. Synchronized recordings of a moving textured ribbon supply observations for dynamic training. The inputs and handoffs for these new captures are specified; their data packages will be prepared before the corresponding experiments.
 
-In the detailed curriculum, each topic has prerequisites, an observable experiment and a reproducible output. Separate tables track the first introduction of mathematics, the files passed between projects and the role of existing lessons. New topics will be published as they are completed. The 30 available lessons are listed above.
+In the detailed curriculum, each topic has prerequisites, an observable experiment and a reproducible output. Separate tables track the first introduction of mathematics, the files passed between projects and the role of existing lessons. New topics will be published as they are completed. The available lessons are listed above.
 
 ---
 
@@ -210,4 +227,4 @@ We change one parameter at a time at first: we predict what will happen, test it
 
 ## License
 
-MIT.
+Code and original text: MIT. Third-party photographs retain the licenses listed in the [data documentation](data/camera-examples/README.md).
