@@ -27,6 +27,9 @@ function browserCode(name){
  const [, file] = experiments[name];
  const mathFiles = {
    camera: ['camera-math.js'],
+   'camera-geometry': ['calibration-math.js','geometry-math.js'],
+   estimation: ['calibration-math.js'],
+   calibration: ['calibration-math.js','calibration-experiments.js'],
    geometry3d: ['geometry-math.js'],
    'render-training': ['splat-render.js'],
    reconstruction: ['reconstruction-math.js', 'splat-render.js'],
@@ -51,7 +54,7 @@ function sidebar(){
  side.innerHTML=`<a class="side-home" href="#/${lang}">← ${tx('Весь курс','Course overview')}</a>${blocks.map(block=>`<section class="side-block"><p class="side-label">${tx(typeof block.number==='string'?'Раздел':'Блок',typeof block.number==='string'?'Section':'Block')} ${pad(block.number)} · ${block.short[lang]}</p>${block.lessons.map(number=>`<a class="side-lesson ${routeNumber===number?'active':''}" href="#/${lang}/${number}" ${routeNumber===number?'aria-current="page"':''}><span class="side-num">${pad(number)}</span><span class="side-title">${lessonInfo(number,lang).title}</span></a>`).join('')}</section>`).join('')}<div class="side-foot">${tx('Картинка → числа → формула.','Image → numbers → formula.')}<br>Heinrich Wirth<br><a href="https://github.com/HeinrichWirth/gaussian-splatting-course" target="_blank" rel="noopener">${tx('Материалы и исходники','Materials and source')} ↗</a></div>`;
  revealCurrentLesson();
  document.querySelector('.brand').href=`#/${lang}`;
- document.querySelector('.topbar-caption').textContent=tx('Интерактивный курс · 40 уроков','Interactive course · 40 lessons');
+ document.querySelector('.topbar-caption').textContent=tx('Интерактивный курс · уроков: ','Interactive course · lessons: ')+lessonNumbers.length;
  const toggle=document.querySelector('#language');toggle.textContent=lang==='ru'?'EN':'RU';toggle.setAttribute('aria-label',lang==='ru'?'Switch to English':'Переключить на русский');toggle.onclick=()=>{location.hash=`#/${lang==='ru'?'en':'ru'}${routeNumber?'/'+routeNumber:''}`};document.querySelector('#menu').setAttribute('aria-label',tx('Меню уроков','Lesson menu'));
 }
 function revealCurrentLesson() {

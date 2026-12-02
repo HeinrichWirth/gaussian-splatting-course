@@ -1,0 +1,20 @@
+.camera-geometry-lab .lab-body{grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr)}
+.camera-geometry-lab .lab-view,.camera-geometry-lab .lab-controls,.camera-geometry-lab .lab-readout{min-width:0}
+.camera-geometry-lab .lab-view{display:flex;flex-direction:column;gap:1rem}
+.camera-geometry-lab canvas{display:block;max-width:100%;width:100%;height:auto;border-radius:12px;background:#fbfdff}
+.camera-geometry-lab .control-top{gap:.5rem;align-items:center}
+.camera-geometry-lab .control-top label{min-width:0}
+.camera-geometry-lab input[type=number]{width:6.7rem;max-width:45%;min-width:0;padding:.4rem .5rem;border:1px solid var(--line,#c9d4e2);border-radius:6px;font:inherit;color:inherit;background:var(--surface,#fff)}
+.camera-geometry-lab input[type=range]{width:100%}
+.camera-geometry-lab .lab-readout{overflow-x:auto}
+.camera-geometry-lab .lab-readout table{width:100%;border-collapse:collapse}
+.camera-geometry-lab .lab-readout th,.camera-geometry-lab .lab-readout td{text-align:left;vertical-align:top;padding:.55rem .65rem;border-bottom:1px solid var(--line,#dce5ef);line-height:1.5}
+.camera-geometry-lab .lab-readout th{font-weight:500;min-width:10rem}
+.camera-geometry-lab .lab-readout td{white-space:pre-wrap;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.camera-geometry-lab .geometry-frame,.camera-geometry-lab .geometry-preview{margin:0;min-width:0}
+.camera-geometry-lab figcaption{font-size:.92rem;font-weight:600;margin-bottom:.45rem}
+.camera-geometry-lab .geometry-image-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.camera-geometry-lab .geometry-preview canvas{image-rendering:auto;border-radius:5px}
+.camera-geometry-lab [hidden]{display:none!important}
+@media(max-width:780px){.camera-geometry-lab .lab-body{grid-template-columns:1fr}.camera-geometry-lab .lab-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.camera-geometry-lab .lab-footer{overflow-wrap:anywhere}}
+@media(max-width:480px){.camera-geometry-lab .lab-controls{grid-template-columns:1fr}.camera-geometry-lab .geometry-image-grid{grid-template-columns:1fr}.camera-geometry-lab .lab-readout th{min-width:8.5rem}.camera-geometry-lab .lab-readout th,.camera-geometry-lab .lab-readout td{padding:.45rem}.camera-geometry-lab figcaption{font-size:1rem}}

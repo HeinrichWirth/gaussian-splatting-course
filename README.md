@@ -2,7 +2,7 @@
 
 **[Open the interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)** · [Русский](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru)
 
-The site now has 40 lessons: preparation and camera capture, followed by six blocks on Gaussians, training, geometry, reconstruction, motion and compression. The first ten lessons begin the revised route from the camera. Each experiment has expandable code.
+The site now has 53 lessons. The revised route starts with numbers and a camera, then covers coordinates, projection, distortion and parameter estimation through calibration from real photographs. Six blocks on Gaussians, training, reconstruction, motion and compression follow. Each experiment has expandable code.
 
 [The revised curriculum](CURRICULUM.md) starts with a physical camera and its settings, then connects a personal capture to camera recovery, full static and dynamic reconstruction, and optimization. It specifies the prerequisites, experiments and verifiable outputs of the planned topics.
 
@@ -91,6 +91,26 @@ Every lesson includes an interactive experiment or runnable example with adjusta
 
 Real photographs accompany the lens, exposure, noise and color models. [Sources, licenses and comparison limits](data/camera-examples/README.md). These reference series do not form one reconstruction capture.
 
+## Geometry, estimation and calibration
+
+| Topic | Text and calculations | Interactive |
+|---|---|---|
+| A point and its coordinates | [Read](lessons/en/geometry-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/geometry-01) |
+| Axes become a matrix | [Read](lessons/en/geometry-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/geometry-02) |
+| The camera rotates | [Read](lessons/en/geometry-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/geometry-03) |
+| Coordinates become pixels | [Read](lessons/en/geometry-04-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/geometry-04) |
+| A pixel defines a ray | [Read](lessons/en/geometry-05-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/geometry-05) |
+| A straight line bends | [Read](lessons/en/geometry-06-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/geometry-06) |
+| Prediction differs from the image | [Read](lessons/en/estimation-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/estimation-01) |
+| The error suggests a move | [Read](lessons/en/estimation-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/estimation-02) |
+| A derivative passes through the camera | [Read](lessons/en/estimation-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/estimation-03) |
+| Several unknowns at once | [Read](lessons/en/estimation-04-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/estimation-04) |
+| An unknown focal length | [Read](lessons/en/calibration-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/calibration-01) |
+| Where the camera was | [Read](lessons/en/calibration-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/calibration-02) |
+| Calibration from several images | [Read](lessons/en/calibration-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/calibration-03) |
+
+An open series of 13 photographs supplies the camera measurements. Separate views and separate corners test the resulting calibration. [Original photographs, data split and limits](data/calibration-example/README.md).
+
 ## Available Materials
 
 | Lesson | Reading on GitHub | Practice in Jupyter |
@@ -162,10 +182,11 @@ On macOS or Linux, the equivalent commands are:
 .venv/bin/python -m jupyterlab
 ```
 
-Lesson 8 introduces PyTorch. All six blocks run on a CPU with the additional training dependencies. The Windows PowerShell command before starting Jupyter is:
+M03 introduces PyTorch; the earlier lesson 8 continues with Gaussian training. All six blocks run on a CPU with the additional training dependencies. The Windows PowerShell command before starting Jupyter is:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-training.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-calibration.txt
 ```
 
 On macOS and Linux, the Python path in this command is `.venv/bin/python`. A CPU-only PyTorch build for Windows and Linux is available through the [official PyTorch installation guide](https://pytorch.org/get-started/locally/). Only `torch` is needed, without `torchvision` or `torchaudio`.
@@ -179,6 +200,8 @@ The course begins at `notebooks/en/prep-01.ipynb`, continues through `prep-03`, 
 Text such as `VBox(...)` instead of sliders usually means widget support has not loaded. In that case, we check the `ipywidgets` installation in the kernel environment and restart Jupyter. **Shift+Enter** runs one cell and moves to the next.
 
 Lesson text is edited in the notebooks. Running `python scripts/build_lessons.py` executes the 60 notebooks in the six Gaussian blocks and updates the Markdown versions and figures. `python scripts/build_lessons.py --chapter prep` builds the six preparation notebooks; `python scripts/build_lessons.py --chapter camera` builds the fourteen camera notebooks. The `--lessons` option selects lesson numbers within a chapter. The `--languages ru` and `--languages en` options select one language.
+
+Geometry, estimation and calibration are built with `--chapter geometry`, `--chapter estimation` and `--chapter calibration`. There are 106 published notebooks, 53 per language. [Reproduction from original photographs](data/calibration-example/README.md) saves a separate camera file.
 
 ---
 
@@ -227,4 +250,4 @@ We change one parameter at a time at first: we predict what will happen, test it
 
 ## License
 
-Code and original text: MIT. Third-party photographs retain the licenses listed in the [data documentation](data/camera-examples/README.md).
+Code and original text: MIT. Third-party photographs retain the licenses listed in the [camera data documentation](data/camera-examples/README.md) and [calibration data documentation](data/calibration-example/README.md).

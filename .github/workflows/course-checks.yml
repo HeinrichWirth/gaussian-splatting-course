@@ -26,6 +26,7 @@ jobs:
         run: |
           python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements-training.txt
+          python -m pip install -r requirements-calibration.txt
           python -m ipykernel install --user --name python3
       - name: Run numerical and publishing checks
         if: matrix.language == 'ru'
@@ -36,4 +37,7 @@ jobs:
         run: |
           python scripts/build_lessons.py --chapter prep --languages ${{ matrix.language }}
           python scripts/build_lessons.py --chapter camera --languages ${{ matrix.language }}
+          python scripts/build_lessons.py --chapter geometry --languages ${{ matrix.language }}
+          python scripts/build_lessons.py --chapter estimation --languages ${{ matrix.language }}
+          python scripts/build_lessons.py --chapter calibration --languages ${{ matrix.language }}
           python scripts/build_lessons.py --languages ${{ matrix.language }}

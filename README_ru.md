@@ -2,7 +2,7 @@
 
 **[Открыть интерактивный курс](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru)** · [English](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)
 
-Сейчас на сайте 40 уроков: подготовка, камера и снимок, затем шесть блоков о гауссианах, обучении, геометрии, реконструкции, движении и сжатии. Первые десять уроков начинают новый маршрут от камеры. Рядом с каждым опытом раскрывается код.
+Сейчас на сайте 53 урока. Новый маршрут начинается с чисел и камеры, проходит через координаты, проекцию, дисторсию и подбор параметров до калибровки по настоящим фотографиям. Затем идут шесть блоков о гауссианах, обучении, реконструкции, движении и сжатии. Рядом с каждым опытом раскрывается код.
 
 [Новая программа](CURRICULUM_ru.md) начинает путь с физической камеры и её настроек, затем связывает собственную съёмку, восстановление камер, полное обучение статических и динамических сцен и их оптимизацию. В программе указаны предпосылки, опыты и проверяемые результаты будущих тем.
 
@@ -92,6 +92,26 @@ Gaussian Splatting — способ восстановить по фотогра
 
 Реальные фотографии сопровождают модели объектива, выдержки, шума и цвета. [Источники, лицензии и ограничения сравнений](data/camera-examples/README_ru.md). Эти справочные серии не являются одной съёмкой для реконструкции.
 
+## Геометрия, подбор параметров и калибровка
+
+| Тема | Текст и расчёты | Интерактив |
+|---|---|---|
+| Точка и её координаты | [Читать](lessons/ru/geometry-01.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/geometry-01) |
+| Оси собираются в матрицу | [Читать](lessons/ru/geometry-02.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/geometry-02) |
+| Камера поворачивается | [Читать](lessons/ru/geometry-03.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/geometry-03) |
+| Координаты становятся пикселями | [Читать](lessons/ru/geometry-04.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/geometry-04) |
+| Из пикселя выходит луч | [Читать](lessons/ru/geometry-05.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/geometry-05) |
+| Прямая линия изгибается | [Читать](lessons/ru/geometry-06.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/geometry-06) |
+| Предсказание расходится со снимком | [Читать](lessons/ru/estimation-01.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/estimation-01) |
+| Ошибка подсказывает движение | [Читать](lessons/ru/estimation-02.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/estimation-02) |
+| Производная проходит через камеру | [Читать](lessons/ru/estimation-03.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/estimation-03) |
+| Несколько неизвестных сразу | [Читать](lessons/ru/estimation-04.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/estimation-04) |
+| Неизвестное фокусное расстояние | [Читать](lessons/ru/calibration-01.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/calibration-01) |
+| Где находилась камера | [Читать](lessons/ru/calibration-02.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/calibration-02) |
+| Калибровка по нескольким снимкам | [Читать](lessons/ru/calibration-03.md) | [Опыт](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru/calibration-03) |
+
+На открытой серии из 13 фотографий восстанавливаются параметры камеры. Отдельные снимки и отдельные углы проверяют полученную калибровку. [Исходные фотографии, разделение данных и ограничения](data/calibration-example/README_ru.md).
+
 ## Доступные материалы
 
 | Урок | Читать на GitHub | Практика в Jupyter |
@@ -163,10 +183,11 @@ python -m venv .venv
 .venv/bin/python -m jupyterlab
 ```
 
-Первый опыт с PyTorch появляется в уроке 8. Для всех шести блоков подходит CPU и окружение с дополнительными зависимостями. Команда для Windows PowerShell перед запуском Jupyter:
+Первый опыт с PyTorch появляется в M03; обучение гауссиан продолжается в прежнем уроке 8. Для всех шести блоков подходит CPU и окружение с дополнительными зависимостями. Команда для Windows PowerShell перед запуском Jupyter:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-training.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-calibration.txt
 ```
 
 Для macOS и Linux путь к Python в этой команде — `.venv/bin/python`. На Windows и Linux версия PyTorch только для CPU доступна через [официальную установку PyTorch](https://pytorch.org/get-started/locally/). Достаточно `torch`, без `torchvision` и `torchaudio`.
@@ -180,6 +201,8 @@ python -m venv .venv
 Строка вроде `VBox(...)` вместо ползунков обычно означает, что поддержка виджетов не загрузилась. В таком случае проверяем установку `ipywidgets` в окружении ядра и перезапускаем Jupyter. Сочетание **Shift+Enter** запускает отдельную ячейку и переходит к следующей.
 
 Тексты уроков редактируются в ноутбуках. Команда `python scripts/build_lessons.py` заново выполняет 60 ноутбуков шести блоков о гауссианах и обновляет Markdown-версии вместе с рисунками. `python scripts/build_lessons.py --chapter prep` собирает шесть подготовительных ноутбуков, а `python scripts/build_lessons.py --chapter camera` — четырнадцать ноутбуков о камере. Параметр `--lessons` выбирает номера уроков внутри раздела. Параметры `--languages ru` и `--languages en` выбирают один язык.
+
+Разделы геометрии, подбора и калибровки собираются командами с `--chapter geometry`, `--chapter estimation` и `--chapter calibration`. Всего опубликовано 106 ноутбуков, по 53 на каждом языке. [Расчёт по исходным фотографиям](data/calibration-example/README_ru.md#воспроизведение) сохраняет отдельный файл камеры.
 
 ---
 
@@ -228,4 +251,4 @@ python -m venv .venv
 
 ## Лицензия
 
-Код и авторские тексты — MIT. Фотографии из внешних источников распространяются на условиях, указанных в [описании данных](data/camera-examples/README_ru.md).
+Код и авторские тексты — MIT. Фотографии из внешних источников распространяются на условиях, указанных в [описании фотографий камеры](data/camera-examples/README_ru.md) и [серии калибровки](data/calibration-example/README_ru.md).

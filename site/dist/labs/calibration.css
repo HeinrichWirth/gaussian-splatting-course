@@ -1,0 +1,15 @@
+.calibration-lab .lab-body{grid-template-columns:minmax(0,1fr) 255px}
+.calibration-lab figure{margin:0;min-width:0}
+.calibration-lab figcaption{font-size:14px;margin-bottom:10px;color:#55594e}
+.calibration-lab canvas{display:block;width:100%;height:auto;border-radius:10px;max-width:640px}
+.calibration-lab .control-top input{width:105px;min-width:0;padding:5px;border:1px solid #c9cebe;border-radius:5px;background:#fff;color:#292d27;font:inherit;text-align:right}
+.calibration-lab .control-top{gap:10px;align-items:center}
+.calibration-lab .control input[type=range]{width:100%;accent-color:#5c6749}
+.calibration-lab .calibration-legend,.calibration-lab .calibration-message{font-size:14px;line-height:1.55;margin:12px 0 0}
+.calibration-lab .lab-readout{overflow-x:auto}
+.calibration-lab .lab-readout table{width:100%;border-collapse:collapse;font-size:13px}
+.calibration-lab .lab-readout th,.calibration-lab .lab-readout td{padding:7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.calibration-lab .lab-readout th{width:48%;font-weight:500;color:#55594e}
+.calibration-lab .lab-readout tr+tr{border-top:1px solid #d9ddce}
+.calibration-lab .lab-footer{display:block}
+@media(max-width:760px){.calibration-lab .lab-body{grid-template-columns:minmax(0,1fr)}.calibration-lab .lab-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.calibration-lab .control-top{display:flex;flex-wrap:wrap}.calibration-lab .control-top input{width:100%}.calibration-lab .lab-readout th{width:45%}}

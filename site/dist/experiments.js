@@ -1,4 +1,7 @@
 import {mountTrack,mountLedger,mountRegion} from './labs/photo-inspection.js';
+import {mountFrames as mountCoordinateFrames,mountBasis,mountPose as mountCameraPose,mountProjection,mountRays,mountDistortion} from './labs/camera-geometry.js';
+import {mountResiduals,mountGradient,mountChain,mountSystem} from './labs/estimation.js';
+import {mountIntrinsics,mountPose as mountEstimatedPose,mountMultiview as mountCalibration,mountPhotographs} from './labs/calibration.js';
 import {mountSensor,mountField,mountFocus,mountShutter,mountNoise,mountColor,mountCapture as mountCameraCapture} from './labs/camera.js';
 import {mountNumbers,mountCode,mountImage,photoGallery} from './labs/preparation.js';
 import {mountScene,mountBell} from './labs/foundations.js';
@@ -14,6 +17,13 @@ import {mountStorageBudget, mountStaticCodec, mountMotionCodec, mountCodecStudy}
 
 // The disclosure beside each experiment opens the same module that draws it.
 export const experiments = {
+  'geometry-frames':[mountCoordinateFrames,'camera-geometry'], 'geometry-basis':[mountBasis,'camera-geometry'],
+  'geometry-pose':[mountCameraPose,'camera-geometry'], 'geometry-project':[mountProjection,'camera-geometry'],
+  'geometry-rays':[mountRays,'camera-geometry'], 'geometry-distortion':[mountDistortion,'camera-geometry'],
+  'estimation-residuals':[mountResiduals,'estimation'], 'estimation-gradient':[mountGradient,'estimation'],
+  'estimation-chain':[mountChain,'estimation'], 'estimation-system':[mountSystem,'estimation'],
+  'calibration-intrinsics':[mountIntrinsics,'calibration'], 'calibration-pose':[mountEstimatedPose,'calibration'],
+  'calibration-multiview':[mountCalibration,'calibration'], 'calibration-photographs':[mountPhotographs,'calibration'],
   'prep-numbers':[mountNumbers,'preparation'], 'prep-code':[mountCode,'preparation'], 'prep-image':[mountImage,'preparation'],
   'camera-sensor':[mountSensor,'camera'], 'camera-field':[mountField,'camera'], 'camera-focus':[mountFocus,'camera'],
   'camera-shutter':[mountShutter,'camera'], 'camera-noise':[mountNoise,'camera'], 'camera-color':[mountColor,'camera'], 'camera-capture':[mountCameraCapture,'camera'],

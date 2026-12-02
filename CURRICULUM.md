@@ -2,7 +2,7 @@
 
 [Русский](CURRICULUM_ru.md) · [Published lessons](README.md#available-materials) · [Interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)
 
-This is the curriculum for the next edition of the course. Preparation P01–P03, camera topics C01–C07 and the 30 lessons of the previous six blocks are published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
+This is the curriculum for the next edition of the course. Preparation P01–P03, camera topics C01–C07, geometry G01–G06, estimation M01–M04, calibration R01–R03 and the 30 lessons of the previous six blocks are published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
 
 The route starts with the camera and ends with a static and a dynamic reconstruction from an independent capture, checked against new observations and ready to view. Along the way, a photograph becomes an array of numbers, coordinates become a pixel, and several pixels constrain the shape of a scene. Each new operation appears alongside the problem that calls for it.
 
@@ -62,7 +62,7 @@ This section comes before calibration. Fitting a camera already requires a clear
 
 | Code and topic | Already understood | Experiment | What it produces |
 |---|---|---|---|
-| R01. Unknown focal length and principal point | G06, M04 | A planar target in controlled geometry supplies measurements for fitting the intrinsics | Estimated parameters checked on new target points |
+| R01. Unknown focal length and principal point | G06, M04 | Known points in controlled geometry supply measurements for fitting the intrinsics | Estimated parameters checked on new points |
 | R02. Camera pose from known points | R01, G03, M04 | Known 3D marks and measured pixels constrain translation and rotation. The PnP problem is introduced | An estimated pose, positive depths and a reprojection map |
 | R03. Full calibration from several views | R02, G06, M03 | Tilting the target allows poses, intrinsics and distortion to be estimated together | Calibration checked at a separate target pose |
 | R04. A feature and its match in another image | C07, M01 | A pixel neighborhood becomes a descriptor. A correct pair is compared with a repeated pattern and blur | Candidate matches with an explained selection criterion |
@@ -144,7 +144,9 @@ This section comes before calibration. Fitting a camera already requires a clear
 | Least squares, rank and SVD | M04 | Calibration R, the essential matrix R06 and SH S07 |
 | Fraction of correct observations and sampling probability | R05 | RANSAC and assessing the reliability of matches |
 | Exponentials and logarithms | S01 | Parameter constraints L02 and PSNR T03 |
-| Covariance, determinants and inverse matrices | S02 | Volume S04, projection S05 and SSIM L04 |
+| Inverse matrices | G02 | Pose G03, calibration R03 and shape S02 |
+| Determinants and orientation | R03 | Covariance S02 and volume S04 |
+| Covariance | S02 | Volume S04, projection S05 and SSIM L04 |
 | Eigenvectors, axis–angle rotation and quaternions | S04 | Shape and dynamic rotation |
 | Function bases, integration over directions and spherical harmonics | S07 | Color L04, memory Q01 and compression Q03 |
 | Adam's two averages and initial-bias correction | L03 | Full training L07 and neural networks D03 |

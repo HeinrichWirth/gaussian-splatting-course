@@ -1,0 +1,244 @@
+{
+  "format": "gs-course-calibration-inputs-v1",
+  "source": {
+    "repository": "https://github.com/opencv/opencv",
+    "release": "4.13.0",
+    "commit": "fe38fc608f6acb8b68953438a62305d8318f4fcd",
+    "directory": "samples/data",
+    "tutorial": "https://docs.opencv.org/4.13.0/dc/dbb/tutorial_py_calibration.html",
+    "license": "Apache-2.0",
+    "license_url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/LICENSE",
+    "license_file": "LICENSE-OpenCV.txt",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "photographer": "Not separately credited in the source package",
+    "processing": "Original JPEG bytes; no crop, resize, or image editing"
+  },
+  "board": {
+    "inner_corners": [
+      9,
+      6
+    ],
+    "square_size": 1.0,
+    "length_unit": "board-square",
+    "metric_square_size_known": false,
+    "object_coordinates": "row-major: [column, row, 0]",
+    "pattern_evidence": "The complete board has 9 by 6 inner corners in the supplied photographs. The Python tutorial uses a smaller 7 by 6 pattern, which does not cover the complete board."
+  },
+  "partition_rule": "Names 01-10 fit; 11-12 model selection; 13-14 final evaluation. left10.jpg is absent from the pinned upstream release. No view is reassigned after detection or fitting.",
+  "pose_indices": [
+    0,
+    4,
+    8,
+    18,
+    22,
+    26,
+    27,
+    31,
+    35,
+    45,
+    49,
+    53
+  ],
+  "score_indices": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52
+  ],
+  "assets": [
+    {
+      "id": "left01",
+      "path": "images/left01.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left01.jpg",
+      "bytes": 27908,
+      "sha256": "9621899098adffa1440c8264606bb7be535ccfd9ad126ae8e0bd9b0c5a5b8676",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left02",
+      "path": "images/left02.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left02.jpg",
+      "bytes": 28611,
+      "sha256": "052e700bbcc865c112958ec2ea105cb1bce4deca50ac8d6efae13adca9df7a2c",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left03",
+      "path": "images/left03.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left03.jpg",
+      "bytes": 29553,
+      "sha256": "c85b9426c3d8fcf161e1e727356105091009c3fd0b1b1a65bc2da91fea2724d2",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left04",
+      "path": "images/left04.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left04.jpg",
+      "bytes": 25150,
+      "sha256": "b490599dccfbfe5eb56d33363415b02227a9548ab8c9b8e7b05d3580e97266d9",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left05",
+      "path": "images/left05.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left05.jpg",
+      "bytes": 28743,
+      "sha256": "40bab8934fa76f82ec614a7fd0e6ebb4d9f74391d5e8b0c6f2f0ed6080c6c4de",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left06",
+      "path": "images/left06.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left06.jpg",
+      "bytes": 28530,
+      "sha256": "1cb164db61b3bd52f58a7e9340bb27c5e0278895bc80b6f292fba5cf9bccc4a1",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left07",
+      "path": "images/left07.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left07.jpg",
+      "bytes": 29864,
+      "sha256": "d2211fe9f971646b6ff88ed93a4f0d3f443741eb2894095cba15caade7c8c6e4",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left08",
+      "path": "images/left08.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left08.jpg",
+      "bytes": 28689,
+      "sha256": "f7a0737894812a28243af5b409c5689f4fadfe7610958b8ca5fc79aec2f2cd1b",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left09",
+      "path": "images/left09.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left09.jpg",
+      "bytes": 27244,
+      "sha256": "753939bc62d093c001d9118e989bef2b887f1b2f9ac03603df915a8b85aa81d3",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "fit"
+    },
+    {
+      "id": "left11",
+      "path": "images/left11.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left11.jpg",
+      "bytes": 27749,
+      "sha256": "e736ace3d515c94c547009c3c10d818c81506ed7059cb31123749b9cc3f94ee8",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "selection"
+    },
+    {
+      "id": "left12",
+      "path": "images/left12.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left12.jpg",
+      "bytes": 25603,
+      "sha256": "04bdd78b3b507fe0551aa7062a3ffd94846a147ee2bea7fb38082c720bdbe231",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "selection"
+    },
+    {
+      "id": "left13",
+      "path": "images/left13.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left13.jpg",
+      "bytes": 28129,
+      "sha256": "2637fb6dd5e557f4fadb06b353a453eb0b9223f4671f6f572f815302bc4a70b3",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "test"
+    },
+    {
+      "id": "left14",
+      "path": "images/left14.jpg",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/fe38fc608f6acb8b68953438a62305d8318f4fcd/samples/data/left14.jpg",
+      "bytes": 27875,
+      "sha256": "d4c032971dd7b859f9d6aed5090c9888bd8039b82e0604bee5bfe05444fce834",
+      "image_size_px": [
+        640,
+        480
+      ],
+      "role": "test"
+    }
+  ]
+}

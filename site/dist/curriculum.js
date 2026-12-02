@@ -102,16 +102,36 @@ export const introBlocks = [
   {number:'P',lessons:introduction.slice(0,3).map(row=>row[0]),title:{ru:'Числа, код и изображение',en:'Numbers, code and images'},short:{ru:'Подготовка',en:'Preparation'},description:{ru:'Несколько чисел постепенно превращаются в работающий опыт. Арифметика и Python разбираются рядом с задачей.',en:'A few numbers gradually become a working experiment. Arithmetic and Python appear alongside the task.'}},
   {number:'C',lessons:introduction.slice(3).map(row=>row[0]),title:{ru:'Как камера получает изображение',en:'How a camera captures an image'},short:{ru:'Камера и снимок',en:'Camera and image'},description:{ru:'Одна сцена меняется от настройки объектива, времени и света. Модели объясняют механизм, реальные фотографии показывают его след.',en:'Lens settings, time and light change one scene. Models explain the mechanism; real photographs show its effects.'}},
 ];
-export const allBlocks = [...introBlocks,...blocks];
+const cameraGeometry = [
+  ['geometry-01','Точка и её координаты','A point and its coordinates','Положение, смещение и длина вектора на одной сцене.','Position, displacement and vector length in one scene.'],
+  ['geometry-02','Оси собираются в матрицу','Axes become a matrix','Базис, умножение и обратное преобразование с числами.','Basis, multiplication and inverse transformations with numbers.'],
+  ['geometry-03','Камера поворачивается','The camera rotates','Синус, косинус, положение камеры и порядок преобразований.','Sine, cosine, camera position and the order of transformations.'],
+  ['geometry-04','Координаты становятся пикселями','Coordinates become pixels','Перспектива, внутренние параметры, кроп и изменение размера.','Perspective, intrinsics, cropping and resizing.'],
+  ['geometry-05','Из пикселя выходит луч','A pixel defines a ray','Два известных ракурса, глубина и цена ошибки в один пиксель.','Two known views, depth and the cost of a one-pixel error.'],
+  ['geometry-06','Прямая линия изгибается','A straight line bends','Радиальная и тангенциальная дисторсия, обратное отображение.','Radial and tangential distortion, and inverse mapping.'],
+  ['estimation-01','Предсказание расходится со снимком','Prediction differs from the image','Остатки, единицы ошибки и влияние одного плохого измерения.','Residuals, error units and the effect of one poor measurement.'],
+  ['estimation-02','Ошибка подсказывает движение','The error suggests a move','Производная, градиент и размер шага при подборе камеры.','Derivatives, gradients and step size when fitting a camera.'],
+  ['estimation-03','Производная проходит через камеру','A derivative passes through the camera','Цепочка операций, Якобиан и независимая проверка расчёта.','The operation chain, Jacobian and an independent numerical check.'],
+  ['estimation-04','Несколько неизвестных сразу','Several unknowns at once','Наименьшие квадраты, SVD и принятый или отклонённый шаг LM.','Least squares, SVD and an accepted or rejected LM step.'],
+  ['calibration-01','Неизвестное фокусное расстояние','An unknown focal length','Измеренные точки восстанавливают четыре внутренних параметра.','Measured points recover four intrinsic parameters.'],
+  ['calibration-02','Где находилась камера','Where the camera was','Известные точки предмета определяют поворот и перенос.','Known object points determine rotation and translation.'],
+  ['calibration-03','Калибровка по нескольким снимкам','Calibration from several images','От гомографии до совместного уточнения и проверки на новых кадрах.','From a homography to joint refinement and testing on new images.'],
+];
+const geometrySections = [
+  {number:'G',lessons:cameraGeometry.slice(0,6).map(row=>row[0]),title:{ru:'Геометрия камеры',en:'Camera geometry'},short:{ru:'Геометрия',en:'Geometry'},description:{ru:'Одна точка проходит от координат в комнате до пикселя. Матрицы появляются вместе с тем действием, которое выполняют.',en:'A point travels from room coordinates to a pixel. Each matrix appears alongside the operation it performs.'}},
+  {number:'M',lessons:cameraGeometry.slice(6,10).map(row=>row[0]),title:{ru:'Как находятся неизвестные числа',en:'How unknown numbers are found'},short:{ru:'Ошибка и подбор',en:'Error and estimation'},description:{ru:'Прогноз камеры расходится с измерением. Из этого расхождения постепенно складывается способ подобрать параметры.',en:'The camera prediction misses a measurement. That mismatch gradually becomes a way to fit the parameters.'}},
+  {number:'R',lessons:cameraGeometry.slice(10).map(row=>row[0]),title:{ru:'Определение параметров камеры',en:'Finding camera parameters'},short:{ru:'Калибровка',en:'Calibration'},description:{ru:'Сначала у модели известен правильный ответ. Затем остаются реальные фотографии мишени и отдельные кадры для проверки.',en:'At first, a model has a known answer. Then only real target photographs and separate test views remain.'}},
+];
+export const allBlocks = [...introBlocks,...geometrySections,...blocks];
 export const orderedLessons = allBlocks.flatMap(block=>block.lessons);
 export const blockForLesson = number => allBlocks.find(block => block.lessons.includes(number));
 export function lessonInfo(number, lang) {
-  const item=introduction.find(row=>row[0]===number);
+  const item=[...introduction,...cameraGeometry].find(row=>row[0]===number);
   return item ? {title:item[lang==='ru'?1:2],description:item[lang==='ru'?3:4]} : {title:names[lang][number-1],description:descriptions[lang][number-1]};
 }
-export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P');
+export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P').replace('geometry-','G').replace('estimation-','M').replace('calibration-','R');
 export function parseRoute(hash) {
-  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-)?\d+))?(?:\?.*)?$/);
+  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-|geometry-|estimation-|calibration-)?\d+))?(?:\?.*)?$/);
   const number=match?.[2]?.includes('-') ? match[2] : Number(match?.[2]);
   return {language: match?.[1], number: orderedLessons.includes(number) ? number : 0};
 }

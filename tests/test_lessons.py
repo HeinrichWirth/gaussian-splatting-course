@@ -124,7 +124,7 @@ class MaterialTests(unittest.TestCase):
             target = markdown_target(language, 3, "camera")
             suffix = "-en" if language == "en" else ""
             other_suffix = "-en" if other == "en" else ""
-            for chapter in ("lesson", "prep", "camera"):
+            for chapter in CHAPTERS:
                 with self.subTest(language=language, chapter=chapter):
                     text = (f"[Next topic]({chapter}-01.ipynb#example) "
                             f"[Translation](../{other}/{chapter}-01.ipynb#example)")

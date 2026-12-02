@@ -1,0 +1,4 @@
+# Photographic camera calibration; the same wheel is available on Windows and Linux.
+-r requirements.txt
+opencv-python-headless==4.13.0.92
+Pillow>=11,<13
