@@ -2,7 +2,9 @@
 
 **[Open the interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)** · [Русский](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru)
 
-All six blocks are live. The 30 lessons start with a single patch of color and build up to a moving 3D scene. The final experiments compare what survives compression and how many bytes it costs. Each experiment has expandable code.
+The site currently has 30 published lessons in six blocks covering Gaussians, training, geometry, reconstruction, motion and compression. Each experiment has expandable code.
+
+[The revised curriculum](CURRICULUM.md) starts with a physical camera and its settings, then connects a personal capture to camera recovery, full static and dynamic reconstruction, and optimization. It specifies the prerequisites, experiments and verifiable outputs of the planned topics.
 
 [Website source and local setup](site/README.md)
 
@@ -46,7 +48,7 @@ I'm not a mathematician. I'm a CV/3D engineer.
 - **PyTorch** — familiarity with tensors helps. We revisit the operations we need through examples and explain autograd and the training loop in the course.
 - **Math** — ordinary arithmetic is enough to start. Vectors, matrices, derivatives, and other necessary concepts are introduced before use, with pictures and concrete numbers.
 
-Before the first block, we set up the environment, run a ready-made example, and explore its controls. Each practical exercise will specify its dependencies, hardware requirements, and expected result.
+These prerequisites describe the published notebooks. Section P of the revised curriculum will add preparation from ordinary arithmetic to a small script, an image array and a saved result. Setup commands for the current version appear below under “Running the experiments”.
 
 ---
 
@@ -165,99 +167,26 @@ Lesson text is edited in the notebooks. Running `python scripts/build_lessons.py
 
 ## Curriculum
 
-Six blocks, 30 short lessons, and three continuing projects: **image reconstruction → a static 3D scene → a dynamic scene**. The final block addresses their size, speed, and compression.
+[Detailed curriculum in English](CURRICULUM.md) · [Программа на русском](CURRICULUM_ru.md)
 
-This is the course development plan; currently available texts are listed above. Each block builds on the results of the previous ones.
+The next edition starts with the camera. A photograph carries the story from capture settings and pixel measurements to a reconstructed scene. Each mathematical tool appears before its first use.
 
-### Block 1. How Gaussians Form an Image
+| Section | Route |
+|---|---|
+| P. Preparation | Arithmetic, Python, images, the environment and saving an experiment |
+| C. Camera and photograph | Sensor, lens, focus, shutter speed, aperture, ISO, noise and color |
+| G. Geometry | Coordinates, matrices, pose, perspective, the inverse ray and distortion |
+| M. Parameter estimation | Error, derivatives, gradients, the chain rule, autograd, systems and least squares |
+| R. Reconstruction | Calibration, matches, poses, triangulation, joint refinement and COLMAP |
+| S. Gaussians and images | Shape, projection, visibility, compositing, directional color and filtering |
+| L. Scene training | Initialization, Adam, losses, SH, density changes and GPU rendering |
+| T. Static project | Full setup, a personal capture, training, viewing and evaluation |
+| D. Motion | Synchronized video, networks, trainable features, Dynamic 3D Gaussians and 4D-GS |
+| Q. Optimization and final project | Complete models, real files, compression, speed and an independent repeat |
 
-We explore one Gaussian, learn to control its shape, and build an image from several soft spots.
+Three continuing projects connect the sections. A matte patterned mug travels from camera settings to a static model. A desk capture adds depth, occlusion and fine detail. Synchronized recordings of a moving textured ribbon supply observations for dynamic training. The inputs and handoffs for these new captures are specified; their data packages will be prepared before the corresponding experiments.
 
-| # | Lesson | Experiment and visible result |
-|---|---|---|
-| 01 | What Gaussian Splatting Is and What Problem It Solves | We explore a ready-made scene: centers, individual Gaussians, and the final image. We compare it with the source photographs and investigate its limits, including surfaces absent from every photo. |
-| 02 | One Gaussian on a Line: Taking Apart the Bell Curve | We move the center and change the width. We build the formula from subtraction, division, squaring, and the exponential, connecting each operation to the graph. |
-| 03 | A Gaussian on a Plane: From a Bell Curve to a Spot | We view one function as a heatmap, a hill, and equal-value contours, then turn a circle into an ellipse. |
-| 04 | Shape and Rotation: Why We Need a Covariance Matrix | We rotate an ellipse and follow the matrix entries. We explore scale, variance, covariance, and the inverse matrix, then calculate values at selected points. |
-| 05 | Several Spots: Color, Opacity, and Overlap | We build a simple image, change the order of two colored spots, and calculate a selected pixel's color by hand. |
-
-**Result:** a small editor for Gaussians on a plane. Every parameter has a clear connection to a visible change.
-
-### Block 2. How Gaussians Learn
-
-We gradually replace manual adjustments with automatic updates and reconstruct a chosen image.
-
-| # | Lesson | Experiment and visible result |
-|---|---|---|
-| 06 | Measuring Image Error | We compare a target with the result and build an error map, then calculate simple loss functions using a few pixels. |
-| 07 | Derivatives and Gradients: Which Way to Move a Parameter | We fit one spot manually, plot the error, and connect its slope to the direction of an update. We also test the effect of step size. |
-| 08 | Automatic Differentiation and the First Training Loop | We follow “parameter → image → loss → gradient → update,” work through the chain rule with numbers, and compare a numerical gradient check with PyTorch. |
-| 09 | Reconstructing an Image with Gaussians | We train tens and hundreds of spots, compare initial positions, sizes, and element counts, and observe where detail is missing. |
-
-**Result:** a program gradually reconstructs a chosen image, and every training step can be explained.
-
-This teaching project is called **image reconstruction with Gaussians**. It is not an implementation of the separate 2D Gaussian Splatting method for reconstructing surfaces in 3D.
-
-### Block 3. How a 3D Scene Becomes an Image
-
-We add space and a camera, separating object motion, camera motion, and changes in the image.
-
-| # | Lesson | Experiment and visible result |
-|---|---|---|
-| 10 | Coordinates and Transformations in 3D | We move a point and an object and rotate a coordinate frame. We explore vectors, matrix multiplication, and conversions between world and camera coordinates. |
-| 11 | How a Camera and Perspective Work | We change the camera position and focal length, calculate pixel coordinates for a few points, and explain why distant objects look smaller. |
-| 12 | A Gaussian in 3D: Shape, Scale, and Rotation | We turn a sphere into an ellipsoid and explore rotation matrices, axis and angle, then quaternions, their formulas, and normalization. We also check shape parameter constraints. |
-| 13 | Projecting a Gaussian: From a Volume to a Spot | We view an ellipsoid from different directions and project its center and shape. Local changes explain the Jacobian and help test the limits of the approximation. |
-| 14 | Rendering a Scene: Depth, Visibility, and Blending | We build a scene with several Gaussians, observe incorrect overlap ordering, and trace how the final frame is produced. |
-| 15 | Why Color Changes with Viewing Direction | We compare constant color with view-dependent color, gradually introduce spherical harmonics, and show the contribution of individual functions and coefficients. |
-
-**Result:** a teaching 3D renderer with a movable camera and controls for inspecting individual Gaussians.
-
-### Block 4. Complete Static Gaussian Splatting
-
-We combine training and rendering, then move from controlled examples to photographs we capture ourselves.
-
-| # | Lesson | Experiment and visible result |
-|---|---|---|
-| 16 | Training a 3D Scene from Multiple Images | We start with a simple scene and known cameras, then test why matching one image is insufficient and how additional views constrain the solution. |
-| 17 | How the Model Changes the Number of Gaussians | We explore cloning, splitting, pruning, and opacity resets, separate these operations from gradient updates, and observe changes in quality and memory use. |
-| 18 | The Original Paper and the Fast Implementation | We map familiar components to Kerbl et al., explore screen tiles, culling, and GPU processing, and compare the teaching and fast implementations. |
-| 19 | Preparing Data: Capture, Cameras, and COLMAP | We go from photographs to camera parameters and an initial point cloud, investigating poor coverage, motion blur, and camera reconstruction errors. |
-| 20 | A First Captured Scene | We prepare a small dataset, train a model, save the result, and open it in a viewer. |
-| 21 | Evaluating Quality and Diagnosing Artifacts | We test held-out views and investigate floaters, blur, flickering, and color errors. We explain metrics through images and numbers and measure speed and memory use. |
-
-**Result:** a captured static scene and an understanding of how to distinguish data, model, and rendering problems. This gives us the tools to work independently with static GS.
-
-### Block 5. Dynamic Scenes: Adding Time
-
-We start with one moving element, then explore different ways to represent dynamics.
-
-| # | Lesson | Experiment and visible result |
-|---|---|---|
-| 22 | What Changes When a Scene Moves | We compare camera and object motion, then explore data from one camera and multiple synchronized cameras, occlusions, and missing observations across space and time. |
-| 23 | One Gaussian over Time | We define a trajectory, rotation, and changing shape, learn to recover simple motion, and compare interpolation with prediction beyond the observations. |
-| 24 | Persistent Gaussians: Dynamic 3D Gaussians | We follow the same elements across frames and explore Luiten et al., motion constraints, and consistency between neighboring parts through a small example. |
-| 25 | A Canonical Scene and Its Deformation: 4D-GS | We show how a shared canonical scene becomes the state at a selected time, then explore Wu et al.: representing space and time and predicting deformations. |
-| 26 | Building a Simple Dynamic Model | We implement a selected approach on a small scene and test novel views, intermediate times, and motion stability. |
-
-**Result:** a small dynamic scene with independent controls for time and camera position.
-
-### Block 6. Size, Speed, and Compression
-
-We use familiar scenes and measure the gains and losses from each change.
-
-| # | Lesson | Experiment and visible result |
-|---|---|---|
-| 27 | Where File Size and Memory Use Come From | We calculate the cost of position, shape, color, and opacity, distinguishing saved model size, viewing memory, and training memory. |
-| 28 | Compressing a Static Scene | We test removing low-value elements, reducing numerical precision, and simplifying color representation, then compare images, size, and speed before and after. |
-| 29 | Compressing Dynamics | We investigate repetition across time and ways to store changes, comparing motion quality, size, and decoding time. |
-| 30 | Final Experiment: Choosing a Method for a Task | We prepare several versions of one scene, compare quality, size, speed, and hardware requirements, justify the choice, and save the settings to reproduce the experiment. |
-
-**Result:** a scene with measured characteristics and a reproducible optimization experiment.
-
-### Supplementary Materials
-
-Outside the core route: the ecosystem and current papers, surface and mesh reconstruction, the 2DGS method, and advanced GPU programming. These topics are added when a particular task calls for them.
+In the detailed curriculum, each topic has prerequisites, an observable experiment and a reproducible output. Separate tables track the first introduction of mathematics, the files passed between projects and the role of existing lessons. New topics will be published as they are completed. The 30 available lessons are listed above.
 
 ---
 
