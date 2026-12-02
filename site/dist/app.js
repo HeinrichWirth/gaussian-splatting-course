@@ -26,6 +26,9 @@ function codeBlock(cell){const details=document.createElement('details');details
 function browserCode(name){
  const [, file] = experiments[name];
  const mathFiles = {
+   'static-learning':['static-learning-math.js'],
+   'static-training':['static-training-lab-math.js'],
+   'static-study':['static-study-math.js','render-scene.js'],
    'render-foundations':['render-foundations.js','camera-math.js'],
    'render-geometry':['render-geometry.js'],
    'render-scene':['render-scene.js','render-foundations.js','render-geometry.js','render-appearance.js'],

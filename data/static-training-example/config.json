@@ -1,0 +1,29 @@
+{
+  "format": "gs-course-static-options-v1",
+  "data": {
+    "scene_path": "data/sfm-example/scene.json",
+    "images_dir": "data/sfm-example/images",
+    "report_path": "data/sfm-example/report.json",
+    "width": 80,
+    "max_points": 192,
+    "validation_names": ["DSC_4052.jpg", "DSC_4073.jpg", "DSC_4091.jpg"],
+    "scale_factor": 1.0,
+    "opacity": 0.35
+  },
+  "steps": 600,
+  "save_every": 100,
+  "threads": 2,
+  "dtype": "float32",
+  "training": {"loss": "mse", "schedule_steps": 600, "final_rate_factor": 0.3, "max_splats": 320},
+  "cases": [
+    {"id":"color","label_ru":"Цвет","label_en":"Color","sh_degree":0,"training":{"train_groups":["sh_coefficients"]}},
+    {"id":"position","label_ru":"+ положение","label_en":"+ position","sh_degree":0,"training":{"train_groups":["sh_coefficients","centers"]}},
+    {"id":"shape","label_ru":"+ размеры","label_en":"+ scales","sh_degree":0,"training":{"train_groups":["sh_coefficients","centers","log_scales"]}},
+    {"id":"rotation","label_ru":"+ поворот","label_en":"+ rotation","sh_degree":0,"training":{"train_groups":["sh_coefficients","centers","log_scales","quaternions"]}},
+    {"id":"opacity","label_ru":"+ непрозрачность","label_en":"+ opacity","sh_degree":0,"training":{"train_groups":["sh_coefficients","centers","log_scales","quaternions","opacity_logits"]}},
+    {"id":"direction","label_ru":"+ SH степени 2","label_en":"+ degree-2 SH","sh_degree":2,"training":{"train_groups":["sh_coefficients","centers","log_scales","quaternions","opacity_logits"]}},
+    {"id":"density","label_ru":"+ изменение состава","label_en":"+ topology changes","sh_degree":2,"training":{"train_groups":["sh_coefficients","centers","log_scales","quaternions","opacity_logits"],"density_every":100,"density_start":200,"density_stop":500,"density_gradient":0.00005,"density_split_scale":0.3,"density_max_new":16,"prune_opacity":0.03}},
+    {"id":"l1","label_ru":"Та же модель, L1","label_en":"Same model, L1","sh_degree":2,"training":{"train_groups":["sh_coefficients","centers","log_scales","quaternions","opacity_logits"],"density_every":100,"density_start":200,"density_stop":500,"density_gradient":0.00005,"density_split_scale":0.3,"density_max_new":16,"prune_opacity":0.03,"loss":"l1"}},
+    {"id":"mixed","label_ru":"L1 + SSIM","label_en":"L1 + SSIM","sh_degree":2,"training":{"train_groups":["sh_coefficients","centers","log_scales","quaternions","opacity_logits"],"density_every":100,"density_start":200,"density_stop":500,"density_gradient":0.00005,"density_split_scale":0.3,"density_max_new":16,"prune_opacity":0.03,"loss":"mixed","ssim_weight":0.2}}
+  ]
+}

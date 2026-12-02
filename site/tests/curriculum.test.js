@@ -23,11 +23,11 @@ test('a future lesson number cannot silently open a different lesson', () => {
 });
 
 test('preparation, camera, geometry, estimation and calibration preserve the existing lesson URLs',()=>{
-  assert.equal(orderedLessons.length,67);
+  assert.equal(orderedLessons.length,74);
   assert.deepEqual(orderedLessons.slice(0,3),['prep-01','prep-02','prep-03']);
   assert.equal(orderedLessons[9],'camera-07');assert.equal(orderedLessons[10],'geometry-01');
   assert.equal(orderedLessons[16],'estimation-01');assert.equal(orderedLessons[20],'calibration-01');
-  assert.equal(orderedLessons[23],'sfm-01');assert.equal(orderedLessons[28],'sfm-06');assert.equal(orderedLessons[29],'render-01');assert.equal(orderedLessons[36],'render-08');assert.equal(orderedLessons[37],1);
+  assert.equal(orderedLessons[23],'sfm-01');assert.equal(orderedLessons[28],'sfm-06');assert.equal(orderedLessons[29],'render-01');assert.equal(orderedLessons[36],'render-08');assert.equal(orderedLessons[37],'learning-01');assert.equal(orderedLessons[43],'learning-07');assert.equal(orderedLessons[44],1);
   for(const lang of ['ru','en'])for(const number of orderedLessons){
     assert.deepEqual(parseRoute(`#/${lang}/${number}?s=3`),{language:lang,number});
     assert.ok(lessonInfo(number,lang).title);assert.ok(lessonInfo(number,lang).description);

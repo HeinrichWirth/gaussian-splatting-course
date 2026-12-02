@@ -1,3 +1,7 @@
 # These original license files are verified by byte hash in the data manifest.
 data/calibration-example/LICENSE-OpenCV.txt -text
 site/dist/data/calibration-example/LICENSE-OpenCV.txt -text
+
+# Numeric checkpoints and snapshots carry byte hashes across platforms.
+data/static-training-example/**/*.json -text
+site/dist/data/static-training-example/**/*.json -text

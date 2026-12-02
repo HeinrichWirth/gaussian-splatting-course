@@ -139,16 +139,26 @@ const rendering = [
   ['render-08','У пикселя есть площадь','A pixel has an area','Мелкое пятно, движение между отсчётами и фильтр с сохранением массы.','A tiny splat, motion between samples and a mass-preserving filter.'],
 ];
 const renderSections=[{number:'S',lessons:rendering.map(row=>row[0]),title:{ru:'Гауссианы и построение изображения',en:'Gaussians and image formation'},short:{ru:'Гауссианы и рендер',en:'Gaussians and rendering'},description:{ru:'От колокола до одного пикселя: объёмная форма, камера, прозрачность, направленный цвет и площадь пикселя складываются в работающий рендерер.',en:'From a bell to one pixel: volumetric shape, a camera, transparency, directional color and pixel area come together in a working renderer.'}}];
-export const allBlocks = [...introBlocks,...geometrySections,...renderSections,...blocks];
+const learning = [
+  ['learning-01','Картинка подбирает пятна','An image fits its splats','Ошибка изображения меняет центры, размеры, цвета и прозрачность плоской сцены.','Image error changes centers, sizes, colors and opacity in a flat scene.'],
+  ['learning-02','Несколько снимков меняют одну сцену','Several photographs change one scene','Параметры 3D, допустимые значения и проверка каждого градиента.','3D parameters, valid values and a check of every gradient.'],
+  ['learning-03','Adam помнит прошлые шаги','Adam remembers earlier steps','Два средних, поправка смещения, разные скорости и продолжение обучения.','Two averages, bias correction, different rates and resumed training.'],
+  ['learning-04','Ошибка и цвет зависят от опыта','The experiment shapes loss and color','L1, MSE, SSIM и направленный цвет сравниваются на общих фотографиях.','L1, MSE, SSIM and directional color are compared on the same photographs.'],
+  ['learning-05','Состав сцены меняется','The scene changes its membership','Экранный градиент, клонирование, разделение, удаление и состояние оптимизатора.','Screen-space gradients, cloning, splitting, pruning and optimizer state.'],
+  ['learning-06','Рендер считает меньше','The renderer does less work','Плитки и приближения проверяются по картинке, производным, памяти и времени.','Tiles and approximations are checked through images, gradients, memory and time.'],
+  ['learning-07','Один полный цикл обучения','One complete training loop','Фотографии проходят общий тренер; каждое добавление оставляет измеримый след.','Photographs pass through one trainer; every added mechanism leaves a measurable result.'],
+];
+const learningSections=[{number:'L',lessons:learning.map(row=>row[0]),title:{ru:'Обучение статической сцены',en:'Learning a static scene'},short:{ru:'Обучение сцены',en:'Scene learning'},description:{ru:'От одного шага по ошибке до общего тренера: параметры, Adam, направленный цвет и изменение числа пятен проверяются на одной фотосерии.',en:'From one error-driven step to a complete trainer: parameters, Adam, directional color and changing splat counts are tested on one photographic capture.'}}];
+export const allBlocks = [...introBlocks,...geometrySections,...renderSections,...learningSections,...blocks];
 export const orderedLessons = allBlocks.flatMap(block=>block.lessons);
 export const blockForLesson = number => allBlocks.find(block => block.lessons.includes(number));
 export function lessonInfo(number, lang) {
-  const item=[...introduction,...cameraGeometry,...rendering].find(row=>row[0]===number);
+  const item=[...introduction,...cameraGeometry,...rendering,...learning].find(row=>row[0]===number);
   return item ? {title:item[lang==='ru'?1:2],description:item[lang==='ru'?3:4]} : {title:names[lang][number-1],description:descriptions[lang][number-1]};
 }
-export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).startsWith('sfm-') ? 'R'+String(Number(number.slice(4))+3).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P').replace('geometry-','G').replace('estimation-','M').replace('calibration-','R').replace('render-','S');
+export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).startsWith('sfm-') ? 'R'+String(Number(number.slice(4))+3).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P').replace('geometry-','G').replace('estimation-','M').replace('calibration-','R').replace('render-','S').replace('learning-','L');
 export function parseRoute(hash) {
-  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-|geometry-|estimation-|calibration-|sfm-|render-)?\d+))?(?:\?.*)?$/);
+  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-|geometry-|estimation-|calibration-|sfm-|render-|learning-)?\d+))?(?:\?.*)?$/);
   const number=match?.[2]?.includes('-') ? match[2] : Number(match?.[2]);
   return {language: match?.[1], number: orderedLessons.includes(number) ? number : 0};
 }

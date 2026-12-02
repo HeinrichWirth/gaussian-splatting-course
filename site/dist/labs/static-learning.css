@@ -1,0 +1,9 @@
+.static-learning-lab .static-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;width:100%}
+.static-learning-lab figure{margin:0;min-width:0}.static-learning-lab figcaption{font-size:.9rem;margin-bottom:.4rem}
+.static-learning-lab canvas{width:100%;display:block;background:#fff;border:1px solid var(--line,#d9dfd6);border-radius:.4rem;image-rendering:pixelated}
+.static-learning-lab .static-chart{image-rendering:auto;margin-top:1rem}
+.static-learning-lab input[type=number]{max-width:7.2rem;min-width:0}.static-learning-lab .lab-readout{overflow-x:auto;max-width:100%}
+.static-learning-lab table{font-size:.88rem;width:100%;border-collapse:collapse}.static-learning-lab th,.static-learning-lab td{padding:.45rem;text-align:left;border-bottom:1px solid var(--line,#d9dfd6);white-space:normal}
+.static-learning-lab .static-message{font-size:.92rem;line-height:1.55}.static-learning-lab input[type=file]{max-width:100%;font-size:.9rem}
+@media(max-width:520px){.static-learning-lab .static-images{gap:.5rem}.static-learning-lab .static-images figcaption{font-size:.8rem}}
+@media(max-width:600px){.static-learning-lab .lab-controls{grid-template-columns:minmax(0,1fr)}.static-learning-lab .control{min-width:0}}

@@ -1,0 +1,13 @@
+.static-training-lab .lab-view {min-width:0}
+.static-training-lab figure {margin:0 0 1rem;min-width:0}
+.static-training-lab figcaption {padding:.4rem 0;font-size:.95rem}
+.static-training-lab canvas {display:block;width:100%;height:auto;border-radius:.5rem}
+.static-training-lab .control-top {display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.static-training-lab .control-top label {min-width:0}
+.static-training-lab input[type=number] {width:6.8rem;max-width:46%;padding:.4rem;border:1px solid #bdc7cb;border-radius:.3rem;background:white;font:inherit}
+.static-training-lab input[type=range] {width:100%}
+.static-training-scroll {max-width:100%;overflow-x:auto}
+.static-training-lab table {width:100%;font-size:.9rem;border-collapse:collapse}
+.static-training-lab th,.static-training-lab td {padding:.45rem;text-align:left;vertical-align:top;border-bottom:1px solid #dbe1df}
+.static-training-lab .lab-footer p {overflow-wrap:anywhere}
+@media(max-width:600px){.static-training-lab .lab-controls{grid-template-columns:minmax(0,1fr)}.static-training-lab .control{min-width:0}.static-training-lab .control-top{align-items:flex-start}.static-training-lab th,.static-training-lab td{padding:.35rem}.static-training-lab .lab-readout{min-width:0}}

@@ -2,7 +2,7 @@
 
 **[Open the interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)** · [Русский](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru)
 
-The site now has 67 lessons. The revised route starts with numbers and a camera, then covers coordinates, projection, distortion and parameter estimation through calibration and camera reconstruction from real photographs. Section S joins Gaussians, projection, transparency, directional color and filtering in one renderer. The 30 lessons of the earlier six blocks remain available; full training and end-to-end projects in the revised route are still being developed. Each experiment has expandable code.
+The site now has 74 lessons. The revised route starts with numbers and a camera, passes through calibration and reconstruction, and reaches a complete static Gaussian trainer. Sections S and L connect the forward image, gradients, Adam, directional color and changes in splat membership. The 30 lessons of the earlier six blocks remain available; the revised end-to-end GPU projects and advanced sections are still being developed. Each experiment has expandable code.
 
 [The revised curriculum](CURRICULUM.md) starts with a physical camera and its settings, then connects a personal capture to camera recovery, full static and dynamic reconstruction, and optimization. It specifies the prerequisites, experiments and verifiable outputs of the planned topics.
 
@@ -139,6 +139,20 @@ From a soft curve to the calculation of any pixel. S06 carries R09 cameras and p
 | S07. Color depends on direction | [Read](lessons/en/render-07-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-07) |
 | S08. A pixel has an area | [Read](lessons/en/render-08-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/render-08) |
 
+## Static-scene learning
+
+The same photographs pass through nine controlled training runs. Saved scenes, actual loss curves, checkpoint continuation and CPU/GPU measurements accompany the derivations.
+
+| Topic | Reading on GitHub | Interactive |
+|---|---|---|
+| L01. An image fits its splats | [Read](lessons/en/learning-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/learning-01) |
+| L02. Several photographs change one scene | [Read](lessons/en/learning-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/learning-02) |
+| L03. Adam remembers earlier steps | [Read](lessons/en/learning-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/learning-03) |
+| L04. Loss and directional color | [Read](lessons/en/learning-04-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/learning-04) |
+| L05. The scene changes its membership | [Read](lessons/en/learning-05-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/learning-05) |
+| L06. The renderer does less work | [Read](lessons/en/learning-06-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/learning-06) |
+| L07. One complete training loop | [Read](lessons/en/learning-07-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/learning-07) |
+
 ## Available Materials
 
 | Lesson | Reading on GitHub | Practice in Jupyter |
@@ -229,7 +243,7 @@ Text such as `VBox(...)` instead of sliders usually means widget support has not
 
 Lesson text is edited in the notebooks. Running `python scripts/build_lessons.py` executes the 60 notebooks in the six Gaussian blocks and updates the Markdown versions and figures. `python scripts/build_lessons.py --chapter prep` builds the six preparation notebooks; `python scripts/build_lessons.py --chapter camera` builds the fourteen camera notebooks. The `--lessons` option selects lesson numbers within a chapter. The `--languages ru` and `--languages en` options select one language.
 
-Geometry, estimation, calibration, scene reconstruction and rendering are built with `--chapter geometry`, `--chapter estimation`, `--chapter calibration`, `--chapter sfm` and `--chapter render`. There are 134 published notebooks, 67 per language. [Reproduction from original photographs](data/calibration-example/README.md) saves a separate camera file.
+Geometry, estimation, calibration, reconstruction, rendering and training are built with `--chapter geometry`, `--chapter estimation`, `--chapter calibration`, `--chapter sfm`, `--chapter render` and `--chapter learning`. There are 148 published notebooks, 74 per language. [Reproduction from original photographs](data/calibration-example/README.md) saves a separate camera file.
 
 ---
 
@@ -247,6 +261,39 @@ python scripts/reconstruct_sfm.py --images data/sfm-example/images --config data
 `--stop-after features`, `matching`, `mapping` or `undistortion` exposes an intermediate stage. Repeating the command continues from saved stages when image hashes, settings and software version match. Changed inputs require a new output directory. A partial reconstruction returns a diagnostic report and a nonzero exit code. A small pixel error alone is not treated as a complete reconstruction.
 
 The processed JPEGs are accompanied by a PINHOLE model, so the example uses `SIMPLE_PINHOLE`; the exact rectification procedure is not documented. Original lens photographs need a suitable distortion model or a compatible calibration from R03. `--calibration` accepts that camera file; `--capture-plan` preserves capture-plan provenance. A plan with status `planned` remains a plan and is not presented as measured camera metadata.
+
+### Static-scene training
+
+The CPU environment uses `requirements-training.txt`. From the repository root, the full L07 model and the nine-run comparison are reproduced with:
+
+```sh
+python scripts/train_static.py --output static-training-result/full
+python scripts/train_static.py --study --output static-training-result/study
+```
+
+The shared [configuration](data/static-training-example/config.json) fixes the images, 17/3/1 RGB split, 80×53 targets, initialization, trainable groups and 600-update budget. Paths in the data settings resolve from the repository root; absolute paths also work for another capture. The loader accepts R09 `gs-course-sfm-v1`, undistorted images with matching hashes and an optional matching held-out pose report. Validation names belong to the chosen capture. Initial colors use only training-view observations.
+
+Each run saves `scene.json`, `checkpoint.json`, `report.json` and intermediate `scene-NNNN.json` files. The scene opens in S06. The checkpoint also contains raw parameters, Adam moments, density statistics and exact continuation state. A partial run and its continuation keep the original total schedule:
+
+```sh
+python scripts/train_static.py --stop-at 300 --output static-training-result/partial
+python scripts/train_static.py --resume static-training-result/partial/checkpoint.json --output static-training-result/continued
+```
+
+Continuation verifies data, code and configuration fingerprints, and copies prior scene snapshots with hash checks. An existing output containing another run is rejected. The isolated clone/split/prune/reset comparison starts from the same trained checkpoint:
+
+```sh
+python scripts/study_static_interventions.py --checkpoint static-training-result/full/checkpoint.json --output static-training-result/interventions
+```
+
+L06 measures the same forward and backward calculation on different devices. GPU runs use an appropriate PyTorch build from the official [CUDA/CPU installation guide](https://pytorch.org/get-started/locally/) or [Intel XPU guide](https://docs.pytorch.org/docs/stable/notes/get_start_xpu.html). The published Intel measurements use float32; GPU support for float64 is not assumed.
+
+```sh
+python scripts/benchmark_static_render.py --device cpu --output static-training-result/cpu.json
+python scripts/benchmark_static_render.py --device xpu --output static-training-result/xpu.json
+```
+
+`--device cuda` selects CUDA. `--backend tiled` adds the explicit support cutoff and early-exit experiment; `--full-support --early-threshold 0` removes those approximations. An unavailable device returns an error, never a silent CPU fallback. These are readable PyTorch implementations, not a fused production rasterizer. Timings, memory scopes, image and gradient discrepancies are recorded in JSON. [Published data and results](data/static-training-example/README.md) describe the limits of the comparison.
 
 ## Curriculum
 
@@ -267,7 +314,7 @@ The next edition starts with the camera. A photograph carries the story from cap
 | D. Motion | Synchronized video, networks, trainable features, Dynamic 3D Gaussians and 4D-GS |
 | Q. Optimization and final project | Complete models, real files, compression, speed and an independent repeat |
 
-Three continuing projects connect the sections. A matte patterned mug travels from camera settings to a static model. A desk capture adds depth, occlusion and fine detail. Synchronized recordings of a moving textured ribbon supply observations for dynamic training. The inputs and handoffs for these new captures are specified; their data packages will be prepared before the corresponding experiments.
+Three continuing projects connect the sections. Project A currently uses the open sculpture capture; C07's mug plan remains preparation for another scene. A desk capture will add depth, occlusion and fine detail. Synchronized recordings of a moving textured ribbon will supply observations for dynamic training. The inputs and handoffs for those later captures are specified; they are not presented as completed datasets.
 
 In the detailed curriculum, each topic has prerequisites, an observable experiment and a reproducible output. Separate tables track the first introduction of mathematics, the files passed between projects and the role of existing lessons. New topics will be published as they are completed. The available lessons are listed above.
 

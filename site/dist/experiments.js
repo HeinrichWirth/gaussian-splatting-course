@@ -2,6 +2,9 @@ import {mountTrack,mountLedger,mountRegion} from './labs/photo-inspection.js';
 import {mountBell as mountRenderBell,mountPlane as mountRenderPlane,mountLayers as mountRenderLayers} from './labs/render-foundations.js';
 import {mountVolume as mountRenderVolume,mountProjection as mountRenderProjection} from './labs/render-geometry.js';
 import {mountRenderer} from './labs/render-scene.js';
+import {mountFlatTraining,mountParameterization,mountAdam} from './labs/static-learning.js';
+import {mountLossSH,mountDensity as mountTrainingDensity,mountRaster} from './labs/static-training.js';
+import {mountTrainingStudy} from './labs/static-study.js';
 import {mountDirectional,mountFiltering} from './labs/render-appearance.js';
 import {mountFrames as mountCoordinateFrames,mountBasis,mountPose as mountCameraPose,mountProjection,mountRays,mountDistortion} from './labs/camera-geometry.js';
 import {mountResiduals,mountGradient,mountChain,mountSystem} from './labs/estimation.js';
@@ -22,6 +25,10 @@ import {mountStorageBudget, mountStaticCodec, mountMotionCodec, mountCodecStudy}
 
 // The disclosure beside each experiment opens the same module that draws it.
 export const experiments = {
+  'learning-flat':[mountFlatTraining,'static-learning'], 'learning-parameters':[mountParameterization,'static-learning'],
+  'learning-adam':[mountAdam,'static-learning'], 'learning-loss-sh':[mountLossSH,'static-training'],
+  'learning-density':[mountTrainingDensity,'static-training'], 'learning-raster':[mountRaster,'static-training'],
+  'learning-study':[mountTrainingStudy,'static-study'],
   'render-bell':[mountRenderBell,'render-foundations'], 'render-plane':[mountRenderPlane,'render-foundations'],
   'render-layers':[mountRenderLayers,'render-foundations'], 'render-volume':[mountRenderVolume,'render-geometry'],
   'render-projection':[mountRenderProjection,'render-geometry'], 'render-scene':[mountRenderer,'render-scene'],
