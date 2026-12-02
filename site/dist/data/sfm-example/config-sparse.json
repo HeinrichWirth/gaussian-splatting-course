@@ -1,0 +1,21 @@
+{
+  "format": "gs-course-sfm-options-v1",
+  "camera_model": "SIMPLE_PINHOLE",
+  "held_out": [
+    "DSC_4040.jpg"
+  ],
+  "excluded": [
+    "DSC_4031.jpg",
+    "DSC_4049.jpg",
+    "DSC_4052.jpg",
+    "DSC_4064.jpg",
+    "DSC_4067.jpg",
+    "DSC_4070.jpg",
+    "DSC_4073.jpg",
+    "DSC_4079.jpg",
+    "DSC_4085.jpg",
+    "DSC_4088.jpg",
+    "DSC_4091.jpg",
+    "DSC_4094.jpg"
+  ]
+}

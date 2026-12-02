@@ -2,6 +2,7 @@ import {mountTrack,mountLedger,mountRegion} from './labs/photo-inspection.js';
 import {mountFrames as mountCoordinateFrames,mountBasis,mountPose as mountCameraPose,mountProjection,mountRays,mountDistortion} from './labs/camera-geometry.js';
 import {mountResiduals,mountGradient,mountChain,mountSystem} from './labs/estimation.js';
 import {mountIntrinsics,mountPose as mountEstimatedPose,mountMultiview as mountCalibration,mountPhotographs} from './labs/calibration.js';
+import {mountMatches,mountEpipolar,mountPose as mountSfmPose,mountTracks,mountBundle,mountPipeline} from './labs/sfm.js';
 import {mountSensor,mountField,mountFocus,mountShutter,mountNoise,mountColor,mountCapture as mountCameraCapture} from './labs/camera.js';
 import {mountNumbers,mountCode,mountImage,photoGallery} from './labs/preparation.js';
 import {mountScene,mountBell} from './labs/foundations.js';
@@ -17,6 +18,9 @@ import {mountStorageBudget, mountStaticCodec, mountMotionCodec, mountCodecStudy}
 
 // The disclosure beside each experiment opens the same module that draws it.
 export const experiments = {
+  'sfm-matches':[mountMatches,'sfm'], 'sfm-epipolar':[mountEpipolar,'sfm'],
+  'sfm-pose':[mountSfmPose,'sfm'], 'sfm-tracks':[mountTracks,'sfm'], 'sfm-bundle':[mountBundle,'sfm'],
+  'sfm-pipeline':[mountPipeline,'sfm'],
   'geometry-frames':[mountCoordinateFrames,'camera-geometry'], 'geometry-basis':[mountBasis,'camera-geometry'],
   'geometry-pose':[mountCameraPose,'camera-geometry'], 'geometry-project':[mountProjection,'camera-geometry'],
   'geometry-rays':[mountRays,'camera-geometry'], 'geometry-distortion':[mountDistortion,'camera-geometry'],

@@ -1,0 +1,298 @@
+{
+  "format": "gs-course-photo-manifest-v1",
+  "source": {
+    "owner": "NVIDIA Corporation",
+    "dataset": "PhysicalAI-NuRec-PPISP",
+    "sequence": "struktur28_auto/images/nikon",
+    "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-NuRec-PPISP",
+    "revision": "2521064a3af6ab1c1caa2ba1b01ddde7eecded69",
+    "archive": "colmap/struktur28_colmap.zip",
+    "archive_sha256": "cf7ab7f100da66b2bf05b178ebcfa3a950e1bf2b1d7ff64a6c7a1e1f682afa8d",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "camera": "Nikon Z7",
+    "capture_date": "2026-01-22 (dataset creation date, not per-frame timestamp)",
+    "conditions": "Outdoor artwork; provider reports fixed manual focus/aperture and disabled stabilization; automatic exposure/white-balance reprocessing.",
+    "poses_or_cloud_imported": false
+  },
+  "processing": [
+    {
+      "operation": "resize",
+      "input_size_px": [
+        2000,
+        1330
+      ],
+      "output_size_px": [
+        1000,
+        665
+      ],
+      "filter": "Pillow LANCZOS"
+    },
+    {
+      "operation": "JPEG encoding",
+      "quality": 94,
+      "subsampling": 0,
+      "metadata": "not copied"
+    }
+  ],
+  "limitations": [
+    "External photographs, not a new capture by the course author.",
+    "Already processed JPEGs supplied with a PINHOLE source model; source camera parameters and cloud are not used by this reconstruction.",
+    "The scene contains reflective surfaces and moving water. It is not a perfect Lambertian object.",
+    "Metric scale and per-frame capture timestamps are unknown."
+  ],
+  "images": [
+    {
+      "name": "DSC_4031.jpg",
+      "path": "images/DSC_4031.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4031.jpg",
+      "source_sha256": "9bfbf0c13a10395e04e20e64b9c1a64a5dae95aa81144cbbdbd074fa8fbc9d48",
+      "sha256": "de27ef8a54762e8c4e221c5d287dcc5a551445b27d8b41a10fe5d55127e207c6",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4034.jpg",
+      "path": "images/DSC_4034.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4034.jpg",
+      "source_sha256": "f24006fa19c7f39f4dbc6b4f4773b39b221950f5f6a372a58901b8a589c91848",
+      "sha256": "267319c3d44f18ba221a49eb7e0b5d6cb966a26147ee95262438f53bf044a3c6",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4037.jpg",
+      "path": "images/DSC_4037.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4037.jpg",
+      "source_sha256": "e17e1e4b4276ff38f5a13e577ae62fe68551fe543b9187b0b2aa3af9740d85c8",
+      "sha256": "386f9c1d69ea4eaf9dd00b5c91c12ba42ec4c37ecf08b53e9e0ee4864538a05e",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4040.jpg",
+      "path": "images/DSC_4040.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4040.jpg",
+      "source_sha256": "7a1703fb2f5ee7a8abc7a96a08538a3bbf90a9390505070806bb20ce903fc565",
+      "sha256": "13e1d376333b71e6aae5b6925cde91add7f5b8e0f1d381a0f61d089d72a0299c",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "evaluation"
+    },
+    {
+      "name": "DSC_4043.jpg",
+      "path": "images/DSC_4043.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4043.jpg",
+      "source_sha256": "ffc69f5080527f5dd7c7c10b1e504b7879e4b5f7b85cfceee568f4386a12e11f",
+      "sha256": "deacf1e6fcda16419a82bd0ca642e5046a978f126e0c25323a4a6baf179010f2",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4046.jpg",
+      "path": "images/DSC_4046.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4046.jpg",
+      "source_sha256": "3f112ee9c9599b669e5604904947d9253cf05afb96415c9422c00bb8fa4c8538",
+      "sha256": "9dc1257a7f9e0a80ffa305735f67be5cc12d4f3841d513738da7505392c55f76",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4049.jpg",
+      "path": "images/DSC_4049.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4049.jpg",
+      "source_sha256": "aecf155dd65ede663d604e4995c431179e8cb29079196a3f2e98a012a39bff90",
+      "sha256": "f5256d171d7ef504a1cae8e453171de132416cdee33817b5cdc615d1aaea7991",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4052.jpg",
+      "path": "images/DSC_4052.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4052.jpg",
+      "source_sha256": "7a7bc627a69d242b7258de500bafa85a908aa073eb3638c2e1101ad1384b6524",
+      "sha256": "e87f7e7634a60d2fe5ae78a278fc16b44a817e9331a8aa0ba0d52bc7ba1eff9b",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4055.jpg",
+      "path": "images/DSC_4055.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4055.jpg",
+      "source_sha256": "d5935fe75ba44e39f5f33d9dc36dc3f6e4a04a1a08841c04319a9c6f24368c69",
+      "sha256": "c0e04bb1b63bc0740b7f4a26cedbfa2489bdc2ee9cffa8760058e49924efee9f",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4058.jpg",
+      "path": "images/DSC_4058.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4058.jpg",
+      "source_sha256": "6c7baae10ec38ed8d627007140cc22cb642adea6effa1614a08b17a8d373c920",
+      "sha256": "6211606ef7b87bccb32c003f3129198889f4e15052f19d07bfae8979d0e8d574",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4061.jpg",
+      "path": "images/DSC_4061.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4061.jpg",
+      "source_sha256": "ac2a9aad7bccdb08c9a2575b9331acdb827d32e03d36159d0bf58877b89fea7f",
+      "sha256": "7e0a0ece89a943bc12ec9fdadf9493eca438ee1ec4421094baa736bfef13e138",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4064.jpg",
+      "path": "images/DSC_4064.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4064.jpg",
+      "source_sha256": "5bd2665c664b4feeb4fa09b4106b9021fab33e0713672f9b97bce55be57df475",
+      "sha256": "58b5d7dc78255db69a151e2947ee15ca2c97ab343a9e517eac6967cf5781fb7a",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4067.jpg",
+      "path": "images/DSC_4067.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4067.jpg",
+      "source_sha256": "36ebb8faacab5b4f087871cfeb2bce3883083bc4d12fc8b778d5c6518efb9091",
+      "sha256": "20634d32fcbe24070ac92ecdfc35b65a67cd13cb3c727f7cc3e9e77bdd16f952",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4070.jpg",
+      "path": "images/DSC_4070.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4070.jpg",
+      "source_sha256": "b2aebaa1c8c2539612029759f1ecaa1aee0eb3dccc46e461afaaa4d50b0a63fb",
+      "sha256": "af2c47872ad75091cc484d537538ddc04bd8857271e89ca2d297df08880355f0",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4073.jpg",
+      "path": "images/DSC_4073.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4073.jpg",
+      "source_sha256": "f688f4ba043635601c78bbd3f6429f0e71882b2990e8a1863393f372b9a09867",
+      "sha256": "8de32b2572308bb6b08c5d44d0e2209a2b69850ae7c8d9ea0058b91af979ab3d",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4076.jpg",
+      "path": "images/DSC_4076.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4076.jpg",
+      "source_sha256": "5224d2e27622f8188455334f02407ee5c69d75fb97915c71dad39ad4e12b6782",
+      "sha256": "73604d5ce837c11b0eaff84dca71fbae9897bb77999c019b4fdc6cd75014747e",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4079.jpg",
+      "path": "images/DSC_4079.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4079.jpg",
+      "source_sha256": "39335c9b9b7b9491923353c7de9b7ce3db0937bdcd3b170de3ba9d4c71c3a5ff",
+      "sha256": "ed5743c628ce6a2255934ab83eb66324c49cff49a57a8bc31279a1c5399a14d0",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4085.jpg",
+      "path": "images/DSC_4085.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4085.jpg",
+      "source_sha256": "f048503d318a60fcea8f0f90c41b9647d996c427131563ad1a0f0c607ca35183",
+      "sha256": "495426adc853b923204907e4fc6ef63de87b7b70751e8fa7e741a25e2cb33f67",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4088.jpg",
+      "path": "images/DSC_4088.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4088.jpg",
+      "source_sha256": "38eb014ef1ac66ef2538b232b0d506e3845da5913d3481e9e75f31bb5bbd22bb",
+      "sha256": "2f9fc934dd4ac9ab2f15eb9c9ca2db2903f98c08c8bb4d7791a64a4a9d57d88f",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4091.jpg",
+      "path": "images/DSC_4091.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4091.jpg",
+      "source_sha256": "fe2736bd48a65ecacf957a2a76d831503979ec1b07df9c303f24fc9cb655cce8",
+      "sha256": "87d0c3a9e125b4256353d2a09f5c97c38d880837e8ebcac4c5185299f9d07ffc",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    },
+    {
+      "name": "DSC_4094.jpg",
+      "path": "images/DSC_4094.jpg",
+      "source_path": "struktur28_auto/images/nikon/DSC_4094.jpg",
+      "source_sha256": "6482b60b9484731aec54f07dc2819a8afc0cca15c82cfa95785964153ea07567",
+      "sha256": "1eadb30b5987d381533eaa0fcc535e5c924e61d01b109452919d3ca2a9e782c4",
+      "image_size_px": [
+        1000,
+        665
+      ],
+      "role": "reconstruction"
+    }
+  ]
+}

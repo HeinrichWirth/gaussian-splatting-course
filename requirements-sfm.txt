@@ -1,0 +1,4 @@
+# CPU COLMAP pipeline, pinned to the version used for the published example.
+-r requirements.txt
+Pillow>=11,<13
+pycolmap==4.2.1

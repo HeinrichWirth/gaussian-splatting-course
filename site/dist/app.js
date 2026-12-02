@@ -30,6 +30,7 @@ function browserCode(name){
    'camera-geometry': ['calibration-math.js','geometry-math.js'],
    estimation: ['calibration-math.js'],
    calibration: ['calibration-math.js','calibration-experiments.js'],
+   sfm: ['sfm-math.js','sfm-data.js','calibration-math.js'],
    geometry3d: ['geometry-math.js'],
    'render-training': ['splat-render.js'],
    reconstruction: ['reconstruction-math.js', 'splat-render.js'],

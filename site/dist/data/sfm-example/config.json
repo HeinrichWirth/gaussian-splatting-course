@@ -1,0 +1,7 @@
+{
+  "format": "gs-course-sfm-options-v1",
+  "camera_model": "SIMPLE_PINHOLE",
+  "held_out": [
+    "DSC_4040.jpg"
+  ]
+}

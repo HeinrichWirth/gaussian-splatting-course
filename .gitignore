@@ -10,3 +10,6 @@ static-scene-result/
 dynamic-scene-result/
 codec-study-result/
 
+
+sfm-result/
+sfm-sparse-result/

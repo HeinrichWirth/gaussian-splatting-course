@@ -2,7 +2,7 @@
 
 **[Open the interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)** · [Русский](https://heinrichwirth.github.io/gaussian-splatting-course/#/ru)
 
-The site now has 53 lessons. The revised route starts with numbers and a camera, then covers coordinates, projection, distortion and parameter estimation through calibration from real photographs. Six blocks on Gaussians, training, reconstruction, motion and compression follow. Each experiment has expandable code.
+The site now has 59 lessons. The revised route starts with numbers and a camera, then covers coordinates, projection, distortion and parameter estimation through calibration and camera reconstruction from real photographs. Six blocks on Gaussians, training, reconstruction, motion and compression follow. Each experiment has expandable code.
 
 [The revised curriculum](CURRICULUM.md) starts with a physical camera and its settings, then connects a personal capture to camera recovery, full static and dynamic reconstruction, and optimization. It specifies the prerequisites, experiments and verifiable outputs of the planned topics.
 
@@ -111,6 +111,19 @@ Real photographs accompany the lens, exposure, noise and color models. [Sources,
 
 An open series of 13 photographs supplies the camera measurements. Separate views and separate corners test the resulting calibration. [Original photographs, data split and limits](data/calibration-example/README.md).
 
+## From photographs to cameras and a cloud
+
+| Topic | Text and calculations | Interactive |
+|---|---|---|
+| R04. One feature in two photographs | [Read](lessons/en/sfm-01-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/sfm-01) |
+| R05. Geometric verification of matches | [Read](lessons/en/sfm-02-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/sfm-02) |
+| R06. Two photographs locate cameras | [Read](lessons/en/sfm-03-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/sfm-03) |
+| R07. Observations become tracks | [Read](lessons/en/sfm-04-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/sfm-04) |
+| R08. Cameras and a cloud refine together | [Read](lessons/en/sfm-05-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/sfm-05) |
+| R09. Photographs go through COLMAP | [Read](lessons/en/sfm-06-en.md) | [Experiment](https://heinrichwirth.github.io/gaussian-splatting-course/#/en/sfm-06) |
+
+Project A uses an open series of 21 sculpture photographs. Twenty images reconstruct cameras from scratch; one remains for separate evaluation. A shortened series shows the effect of insufficient overlap. [Photographs, license and results](data/sfm-example/README.md).
+
 ## Available Materials
 
 | Lesson | Reading on GitHub | Practice in Jupyter |
@@ -201,9 +214,24 @@ Text such as `VBox(...)` instead of sliders usually means widget support has not
 
 Lesson text is edited in the notebooks. Running `python scripts/build_lessons.py` executes the 60 notebooks in the six Gaussian blocks and updates the Markdown versions and figures. `python scripts/build_lessons.py --chapter prep` builds the six preparation notebooks; `python scripts/build_lessons.py --chapter camera` builds the fourteen camera notebooks. The `--lessons` option selects lesson numbers within a chapter. The `--languages ru` and `--languages en` options select one language.
 
-Geometry, estimation and calibration are built with `--chapter geometry`, `--chapter estimation` and `--chapter calibration`. There are 106 published notebooks, 53 per language. [Reproduction from original photographs](data/calibration-example/README.md) saves a separate camera file.
+Geometry, estimation, calibration and scene reconstruction are built with `--chapter geometry`, `--chapter estimation`, `--chapter calibration` and `--chapter sfm`. There are 118 published notebooks, 59 per language. [Reproduction from original photographs](data/calibration-example/README.md) saves a separate camera file.
 
 ---
+
+### Reconstructing the photographic project
+
+The full reconstruction uses COLMAP through its pinned Python package, PyCOLMAP 4.2.1, on CPU. The command starts from photographs, estimates cameras and points, refines them and exports a scene. It does not read the previously supplied poses. From the course root in the same Python environment:
+
+```sh
+python -m pip install -r requirements-sfm.txt
+python scripts/reconstruct_sfm.py --images data/sfm-example/images --config data/sfm-example/config.json --output sfm-result
+```
+
+`sfm-result/scene.json` contains cameras, points and their image observations. `report.json` records feature counts, verified pairs, registered views, reprojection errors and the held-out evaluation. `sparse/0/` contains COLMAP's model; `undistorted/` contains rectified training images and their matching camera model. The R09 viewer accepts `scene.json` and displays its geometry. A new image directory uses the same command with its own options file; the example's held-out filename belongs only to this dataset.
+
+`--stop-after features`, `matching`, `mapping` or `undistortion` exposes an intermediate stage. Repeating the command continues from saved stages when image hashes, settings and software version match. Changed inputs require a new output directory. A partial reconstruction returns a diagnostic report and a nonzero exit code. A small pixel error alone is not treated as a complete reconstruction.
+
+The processed JPEGs are accompanied by a PINHOLE model, so the example uses `SIMPLE_PINHOLE`; the exact rectification procedure is not documented. Original lens photographs need a suitable distortion model or a compatible calibration from R03. `--calibration` accepts that camera file; `--capture-plan` preserves capture-plan provenance. A plan with status `planned` remains a plan and is not presented as measured camera metadata.
 
 ## Curriculum
 
@@ -250,4 +278,4 @@ We change one parameter at a time at first: we predict what will happen, test it
 
 ## License
 
-Code and original text: MIT. Third-party photographs retain the licenses listed in the [camera data documentation](data/camera-examples/README.md) and [calibration data documentation](data/calibration-example/README.md).
+Code and original text: MIT. Third-party photographs retain the licenses listed in the [camera data documentation](data/camera-examples/README.md), [calibration data documentation](data/calibration-example/README.md) and [SfM photograph licence](data/sfm-example/LICENSE.md).

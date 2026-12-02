@@ -1,0 +1,315 @@
+{
+  "format": "gs-course-sfm-resolution-check-v1",
+  "source_manifest_sha256": "c50bd085d2d95c1e5b06f1f22dea8bcbaf79dfc4e89ead44050e1f07c0d58cc6",
+  "processing": {
+    "input_size_px": [
+      1000,
+      665
+    ],
+    "output_size_px": [
+      800,
+      532
+    ],
+    "filter": "Pillow LANCZOS",
+    "jpeg_quality": 94,
+    "subsampling": 0
+  },
+  "inputs": {
+    "images": [
+      {
+        "name": "DSC_4031.jpg",
+        "colmap_name": "frame-000000.jpg",
+        "sha256": "4fd3678c3b06ad4aae4c114b79e367d47cab2b483f2ed9cb0bb833c0da5af7cf",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4034.jpg",
+        "colmap_name": "frame-000001.jpg",
+        "sha256": "1e4741e111cce0941213009d16c7f4e99ee996bd09a4dbc1aef1a0534f543aa4",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4037.jpg",
+        "colmap_name": "frame-000002.jpg",
+        "sha256": "778442df762eef4b119d6fd3a12b3a087705ca1070ac9334b8012d4b418b91a8",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4040.jpg",
+        "colmap_name": "frame-000003.jpg",
+        "sha256": "808bdec34e6a8782f0675e9faa2738b3280ae190be51e2d492430d221080c617",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "evaluation"
+      },
+      {
+        "name": "DSC_4043.jpg",
+        "colmap_name": "frame-000004.jpg",
+        "sha256": "a8e53623e6f9fd4e18e0fce210f7742402beabb2e51f53dc4ddbdd281a1807ad",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4046.jpg",
+        "colmap_name": "frame-000005.jpg",
+        "sha256": "0d7927ecd65a4eafd4678530c8f56073ae7077213feecff2d0c15b35a33a0a21",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4049.jpg",
+        "colmap_name": "frame-000006.jpg",
+        "sha256": "064c03c9743e4dce1fff8a616c33eb3dbbaa991bf9bedabc5afa4df494f28a07",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4052.jpg",
+        "colmap_name": "frame-000007.jpg",
+        "sha256": "cd2bc807b0fd5cdbc055cd2562e51f944f5bb52d069be6fa8301541ffdf1f95e",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4055.jpg",
+        "colmap_name": "frame-000008.jpg",
+        "sha256": "87fa1899146fd1d096a8a36160ba26f87f15eeceed58541c4ee0c1ebbe6d3a73",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4058.jpg",
+        "colmap_name": "frame-000009.jpg",
+        "sha256": "debcd106a501e1654a961ac1b63be0e6bd538814e712da15d10210573463d8f1",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4061.jpg",
+        "colmap_name": "frame-000010.jpg",
+        "sha256": "217edfe62e8f26b8fed810cf3955b6026a0b2245a98476eef45f0ca8e0bd6e2b",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4064.jpg",
+        "colmap_name": "frame-000011.jpg",
+        "sha256": "de7e15149b9c113e1b1ab9ff982587807d1dbd31277f46c7e2f8703af3afa4ac",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4067.jpg",
+        "colmap_name": "frame-000012.jpg",
+        "sha256": "2acde7d4c779a57916a29eadd77deb4aa63bcb43addaaa415c82a663190da172",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4070.jpg",
+        "colmap_name": "frame-000013.jpg",
+        "sha256": "0e3ae2fdde1b25a424db7054d665f497ecb753fc1270788fbdbc93461b70a146",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4073.jpg",
+        "colmap_name": "frame-000014.jpg",
+        "sha256": "f734713792bd869019037971f74edd0677875c4b778d7cc150d85a67f75568be",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4076.jpg",
+        "colmap_name": "frame-000015.jpg",
+        "sha256": "53c23e63e1196972d3d61f9defe6f04c007548266c8bda15ad3ed74edc38532e",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4079.jpg",
+        "colmap_name": "frame-000016.jpg",
+        "sha256": "a6aad28ae218ea4de5b9e89c43819edfe1691620e2e7809bfa8d20f39b358cae",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4085.jpg",
+        "colmap_name": "frame-000017.jpg",
+        "sha256": "29fd990dd9416b5990383bd9a37e99b02d7e0ae6e61e5f10062776350642e5a1",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4088.jpg",
+        "colmap_name": "frame-000018.jpg",
+        "sha256": "328758ac340e70db0d84a01cbbb8b270eaed6d0dbfc2429de3991fe436519e92",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4091.jpg",
+        "colmap_name": "frame-000019.jpg",
+        "sha256": "32dcdf049b88a1210750bdc19b7a93b1c6b9d4e9ff558c5d2036071674c8fafb",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      },
+      {
+        "name": "DSC_4094.jpg",
+        "colmap_name": "frame-000020.jpg",
+        "sha256": "7b46672d07d2ac51d26bf284f2f14e316ce233889567b7e5659d028b015dbe91",
+        "image_size_px": [
+          800,
+          532
+        ],
+        "role": "reconstruction"
+      }
+    ],
+    "options": {
+      "camera_model": "SIMPLE_PINHOLE",
+      "shared_camera": true,
+      "default_focal_length_factor": 1.2,
+      "max_image_size": 1600,
+      "max_num_features": 8192,
+      "matching_ratio": 0.8,
+      "geometric_error_px": 4.0,
+      "min_pair_inliers": 15,
+      "init_min_angle_deg": 8.0,
+      "init_min_inliers": 100,
+      "min_model_size": 3,
+      "min_registered_fraction": 1.0,
+      "min_points": 50,
+      "threads": 4,
+      "seed": 42,
+      "held_out": [
+        "DSC_4040.jpg"
+      ],
+      "excluded": [],
+      "evaluate_held_out": true,
+      "undistort": true,
+      "bundle_loss_px": 2.0
+    },
+    "pycolmap_version": "4.2.1",
+    "pipeline_sha256": "c32b96828175373aa01db021d9fff7717f1ef85f64bab51e633633e51d9369ab",
+    "calibration_sha256": null,
+    "capture_plan": null
+  },
+  "status": "complete",
+  "registered_images": 20,
+  "reconstruction_images": 20,
+  "points": 1006,
+  "reprojection": {
+    "count": 3949,
+    "rms_px": 0.6922249996166325,
+    "median_px": 0.2879382416114047,
+    "p90_px": 1.0200103313894067
+  },
+  "cameras": [
+    {
+      "id": 1,
+      "model": "SIMPLE_PINHOLE",
+      "image_size_px": [
+        800,
+        532
+      ],
+      "K": [
+        [
+          509.79840312136656,
+          0.0,
+          399.5
+        ],
+        [
+          0.0,
+          509.79840312136656,
+          265.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion": {
+        "model": "Brown rational on normalized x/z,y/z",
+        "k1": 0.0,
+        "k2": 0.0,
+        "p1": 0.0,
+        "p2": 0.0,
+        "k3": 0.0,
+        "k4": 0.0,
+        "k5": 0.0,
+        "k6": 0.0
+      },
+      "colmap_params": [
+        509.79840312136656,
+        400.0,
+        266.0
+      ],
+      "colmap_params_pixel_origin": "image corner; subtract 0.5 from cx,cy for course coordinates"
+    }
+  ],
+  "fingerprint": "dedff8aa78f88989aeb923950610123bdb1b4f93a91ce5e819571006a32717b1",
+  "note": "Fresh reconstruction from resized input photographs; source poses and cloud were not read."
+}

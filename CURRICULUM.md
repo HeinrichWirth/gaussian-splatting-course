@@ -2,7 +2,7 @@
 
 [Русский](CURRICULUM_ru.md) · [Published lessons](README.md#available-materials) · [Interactive course](https://heinrichwirth.github.io/gaussian-splatting-course/#/en)
 
-This is the curriculum for the next edition of the course. Preparation P01–P03, camera topics C01–C07, geometry G01–G06, estimation M01–M04, calibration R01–R03 and the 30 lessons of the previous six blocks are published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
+This is the curriculum for the next edition of the course. Preparation P01–P03, camera topics C01–C07, geometry G01–G06, estimation M01–M04, calibration and camera reconstruction R01–R09 and the 30 lessons of the previous six blocks are published. The sequence below includes sections still to be written. The letter codes identify topics in the curriculum. A topic may span several lessons when its calculation or experiment needs a separate explanation.
 
 The route starts with the camera and ends with a static and a dynamic reconstruction from an independent capture, checked against new observations and ready to view. Along the way, a photograph becomes an array of numbers, coordinates become a pixel, and several pixels constrain the shape of a scene. Each new operation appears alongside the problem that calls for it.
 
@@ -70,7 +70,7 @@ This section comes before calibration. Fitting a camera already requires a clear
 | R06. From two images to relative pose | R05, R03 | Decomposing the essential matrix, choosing a solution using depths, scale ambiguity and degenerate captures | The relative pose of two cameras with checks of the assumptions |
 | R07. Tracks and multiview triangulation | R06, G05 | Several observations of a feature produce one shared point. A third view checks the prediction | A point cloud connected to the original measurements by IDs |
 | R08. Refining cameras and points together | R07, R03, M03 | Bundle adjustment reduces reprojection errors. Coordinate-system freedoms are fixed, and an outlier-resistant loss is introduced | A refined scene with separate camera and geometry checks |
-| R09. A complete pass through a new capture | R08, C07, P03 | Project A passes through COLMAP installation, preparation, matching, reconstruction, correction and export | Cameras and a cloud in a consistent format, with diagnosis of a failed series |
+| R09. A complete pass through a real capture | R08, C07, P03 | Project A's open image series passes through COLMAP installation, preparation, matching, reconstruction without supplied poses, correction and export. The same input accepts a new capture | Cameras and a cloud in a consistent format, with diagnosis of a failed series |
 
 ## S. Gaussians and rendering
 
@@ -157,11 +157,11 @@ Notation is also introduced in order within each topic. For example, the matrix 
 
 ## Three projects that continue through the course
 
-New captures A, B and C are part of the material-preparation plan. Before an associated experiment is published, its source data, redistribution terms, device information and processing history will be included. A synthetic scene provides a known answer for checking a formula. A real capture tests work with measurements.
+Project A includes an open NVIDIA image series under CC BY 4.0: 21 photographs of a sculpture, 20 for reconstruction and one for independent evaluation. The processed JPEGs are accompanied by a PINHOLE model, but the exact rectification procedure is not documented. Poses and the cloud are reconstructed again without the numerical values of the supplied calibration. Captures B and C remain part of the material-preparation plan. Before an associated experiment is published, its source data, redistribution terms, device information and processing history will be included. A synthetic scene provides a known answer for checking a formula. A real capture tests work with measurements.
 
 | Project | Scene and input data | Route and result passed onward | Transfer check |
 |---|---|---|---|
-| A. A patterned matte mug | A stationary mug with a handle, nonrepeating texture, a scale marker and a calibration target. A separate series changes settings, followed by an overlapping orbit at two heights | C07 → R09 → L07 → T01 → Q03. Source photos and settings → calibration, poses and tracks → Gaussians and a checkpoint → a viewable model → compressed versions | Another matte object, different distances and resolution. New photographs check shape and visibility |
+| A. A sculpture from several sides | Open Nikon series from struktur28_auto. Geometry uses 20 images; DSC_4040 is held out. The surface has highlights and physical scale is unknown. Image provenance and processing are recorded in the [data description](data/sfm-example/README.md) | C07 → R09 → L07 → T01 → Q03. Capture plan and source images → estimated intrinsics, poses and tracks → Gaussians and a checkpoint → a viewable model → compressed versions | A matte object with nonrepeating texture, different distances and resolution. C07's mug plan remains an example of preparing another scene; a scale marker can establish physical units |
 | B. A desk with several objects | A static scene with near and far layers, a thin feature, occlusion and part of the background. Areas prone to highlights or weak texture are marked in advance | T02 → T03 → Q03 → Q05. A new set of photographs uses the same loader and trainer. The model, viewing path and complete report are saved | The same quality and memory constraints are applied to an independently captured scene. Explanations of errors are checked by region |
 | C. A moving textured ribbon above a stationary support | A short recording with a return motion, bending and occlusion. At least three synchronized calibrated views. For two cameras, time is split between training, setting selection and final evaluation. The third camera is held out entirely for final evaluation | D01 → D08 → D09 → Q04 → Q05. RGB and timestamps → checked cameras and initialization from training data → a dynamic model → a package containing its motion | A different amplitude, duration and pace. Separate checks of a new time, a new camera and their combination |
 
@@ -169,7 +169,7 @@ C can use an independently recorded multiview capture or an open dataset with su
 
 The frame list for C defines nonoverlapping time intervals for training, setting selection and final evaluation in advance. Validation intervals from the two available cameras help select settings. The entirely held-out third camera participates only in final measurements. This preserves the distinct meaning of three checks — a new time with familiar cameras, a new view at a familiar time, and a new view at a new time.
 
-The nine published sculpture photographs remain an available example for checking real data. Their calibration is supplied in advance. Their place in the new curriculum is to compare geometry, rendering and metrics after independent camera estimation in projects A and B. [Sculpture data and provenance](data/photographic-example/README.md)
+The earlier nine-image, low-resolution dataset of the same sculpture remains in the old lessons, with supplied calibration. The new project A includes more viewpoints and reconstructs cameras from scratch. These two results cannot be mixed without a coordinate transformation and projection checks. [Earlier data and provenance](data/photographic-example/README.md)
 
 ## What passes between project stages
 

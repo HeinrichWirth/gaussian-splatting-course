@@ -286,7 +286,9 @@ class MaterialTests(unittest.TestCase):
                         formulas = []
                         for cell in nb.cells:
                             if cell.cell_type == "markdown":
-                                formulas.extend(re.findall(r"(?ms)^\$\$\n(.*?)\n\$\$$", cell.source))
+                                # Notebook display math can occupy one line or
+                                # several; both must survive the GitHub export.
+                                formulas.extend(re.findall(r"(?ms)^[ \t]*\$\$(.*?)\$\$[ \t]*$", cell.source))
                         exported = markdown_target(language, lesson, chapter).read_text(encoding="utf-8")
                         protected = r"(?ms)^```math\n(.*?)\n```$|^\$`\\displaystyle ([^\n]+)`\$$"
                         rendered_formulas = [fenced or isolated for fenced, isolated in re.findall(protected, exported)]

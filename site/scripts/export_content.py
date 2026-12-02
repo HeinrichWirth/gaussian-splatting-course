@@ -12,12 +12,14 @@ def rewrite_course_links(text, lang):
     """Keep lesson navigation local and preserve README sections on GitHub."""
     text = re.sub(r'\((?:\.\./en/|\.\./ru/)?lesson-(\d+)\.ipynb\)',
                   lambda match: f'(#/{lang}/{int(match[1])})', text)
-    text = re.sub(r'\((?:\.\./en/|\.\./ru/)?((?:prep|camera|geometry|estimation|calibration)-\d+)\.ipynb\)',
+    text = re.sub(r'\((?:\.\./en/|\.\./ru/)?((?:prep|camera|geometry|estimation|calibration|sfm)-\d+)\.ipynb\)',
                   lambda match: f'(#/{lang}/{match[1]})', text)
     text = re.sub(r'(!\[[^\]]*\])\(\.\./\.\./data/camera-examples/([^\s)]+)\)',
                   r'\1(data/camera-examples/\2)', text)
     text = re.sub(r'(!\[[^\]]*\])\(\.\./\.\./data/calibration-example/([^\s)]+)\)',
                   r'\1(data/calibration-example/\2)', text)
+    text = re.sub(r'(!\[[^\]]*\])\(\.\./\.\./data/sfm-example/([^\s)]+)\)',
+                  r'\1(data/sfm-example/\2)', text)
 
     def readme_link(match):
         filename, anchor = match.groups()
@@ -132,10 +134,13 @@ def main():
     calibration_source = COURSE / 'data' / 'calibration-example'
     if calibration_source.exists():
         shutil.copytree(calibration_source, OUT / 'data' / 'calibration-example', dirs_exist_ok=True)
+    sfm_source = COURSE / 'data' / 'sfm-example'
+    if sfm_source.exists():
+        shutil.copytree(sfm_source, OUT / 'data' / 'sfm-example', dirs_exist_ok=True)
     for lang in ['ru','en']:
         lessons=[]
         entries = [(chapter, n) for chapter, stop in
-                   [('lesson',31),('prep',4),('camera',8),('geometry',7),('estimation',5),('calibration',4)]
+                   [('lesson',31),('prep',4),('camera',8),('geometry',7),('estimation',5),('calibration',4),('sfm',7)]
                    for n in range(1, stop)]
         for chapter, index in entries:
             number = index if chapter == 'lesson' else f'{chapter}-{index:02}'
@@ -182,7 +187,7 @@ def main():
                         value=''.join(output['data']['text/plain'])
                         if not value.startswith(('<','VBox','HBox')): outputs.append(value)
                 cells.append({'type':'code','source':src,'output':'\n'.join(outputs),'cell':i})
-            block = next(i for i, last in enumerate((5, 9, 15, 21, 26, 30), start=1) if index <= last) if chapter == 'lesson' else {'prep':'P','camera':'C','geometry':'G','estimation':'M','calibration':'R'}[chapter]
+            block = next(i for i, last in enumerate((5, 9, 15, 21, 26, 30), start=1) if index <= last) if chapter == 'lesson' else {'prep':'P','camera':'C','geometry':'G','estimation':'M','calibration':'R','sfm':'R'}[chapter]
             lessons.append({'number':number,'block':block,'title':title,'cells':cells,'source':f'https://github.com/HeinrichWirth/gaussian-splatting-course/blob/main/notebooks/{lang}/{stem}.ipynb'})
         (OUT/'content').mkdir(exist_ok=True)
         (OUT/'content'/f'{lang}.json').write_text(json.dumps(lessons,ensure_ascii=False),encoding='utf8')

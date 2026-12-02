@@ -116,11 +116,17 @@ const cameraGeometry = [
   ['calibration-01','Неизвестное фокусное расстояние','An unknown focal length','Измеренные точки восстанавливают четыре внутренних параметра.','Measured points recover four intrinsic parameters.'],
   ['calibration-02','Где находилась камера','Where the camera was','Известные точки предмета определяют поворот и перенос.','Known object points determine rotation and translation.'],
   ['calibration-03','Калибровка по нескольким снимкам','Calibration from several images','От гомографии до совместного уточнения и проверки на новых кадрах.','From a homography to joint refinement and testing on new images.'],
+  ['sfm-01','Одна деталь на двух фотографиях','One feature in two photographs','Окрестность пикселя, описание, похожий узор и ложная пара.','Pixel patches, descriptors, repeated texture and false matches.'],
+  ['sfm-02','Совпадения проходят проверку геометрией','Matches face a geometry test','Эпиполярная линия, матрица F и гипотезы RANSAC на числах.','Epipolar lines, the F matrix and RANSAC hypotheses with numbers.'],
+  ['sfm-03','Две фотографии находят камеры','Two photographs locate cameras','Четыре решения, положительная глубина и неизвестный масштаб.','Four solutions, positive depth and an unknown scale.'],
+  ['sfm-04','Наблюдения собираются в треки','Observations become tracks','Одна деталь в нескольких кадрах, триангуляция и независимый вид.','One feature across frames, triangulation and an independent view.'],
+  ['sfm-05','Камеры и облако уточняются вместе','Cameras and a cloud refine together','Bundle adjustment, закреплённый масштаб и влияние выброса.','Bundle adjustment, fixed scale and the effect of an outlier.'],
+  ['sfm-06','Фотографии проходят через COLMAP','Photographs go through COLMAP','Настоящая серия, восстановление с нуля и проверка каждого промежуточного результата.','A real image series, reconstruction from scratch and checks of each intermediate result.'],
 ];
 const geometrySections = [
   {number:'G',lessons:cameraGeometry.slice(0,6).map(row=>row[0]),title:{ru:'Геометрия камеры',en:'Camera geometry'},short:{ru:'Геометрия',en:'Geometry'},description:{ru:'Одна точка проходит от координат в комнате до пикселя. Матрицы появляются вместе с тем действием, которое выполняют.',en:'A point travels from room coordinates to a pixel. Each matrix appears alongside the operation it performs.'}},
   {number:'M',lessons:cameraGeometry.slice(6,10).map(row=>row[0]),title:{ru:'Как находятся неизвестные числа',en:'How unknown numbers are found'},short:{ru:'Ошибка и подбор',en:'Error and estimation'},description:{ru:'Прогноз камеры расходится с измерением. Из этого расхождения постепенно складывается способ подобрать параметры.',en:'The camera prediction misses a measurement. That mismatch gradually becomes a way to fit the parameters.'}},
-  {number:'R',lessons:cameraGeometry.slice(10).map(row=>row[0]),title:{ru:'Определение параметров камеры',en:'Finding camera parameters'},short:{ru:'Калибровка',en:'Calibration'},description:{ru:'Сначала у модели известен правильный ответ. Затем остаются реальные фотографии мишени и отдельные кадры для проверки.',en:'At first, a model has a known answer. Then only real target photographs and separate test views remain.'}},
+  {number:'R',lessons:cameraGeometry.slice(10).map(row=>row[0]),title:{ru:'От измерений к камерам и облаку',en:'From measurements to cameras and a cloud'},short:{ru:'Калибровка и SfM',en:'Calibration and SfM'},description:{ru:'Известная мишень помогает найти параметры объектива. Затем фотографии без готовых поз дают камеры, треки и облако точек.',en:'A known target helps estimate the lens parameters. Then photographs without supplied poses yield cameras, tracks and a point cloud.'}},
 ];
 export const allBlocks = [...introBlocks,...geometrySections,...blocks];
 export const orderedLessons = allBlocks.flatMap(block=>block.lessons);
@@ -129,9 +135,9 @@ export function lessonInfo(number, lang) {
   const item=[...introduction,...cameraGeometry].find(row=>row[0]===number);
   return item ? {title:item[lang==='ru'?1:2],description:item[lang==='ru'?3:4]} : {title:names[lang][number-1],description:descriptions[lang][number-1]};
 }
-export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P').replace('geometry-','G').replace('estimation-','M').replace('calibration-','R');
+export const pad = number => typeof number==='number' ? String(number).padStart(2,'0') : String(number).startsWith('sfm-') ? 'R'+String(Number(number.slice(4))+3).padStart(2,'0') : String(number).replace('camera-','C').replace('prep-','P').replace('geometry-','G').replace('estimation-','M').replace('calibration-','R');
 export function parseRoute(hash) {
-  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-|geometry-|estimation-|calibration-)?\d+))?(?:\?.*)?$/);
+  const match = hash.match(/^#\/(ru|en)(?:\/((?:prep-|camera-|geometry-|estimation-|calibration-|sfm-)?\d+))?(?:\?.*)?$/);
   const number=match?.[2]?.includes('-') ? match[2] : Number(match?.[2]);
   return {language: match?.[1], number: orderedLessons.includes(number) ? number : 0};
 }
