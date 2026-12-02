@@ -53,9 +53,17 @@ def github_markdown(text: str) -> str:
         if not fence and re.search(r"(?<!\\)\\operatorname\b", line):
             raise ValueError("GitHub does not allow the operatorname macro; use mathrm instead")
         if not fence and math_lines is None:
-            prose = re.sub(r"(`+).*?\1", "", line)
+            # Keep code-span widths so removing a span cannot invent adjacency.
+            prose = re.sub(r"(`+).*?\1", lambda match: " " * len(match[0]), line)
             if re.search(r"\w-\$(?!\$)[^$\n]+\$", prose):
                 raise ValueError("GitHub needs a word boundary before inline math; rephrase the hyphenated term")
+            inline_math = list(re.finditer(r"(?<![\\$])\$(?!\$)(?:\\.|[^$\\\n])+\$(?!\$)", prose))
+            for formula in inline_math:
+                if formula.end() < len(prose) and prose[formula.end()].isalpha():
+                    raise ValueError("GitHub needs a word boundary after inline math; separate the following letters")
+            for left, right in zip(inline_math, inline_math[1:]):
+                if prose[left.end():right.start()] in ("-", "–", "—"):
+                    raise ValueError("GitHub needs spaces around a dash between inline formulas; use one formula or separate prose")
         if math_lines is not None:
             if stripped.endswith("$$"):
                 remainder = stripped[:-2]

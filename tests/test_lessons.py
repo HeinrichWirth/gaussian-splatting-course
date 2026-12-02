@@ -167,6 +167,43 @@ class MaterialTests(unittest.TestCase):
         for text in ("Along the world axis $x$.", "Example: `world-$x$`"):
             self.assertEqual(github_markdown(text), text)
 
+    def test_github_inline_math_rejects_glued_ranges_and_suffixes(self):
+        for dash in ("-", "–", "—"):
+            with self.subTest(dash=dash), self.assertRaisesRegex(ValueError, "dash between inline formulas"):
+                github_markdown(f"The interval is $1.911${dash}$2.098$ m.")
+        for suffix in ("th", "й", "meters"):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "word boundary after inline math"):
+                github_markdown(f"The $n${suffix} value.")
+
+    def test_github_inline_math_boundaries_preserve_safe_prose_and_code(self):
+        examples = (
+            "The interval is $1.911$ – $2.098$ m.",
+            "The difference is $a-b$.",
+            "The index is $n$, and the next is $n+1$.",
+            r"The literal price is \$5th, not a formula.",
+            r"A dollar within math: $\text{\$}n$.",
+            "Example: `$1.911$–$2.098$` and `$n$th`.",
+            "Example: ``$n$th and `nested` code``.",
+            "$n$`code`th",  # The code span separates the formula and suffix.
+            "```python\ntext = '$1.911$–$2.098$ and $n$th'\n```",
+            "~~~text\n$n$th\n~~~",
+        )
+        for text in examples:
+            with self.subTest(text=text):
+                self.assertEqual(github_markdown(text), text)
+        self.assertEqual(github_markdown("$$n$$"), "```math\nn\n```")
+
+    def test_all_notebook_prose_passes_github_math_validation(self):
+        for language in ("ru", "en"):
+            for chapter, numbers in CHAPTERS.items():
+                for number in numbers:
+                    source = ROOT / "notebooks" / language / f"{chapter}-{number:02}.ipynb"
+                    notebook = nbformat.read(source, as_version=4)
+                    for index, cell in enumerate(notebook.cells):
+                        if cell.cell_type == "markdown":
+                            with self.subTest(source=str(source), cell=index):
+                                github_markdown(cell.source)
+
     def test_github_math_rejects_unsupported_operatorname(self):
         for source in (r"The diagonal: $\operatorname{diag}(4,1)$.",
                        "$$\n\\operatorname{diag}(4,1)\n$$"):

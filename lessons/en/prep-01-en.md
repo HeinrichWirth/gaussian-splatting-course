@@ -209,7 +209,7 @@ The root removes the square from the unit as well as the number. This will matte
 
 The expression $a^{1/2}$ means the same square root. Thus $0.25^{1/2}=0.5$: one half multiplied by one half gives one quarter.
 
-For positive $a$ and positive integers $m$ and $n$, the power $a^{m/n}$ can be read as two operations: raise $a$ to the integer power $m$, then take the $n$th root. That root is the positive number which, multiplied by itself $n$ times, gives the original value.
+For positive $a$ and positive integers $m$ and $n$, the power $a^{m/n}$ can be read as two operations: raise $a$ to the integer power $m$, then take the root of degree $n$. That root is the positive number which, multiplied by itself $n$ times, gives the original value.
 
 For example, $0.25^{3/2}$:
 
