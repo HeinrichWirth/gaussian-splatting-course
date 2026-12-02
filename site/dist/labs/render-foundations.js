@@ -21,7 +21,7 @@ function control(ui,label,value,min,max,step,change){
   caption.htmlFor=input.id='render-foundations-field-'+(++serial);input.type='number';range.type='range';
   Object.assign(input,{min,max,step,value});Object.assign(range,{min,max,step:'any',value});
   input.setAttribute('aria-label',label);range.setAttribute('aria-label',label);let last=value;
-  const sync=v=>{last=v;input.value=f(v,9);range.value=v;};
+  const sync=v=>{last=v;input.value=String(v);range.value=v;};
   input.oninput=()=>{const v=input.valueAsNumber;if(Number.isFinite(v)&&v>=min&&v<=max){last=v;range.value=v;change(v);}};
   input.onblur=()=>{const v=input.valueAsNumber;sync(Number.isFinite(v)?Math.max(min,Math.min(max,v)):last);change(last);};
   range.oninput=()=>{sync(Number(range.value));change(last);};

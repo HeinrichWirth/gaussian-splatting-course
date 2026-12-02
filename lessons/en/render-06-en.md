@@ -228,7 +228,7 @@ Moved color: [0.7212169460311526, 0.4173610314930316, 0.696144085461879]
 
 ## What changes when the splats trade places
 
-With the original camera, move the red center from depth 4 to depth 7. Both center-pixel weights remain one. Blue is now first. The sum becomes 
+With the original camera, we move the red center from depth 4 to depth 7. Both center-pixel weights remain one. Blue is now first. The sum becomes
 
 ```math
 (0,0,0.5)+(0.25,0,0)+(0.25,0.25,0.25)=(0.5,0.25,0.75).
